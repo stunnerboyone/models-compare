@@ -32,6 +32,7 @@ import { fileURLToPath } from "node:url";
 
 import { fetchGatewayChatModels } from "./sources/gateway.js";
 import { VENDORS, pickVendorTop } from "./webflow-vendors.js";
+import { norm, buildIndex, makeResolver, readAliases } from "./arena-keys.js";
 
 const TOKEN = process.env.WEBFLOW_TOKEN;
 if (!TOKEN) {
@@ -52,6 +53,7 @@ const TOP_N = 5;
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const LATEST = join(ROOT, "data", "latest.json");
+const ALIASES = join(ROOT, "config", "arena-aliases.json");
 
 const BRAND_MAP = {
   gpt: "GPT",
@@ -209,8 +211,10 @@ function slugify(name) {
  * naive fuzzy matching collapsed "gpt-4o", "gpt-4o-2024-08-06" and
  * "gpt-4o-2024-11-20" onto each other, which cross-wired scores.
  */
+// Gateway keys are slugs ("claude-opus-4-6"), Arena names are now display
+// names ("Claude Opus 4.6"): normalise both, then drop a trailing date.
 function canonicalize(name) {
-  return name.replace(/-\d{4}-\d{2}-\d{2}$/, "").replace(/-\d{8}$/, "");
+  return norm(name).replace(/-\d{4}-\d{2}-\d{2}$/, "").replace(/-\d{8}$/, "");
 }
 
 function buildMatcher(gatewayKeys, snapshotModels) {
@@ -290,10 +294,16 @@ async function main() {
   console.log(`vendors:  ${vendorIdByLabel.size} in Models`);
 
   const existingItems = await fetchAll(MODEL_VERSIONS_ID);
+  // CMS items keep the key they were created with (old slugs, aliases), so
+  // resolve each one to a snapshot model the same way webflow-sync.js does
+  // and key the lookup by that model's current arena_model_name.
+  const resolveKey = makeResolver(buildIndex(snapshot.models, warnings), await readAliases(ALIASES));
   const existingByKey = new Map();
+  const vendorsWithItems = new Set();
   for (const it of existingItems) {
-    const key = it.fieldData?.["arena-model-name"];
-    if (key) existingByKey.set(key, it);
+    for (const id of it.fieldData?.["shown-on"] ?? []) vendorsWithItems.add(id);
+    const model = resolveKey(it.fieldData?.["arena-model-name"]);
+    if (model) existingByKey.set(model.arena_model_name, it);
   }
   console.log(`cms:      ${existingItems.length} items in Model Versions`);
 
@@ -335,7 +345,9 @@ async function main() {
         plan.set(key, entry);
       }
       entry.vendorIds.add(vendorId);
-      if (i === 0) entry.isDefault = true;
+      // A page that already has items keeps its default; only an empty page
+      // gets one from the seed.
+      if (i === 0 && !vendorsWithItems.has(vendorId)) entry.isDefault = true;
     });
   }
 

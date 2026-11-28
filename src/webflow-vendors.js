@@ -21,7 +21,7 @@
 export const VENDORS = [
   { label: "ChatGPT",    org: "openai" },
   { label: "Claude",     org: "anthropic" },
-  { label: "Gemini",     org: "google" },
+  { label: "Gemini",     org: "google", excludePrefix: "gemma" },
   { label: "DeepSeek",   org: "deepseek" },
   { label: "Grok",       org: "xai" },
   { label: "Llama",      org: "meta", namePrefix: "llama" },
@@ -53,13 +53,18 @@ const rankOrder = (model) => rankValue(model.arena_rank);
  *                   a model with none is not a candidate for either caller:
  *                   not for the seed to create, not for the sync to suggest.
  */
-export function pickVendorTop(models, { org, namePrefix }, { limit } = {}) {
+export function pickVendorTop(models, { org, namePrefix, excludePrefix }, { limit } = {}) {
   let list = models
     .filter((m) => m.organization === org)
     .filter((m) => m.reasoning_mode === null)
     .filter((m) => m.price_input_per_mtok != null);
 
-  if (namePrefix) list = list.filter((m) => m.arena_model_name?.startsWith(namePrefix));
+  // Arena switched arena_model_name from slugs to display names ("Llama 4",
+  // "Gemma 4 31B"), so prefixes are compared case-insensitively.
+  const starts = (m, p) => m.arena_model_name?.toLowerCase().startsWith(p.toLowerCase());
+  if (namePrefix) list = list.filter((m) => starts(m, namePrefix));
+  // Gemma is Google's open-weight line, not Gemini: keep it off the Gemini page.
+  if (excludePrefix) list = list.filter((m) => !starts(m, excludePrefix));
 
   return list.sort((a, b) => rankOrder(a) - rankOrder(b)).slice(0, limit);
 }

@@ -48,7 +48,7 @@ const DRY_RUN = process.argv.includes("--dry-run");
 // How many models each vendor page gets seeded with. webflow-sync.js uses
 // the count of items already on the page instead, so a page a human has
 // since grown to four keeps all four.
-const TOP_N = 3;
+const TOP_N = 5;
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const LATEST = join(ROOT, "data", "latest.json");

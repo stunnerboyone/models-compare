@@ -1,0 +1,31 @@
+name: webflow-seed
+
+# Manual only. Creates draft Model Versions for each vendor's top-N base
+# models that are not in the CMS yet. Existing items are never changed.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: print the plan, write nothing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: webflow-sync
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Seed Model Versions
+        env:
+          WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
+        run: node --env-file-if-exists=.env src/webflow-seed.js ${{ inputs.dry_run && '--dry-run' || '' }}

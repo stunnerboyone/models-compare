@@ -44,11 +44,15 @@ export const rankValue = (rank) => rank ?? UNRANKED;
 const rankOrder = (model) => rankValue(model.arena_rank);
 
 /**
- * A vendor's strongest base models, best Arena rank first.
+ * A vendor's strongest models, best Arena rank first. One entry per model.
  *
- *   organization    must match, narrowed by namePrefix where set
- *   reasoning_mode  null only — the site convention is base variants, so
- *                   claude-opus-5-high is not a separate page entry
+ *   organization    must match, narrowed by namePrefix / excludePrefix
+ *   variants        Arena lists reasoning variants of one model separately
+ *                   ("Claude Opus 4.6" and "Claude Opus 4.6 (High)"), linked
+ *                   by canonical_id. The base variant wins when Arena has
+ *                   one; a model Arena only rates with reasoning on (Claude
+ *                   Opus 5.5 (High)) is represented by its best variant
+ *                   instead of being dropped.
  *   price           required. A page entry with no price reads as broken, so
  *                   a model with none is not a candidate for either caller:
  *                   not for the seed to create, not for the sync to suggest.
@@ -56,7 +60,6 @@ const rankOrder = (model) => rankValue(model.arena_rank);
 export function pickVendorTop(models, { org, namePrefix, excludePrefix }, { limit } = {}) {
   let list = models
     .filter((m) => m.organization === org)
-    .filter((m) => m.reasoning_mode === null)
     .filter((m) => m.price_input_per_mtok != null);
 
   // Arena switched arena_model_name from slugs to display names ("Llama 4",
@@ -66,5 +69,13 @@ export function pickVendorTop(models, { org, namePrefix, excludePrefix }, { limi
   // Gemma is Google's open-weight line, not Gemini: keep it off the Gemini page.
   if (excludePrefix) list = list.filter((m) => !starts(m, excludePrefix));
 
-  return list.sort((a, b) => rankOrder(a) - rankOrder(b)).slice(0, limit);
+  const byModel = new Map();
+  for (const m of list.sort((a, b) => rankOrder(a) - rankOrder(b))) {
+    const key = m.canonical_id || m.arena_model_name;
+    const prev = byModel.get(key);
+    if (!prev) byModel.set(key, m);
+    else if (prev.reasoning_mode !== null && m.reasoning_mode === null) byModel.set(key, m);
+  }
+
+  return [...byModel.values()].sort((a, b) => rankOrder(a) - rankOrder(b)).slice(0, limit);
 }

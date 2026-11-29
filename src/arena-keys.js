@@ -16,11 +16,17 @@ export function norm(s) {
     .replace(/^-+|-+$/g, "");
 }
 
-// Base variants only — site convention. Each model is reachable by both its
+// Base variants first — site convention. Each model is reachable by both its
 // canonical_id and its arena_model_name. A key that normalises onto two
-// different models keeps the first and warns rather than guessing silently.
+// different base models keeps the first and warns rather than guessing.
+// Reasoning variants are indexed afterwards, only under keys no base variant
+// holds, best rank first: a model Arena only rates with reasoning on
+// (Claude Opus 5.5 (High)) is picked by pickVendorTop and has to resolve.
 export function buildIndex(models, warnings) {
   const index = new Map();
+  const reasoning = models
+    .filter((m) => m.reasoning_mode !== null)
+    .sort((a, b) => (a.arena_rank ?? Number.MAX_SAFE_INTEGER) - (b.arena_rank ?? Number.MAX_SAFE_INTEGER));
   for (const m of models) {
     if (m.reasoning_mode !== null) continue;
     const keys = new Set([norm(m.canonical_id), norm(m.arena_model_name)]);
@@ -34,6 +40,11 @@ export function buildIndex(models, warnings) {
         continue;
       }
       index.set(k, m);
+    }
+  }
+  for (const m of reasoning) {
+    for (const k of new Set([norm(m.canonical_id), norm(m.arena_model_name)])) {
+      if (k && !index.has(k)) index.set(k, m);
     }
   }
   return index;

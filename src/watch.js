@@ -66,7 +66,7 @@ const previous = existsSync(STATE)
   ? JSON.parse(await readFile(STATE, "utf8"))
   : { pages: {} };
 
-const next = { checked_at: new Date().toISOString(), pages: {} };
+const next = { pages: {} };
 const changes = [];
 const failures = [];
 
@@ -91,7 +91,13 @@ for (const { label, url } of targets) {
   const fp = fingerprint(await res.text());
   const before = previous.pages[url];
 
-  next.pages[url] = { label, ...fp, seen_at: new Date().toISOString() };
+  // seen_at moves only when the content does, so an unchanged page leaves
+  // data/watch.json byte-identical and CI has nothing to commit.
+  next.pages[url] = {
+    label,
+    ...fp,
+    seen_at: before?.hash === fp.hash ? before.seen_at : new Date().toISOString(),
+  };
 
   if (!before) {
     console.log(`NEW      ${label}  ${url}`);

@@ -13,6 +13,18 @@
  * "Models" collection and maps it to an Arena organization.
  */
 
+import { readFileSync } from "node:fs";
+
+// Products that run on other vendors' models (mode "curated" in
+// config/vendors.json) take their list from there instead of an org.
+const CONFIG = JSON.parse(
+  readFileSync(new URL("../config/vendors.json", import.meta.url), "utf8")
+);
+const curated = (slug) => {
+  const v = CONFIG.vendors?.[slug];
+  return v?.mode === "curated" && v.models?.length ? { curated: v.models, default: v.default } : null;
+};
+
 // Vendor label (the item's name in the Models CMS) -> Arena organization.
 // namePrefix is an optional escape hatch: Arena bundles some non-Llama
 // models under organization "meta" (muse-spark-*), so Llama explicitly
@@ -27,7 +39,7 @@ export const VENDORS = [
   { label: "Llama",      org: "meta", namePrefix: "llama" },
   { label: "Mistral",    org: "mistral" },
   { label: "Qwen",       org: "alibaba" },
-  { label: "Copilot",    org: "openai" },
+  { label: "Copilot",    org: "openai", ...curated("copilot") },
   { label: "Perplexity", org: "perplexity" },
 ];
 
@@ -57,7 +69,16 @@ const rankOrder = (model) => rankValue(model.arena_rank);
  *                   a model with none is not a candidate for either caller:
  *                   not for the seed to create, not for the sync to suggest.
  */
-export function pickVendorTop(models, { org, namePrefix, excludePrefix }, { limit } = {}) {
+export function pickVendorTop(models, { org, namePrefix, excludePrefix, curated: list0 }, { limit } = {}) {
+  // Curated: exactly the listed models, best rank first.
+  if (list0) {
+    const wanted = new Set(list0);
+    return models
+      .filter((m) => wanted.has(m.arena_model_name))
+      .sort((a, b) => rankOrder(a) - rankOrder(b))
+      .slice(0, limit ?? list0.length);
+  }
+
   let list = models
     .filter((m) => m.organization === org)
     .filter((m) => m.price_input_per_mtok != null);

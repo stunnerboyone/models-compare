@@ -49,6 +49,9 @@ const DRY_RUN = process.argv.includes("--dry-run");
 // name and version-label of every existing item to its current Arena name in
 // the same format new items get ("Claude Fable 5.1 (Max)"). Slug untouched.
 const RENAME = process.argv.includes("--rename");
+// --prune removes a curated vendor (Copilot) from shown-on of items that are
+// not on its list any more. Opt-in, like --rename: shown-on is human-owned.
+const PRUNE = process.argv.includes("--prune");
 
 // How many models each vendor page gets seeded with. webflow-sync.js uses
 // the count of items already on the page instead, so a page a human has
@@ -326,8 +329,12 @@ async function main() {
       warnings.push(`vendor "${vendor.label}" not found in Models collection — skipping`);
       continue;
     }
-    const top = pickVendorTop(snapshot.models, vendor, { limit: TOP_N });
-    if (top.length < TOP_N) {
+    const want = vendor.curated ? vendor.curated.length : TOP_N;
+    const top = pickVendorTop(snapshot.models, vendor, { limit: want });
+    if (vendor.curated && top.length < want) {
+      const got = new Set(top.map((m) => m.arena_model_name));
+      warnings.push(`vendor "${vendor.label}": not in snapshot — ${vendor.curated.filter((n) => !got.has(n)).join(", ")}`);
+    } else if (top.length < TOP_N) {
       warnings.push(
         `vendor "${vendor.label}" (${vendor.org}): only ${top.length} base model(s) with price after filtering`
       );
@@ -341,7 +348,7 @@ async function main() {
    * union of vendor ids for the ChatGPT/Copilot case.
    */
   const plan = new Map();
-  for (const { vendorId, top } of selections) {
+  for (const { vendorId, top, default: curatedDefault } of selections) {
     top.forEach((m, i) => {
       const key = m.arena_model_name;
       let entry = plan.get(key);
@@ -357,8 +364,23 @@ async function main() {
       entry.vendorIds.add(vendorId);
       // A page that already has items keeps its default; only an empty page
       // gets one from the seed.
-      if (i === 0 && !vendorsWithItems.has(vendorId)) entry.isDefault = true;
+      if (curatedDefault ? m.arena_model_name === curatedDefault : i === 0 && !vendorsWithItems.has(vendorId)) {
+        entry.isDefault = true;
+      }
     });
+  }
+
+  const prunes = [];
+  for (const { label, vendorId, top, curated: list } of selections) {
+    if (!list) continue;
+    const keep = new Set(top.map((m) => m.arena_model_name));
+    for (const it of existingItems) {
+      const shown = it.fieldData?.["shown-on"] ?? [];
+      if (!shown.includes(vendorId)) continue;
+      const model = resolveKey(it.fieldData?.["arena-model-name"]);
+      if (model && keep.has(model.arena_model_name)) continue;
+      prunes.push({ id: it.id, name: it.fieldData?.name, label, shownOn: shown.filter((x) => x !== vendorId) });
+    }
   }
 
   const creates = [];
@@ -432,6 +454,11 @@ async function main() {
     }
   }
 
+  if (prunes.length) {
+    console.log(`\nprune${PRUNE ? "" : " (needs --prune)"}:`);
+    for (const p of prunes) console.log(`  - ${String(p.name).padEnd(34)} off ${p.label}`);
+  }
+
   if (renames.length) {
     console.log(`\nrename${RENAME ? "" : " (needs --rename)"}:`);
     for (const r of renames) console.log(`  ~ ${String(r.from).padEnd(34)} -> ${r.to}`);
@@ -448,6 +475,14 @@ async function main() {
   let linked = 0;
 
   if (!DRY_RUN) {
+    if (PRUNE && prunes.length) {
+      console.log("\npruning…");
+      await api("PATCH", `/collections/${MODEL_VERSIONS_ID}/items`, {
+        items: prunes.map((p) => ({ id: p.id, fieldData: { "shown-on": p.shownOn } })),
+      });
+      console.log(`  ${prunes.length} item(s) unlinked`);
+    }
+
     if (RENAME && renames.length) {
       console.log("\nrenaming…");
       for (let i = 0; i < renames.length; i += 100) {

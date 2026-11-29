@@ -9,6 +9,10 @@ on:
         description: "Dry run: print the plan, write nothing"
         type: boolean
         default: true
+      prune:
+        description: "Unlink curated vendors (Copilot) from items not on their list"
+        type: boolean
+        default: false
       rename:
         description: "Also set name/version-label of existing items to the current Arena name"
         type: boolean
@@ -32,4 +36,4 @@ jobs:
       - name: Seed Model Versions
         env:
           WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
-        run: node --env-file-if-exists=.env src/webflow-seed.js ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.rename && '--rename' || '' }}
+        run: node --env-file-if-exists=.env src/webflow-seed.js ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.rename && '--rename' || '' }} ${{ inputs.prune && '--prune' || '' }}

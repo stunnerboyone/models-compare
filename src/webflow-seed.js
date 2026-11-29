@@ -45,6 +45,10 @@ const MODEL_VERSIONS_ID = "6aa6df5545b8d20c8c2936d2";
 const MODELS_ID = "6a72e32efc969860203df096";
 
 const DRY_RUN = process.argv.includes("--dry-run");
+// Names are human-owned, so renaming existing items is opt-in: --rename sets
+// name and version-label of every existing item to its current Arena name in
+// the same format new items get ("Claude Fable 5.1 (Max)"). Slug untouched.
+const RENAME = process.argv.includes("--rename");
 
 // How many models each vendor page gets seeded with. webflow-sync.js uses
 // the count of items already on the page instead, so a page a human has
@@ -300,10 +304,16 @@ async function main() {
   const resolveKey = makeResolver(buildIndex(snapshot.models, warnings), await readAliases(ALIASES));
   const existingByKey = new Map();
   const vendorsWithItems = new Set();
+  const renames = [];
   for (const it of existingItems) {
     for (const id of it.fieldData?.["shown-on"] ?? []) vendorsWithItems.add(id);
     const model = resolveKey(it.fieldData?.["arena-model-name"]);
-    if (model) existingByKey.set(model.arena_model_name, it);
+    if (!model) continue;
+    existingByKey.set(model.arena_model_name, it);
+    const target = humanName(model.arena_model_name);
+    if (it.fieldData?.name !== target || it.fieldData?.["version-label"] !== target) {
+      renames.push({ id: it.id, from: it.fieldData?.name, to: target });
+    }
   }
   console.log(`cms:      ${existingItems.length} items in Model Versions`);
 
@@ -422,6 +432,11 @@ async function main() {
     }
   }
 
+  if (renames.length) {
+    console.log(`\nrename${RENAME ? "" : " (needs --rename)"}:`);
+    for (const r of renames) console.log(`  ~ ${String(r.from).padEnd(34)} -> ${r.to}`);
+  }
+
   if (links.length) {
     console.log("\nlink (append to shown-on):");
     for (const l of links) {
@@ -433,6 +448,17 @@ async function main() {
   let linked = 0;
 
   if (!DRY_RUN) {
+    if (RENAME && renames.length) {
+      console.log("\nrenaming…");
+      for (let i = 0; i < renames.length; i += 100) {
+        const chunk = renames.slice(i, i + 100);
+        await api("PATCH", `/collections/${MODEL_VERSIONS_ID}/items`, {
+          items: chunk.map((r) => ({ id: r.id, fieldData: { name: r.to, "version-label": r.to } })),
+        });
+        console.log(`  ${chunk.length} item(s) renamed`);
+      }
+    }
+
     if (creates.length) {
       console.log("\ncreating drafts…");
       const chunkSize = 100;

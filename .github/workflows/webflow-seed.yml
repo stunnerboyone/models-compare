@@ -9,6 +9,10 @@ on:
         description: "Dry run: print the plan, write nothing"
         type: boolean
         default: true
+      rename:
+        description: "Also set name/version-label of existing items to the current Arena name"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -28,4 +32,4 @@ jobs:
       - name: Seed Model Versions
         env:
           WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
-        run: node --env-file-if-exists=.env src/webflow-seed.js ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node --env-file-if-exists=.env src/webflow-seed.js ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.rename && '--rename' || '' }}

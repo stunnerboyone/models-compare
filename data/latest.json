@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-30T22:35:53.408Z",
+  "generated_at": "2026-12-02T02:09:18.149Z",
   "arena": {
     "published_at": "2026-11-22",
     "source": "https://arena.ai/leaderboard",
@@ -29,8 +29,8 @@
       "openrouter_id": "google/gemini-4-carbon",
       "released_at": "2026-11-10",
       "context_length": 1048576,
-      "price_input_per_mtok": 2,
-      "price_output_per_mtok": 10,
+      "price_input_per_mtok": 4,
+      "price_output_per_mtok": 20,
       "price_match": "strict",
       "price_source": "official",
       "price_provider": "google",
@@ -58,8 +58,8 @@
       "openrouter_id": "google/gemini-4-argon",
       "released_at": "2026-10-13",
       "context_length": 1048576,
-      "price_input_per_mtok": 2,
-      "price_output_per_mtok": 10,
+      "price_input_per_mtok": 4,
+      "price_output_per_mtok": 20,
       "price_match": "strict",
       "price_source": "official",
       "price_provider": "google",
@@ -716,8 +716,8 @@
       "openrouter_id": "openai/gpt-5.6-sol",
       "released_at": "2026-07-09",
       "context_length": 1050000,
-      "price_input_per_mtok": 4,
-      "price_output_per_mtok": 20,
+      "price_input_per_mtok": 5,
+      "price_output_per_mtok": 30,
       "price_match": "strict",
       "price_source": "official",
       "price_provider": "openai",
@@ -2176,8 +2176,8 @@
       "openrouter_id": "tencent/hy3",
       "released_at": "2026-07-06",
       "context_length": 262144,
-      "price_input_per_mtok": 0.0825,
-      "price_output_per_mtok": 0.33,
+      "price_input_per_mtok": 0.132,
+      "price_output_per_mtok": 0.528,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -2208,7 +2208,7 @@
       "price_source": "official",
       "price_provider": "alibaba",
       "modelsdev_id": "qwen3.7-plus",
-      "knowledge_cutoff": "2025-04"
+      "knowledge_cutoff": null
     },
     {
       "arena_model_name": "GPT-5.1 (High)",
@@ -2292,10 +2292,7 @@
       "price_input_per_mtok": 3,
       "price_output_per_mtok": 15,
       "price_match": "strict",
-      "price_source": "official",
-      "price_provider": "anthropic",
-      "modelsdev_id": "claude-sonnet-4-5",
-      "knowledge_cutoff": "2025-01-31"
+      "price_source": "openrouter"
     },
     {
       "arena_model_name": "DeepSeek-V4-Pro Preview (High)",
@@ -2665,11 +2662,11 @@
       "arena_votes": 124637,
       "canonical_id": "gemini-2.5-pro",
       "reasoning_mode": null,
-      "openrouter_id": "google/gemini-2.5-pro",
+      "openrouter_id": "google/gemini-2.5-pro-preview",
       "released_at": "2025-06-17",
       "context_length": 1048576,
-      "price_input_per_mtok": 1.25,
-      "price_output_per_mtok": 10,
+      "price_input_per_mtok": 0.75,
+      "price_output_per_mtok": 3.75,
       "price_match": "strict",
       "price_source": "official",
       "price_provider": "google",
@@ -2813,7 +2810,7 @@
       "price_source": "official",
       "price_provider": "alibaba",
       "modelsdev_id": "qwen3.6-plus",
-      "knowledge_cutoff": "2025-04"
+      "knowledge_cutoff": null
     },
     {
       "arena_model_name": "ChatGPT-4o Latest (20250326)",
@@ -3279,7 +3276,7 @@
       "openrouter_id": "reflection/beam-1.0-501b-a23b",
       "released_at": "2026-10-16",
       "context_length": 1048576,
-      "price_input_per_mtok": 0.3,
+      "price_input_per_mtok": 0.25,
       "price_output_per_mtok": 1,
       "price_match": "strict",
       "price_source": "openrouter"
@@ -4450,15 +4447,15 @@
       "arena_votes": 124811,
       "canonical_id": "gemini-2.5-flash",
       "reasoning_mode": null,
-      "openrouter_id": "google/gemini-2.5-flash",
-      "released_at": "2025-06-17",
-      "context_length": 1048576,
+      "openrouter_id": null,
       "price_input_per_mtok": 0.3,
       "price_output_per_mtok": 2.5,
-      "price_match": "strict",
       "price_source": "official",
       "price_provider": "google",
+      "price_match": "strict",
       "modelsdev_id": "gemini-2.5-flash",
+      "released_at": "2025-06-17",
+      "context_length": 1048576,
       "knowledge_cutoff": "2025-01"
     },
     {
@@ -5793,7 +5790,7 @@
       "released_at": "2025-03-12",
       "context_length": 131072,
       "price_input_per_mtok": 0.08,
-      "price_output_per_mtok": 0.16,
+      "price_output_per_mtok": 0.45,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -6214,8 +6211,8 @@
       "openrouter_id": "openai/gpt-oss-120b",
       "released_at": "2025-08-05",
       "context_length": 131072,
-      "price_input_per_mtok": 0.05,
-      "price_output_per_mtok": 0.25,
+      "price_input_per_mtok": 0.03,
+      "price_output_per_mtok": 0.187,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -7561,8 +7558,8 @@
       "openrouter_id": "openai/gpt-oss-20b",
       "released_at": "2025-08-05",
       "context_length": 131072,
-      "price_input_per_mtok": 0.075,
-      "price_output_per_mtok": 0.3,
+      "price_input_per_mtok": 0.17,
+      "price_output_per_mtok": 0.36,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -8006,8 +8003,8 @@
       "openrouter_id": "google/gemma-3-4b-it",
       "released_at": "2025-03-13",
       "context_length": 131072,
-      "price_input_per_mtok": 0.04,
-      "price_output_per_mtok": 0.05,
+      "price_input_per_mtok": 0.05,
+      "price_output_per_mtok": 0.1,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -11454,7 +11451,7 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-11-30T22:35:53.408Z",
+    "fetched_at": "2026-12-02T02:09:18.149Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"
@@ -11462,9 +11459,9 @@
     "unit": "USD per 1M tokens",
     "note": "Each model carries price_source: 'official' is the vendor's own list price from models.dev and can be published as such; 'openrouter' includes OpenRouter's service fee and must be labelled accordingly.",
     "matched": 169,
-    "official": 114,
-    "matched_strict": 132,
-    "matched_loose": 37,
+    "official": 113,
+    "matched_strict": 131,
+    "matched_loose": 38,
     "blocked_ambiguous": 13,
     "unmatched": 258,
     "coverage_top50": 44,

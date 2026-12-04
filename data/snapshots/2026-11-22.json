@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-02T06:55:51.050Z",
+  "generated_at": "2026-12-04T14:46:12.129Z",
   "arena": {
     "published_at": "2026-11-22",
     "source": "https://arena.ai/leaderboard",
@@ -2451,8 +2451,8 @@
       "openrouter_id": "moonshotai/kimi-k2.5",
       "released_at": "2026-01-27",
       "context_length": 262144,
-      "price_input_per_mtok": 0.6,
-      "price_output_per_mtok": 3,
+      "price_input_per_mtok": 0.5,
+      "price_output_per_mtok": 2.5,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -2474,9 +2474,9 @@
       "arena_votes": 12270,
       "canonical_id": "step-5-preview",
       "reasoning_mode": null,
-      "openrouter_id": "stepfun/step-5-preview",
+      "openrouter_id": "stepfun/step-5",
       "released_at": "2026-09-16",
-      "context_length": 262144,
+      "context_length": 1048576,
       "price_input_per_mtok": 1.04613,
       "price_output_per_mtok": 2.98895,
       "price_match": "strict",
@@ -2916,7 +2916,7 @@
       "reasoning_mode": null,
       "openrouter_id": "z-ai/glm-4.7",
       "released_at": "2025-12-22",
-      "context_length": 204800,
+      "context_length": 202752,
       "price_input_per_mtok": 0.6,
       "price_output_per_mtok": 2.2,
       "price_match": "strict",
@@ -3276,7 +3276,7 @@
       "openrouter_id": "reflection/beam-1.0-501b-a23b",
       "released_at": "2026-10-16",
       "context_length": 1048576,
-      "price_input_per_mtok": 0.25,
+      "price_input_per_mtok": 0.3,
       "price_output_per_mtok": 1,
       "price_match": "strict",
       "price_source": "openrouter"
@@ -3646,8 +3646,8 @@
       "openrouter_id": "deepseek/deepseek-v3.2",
       "released_at": "2025-12-01",
       "context_length": 163840,
-      "price_input_per_mtok": 0.26,
-      "price_output_per_mtok": 0.38,
+      "price_input_per_mtok": 0.259,
+      "price_output_per_mtok": 0.8,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -3756,8 +3756,8 @@
       "openrouter_id": "deepseek/deepseek-v3.2",
       "released_at": "2025-12-01",
       "context_length": 163840,
-      "price_input_per_mtok": 0.26,
-      "price_output_per_mtok": 0.38,
+      "price_input_per_mtok": 0.259,
+      "price_output_per_mtok": 0.8,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -3835,7 +3835,7 @@
       "released_at": "2025-05-28",
       "context_length": 163840,
       "price_input_per_mtok": 0.5,
-      "price_output_per_mtok": 2.18,
+      "price_output_per_mtok": 2.15,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -5095,13 +5095,13 @@
       "arena_votes": 44781,
       "canonical_id": "o4-mini",
       "reasoning_mode": null,
-      "openrouter_id": "openai/o4-mini:batch",
-      "released_at": "2025-04-16",
-      "context_length": 200000,
-      "price_input_per_mtok": 0.55,
-      "price_output_per_mtok": 2.2,
-      "price_match": "strict",
-      "price_source": "openrouter"
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
     },
     {
       "arena_model_name": "Claude Sonnet 4 (20250514)",
@@ -5890,13 +5890,13 @@
       "arena_votes": 18589,
       "canonical_id": "o3-mini",
       "reasoning_mode": "high",
-      "openrouter_id": "openai/o3-mini:batch",
-      "released_at": "2025-01-31",
-      "context_length": 200000,
-      "price_input_per_mtok": 0.55,
-      "price_output_per_mtok": 2.2,
-      "price_match": "strict",
-      "price_source": "openrouter"
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
     },
     {
       "arena_model_name": "amazon-nova-experimental-chat (11-10)",
@@ -6312,13 +6312,13 @@
       "arena_votes": 56686,
       "canonical_id": "o3-mini",
       "reasoning_mode": null,
-      "openrouter_id": "openai/o3-mini:batch",
-      "released_at": "2025-01-31",
-      "context_length": 200000,
-      "price_input_per_mtok": 0.55,
-      "price_output_per_mtok": 2.2,
-      "price_match": "strict",
-      "price_source": "openrouter"
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
     },
     {
       "arena_model_name": "amazon-nova-experimental-chat (10-20)",
@@ -7185,13 +7185,13 @@
       "arena_votes": 98114,
       "canonical_id": "gpt-4-turbo",
       "reasoning_mode": null,
-      "openrouter_id": "openai/gpt-4-turbo:batch",
-      "released_at": "2024-04-09",
-      "context_length": 128000,
-      "price_input_per_mtok": 5,
-      "price_output_per_mtok": 15,
-      "price_match": "strict",
-      "price_source": "openrouter"
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
     },
     {
       "arena_model_name": "Gemini 1.5 Pro (001)",
@@ -11451,19 +11451,19 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-12-02T06:55:51.050Z",
+    "fetched_at": "2026-12-04T14:46:12.129Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"
     },
     "unit": "USD per 1M tokens",
     "note": "Each model carries price_source: 'official' is the vendor's own list price from models.dev and can be published as such; 'openrouter' includes OpenRouter's service fee and must be labelled accordingly.",
-    "matched": 169,
+    "matched": 165,
     "official": 113,
-    "matched_strict": 131,
-    "matched_loose": 38,
-    "blocked_ambiguous": 13,
-    "unmatched": 258,
+    "matched_strict": 126,
+    "matched_loose": 39,
+    "blocked_ambiguous": 9,
+    "unmatched": 262,
     "coverage_top50": 44,
     "unmatched_models": [
       {
@@ -11730,7 +11730,7 @@
         "canonical": "kimi-k2-preview-0905",
         "loose": "kimi-k2",
         "org": "moonshot",
-        "reason": "ambiguous"
+        "reason": "not on openrouter"
       },
       {
         "arena": "Grok 4 Fast (Non-Reasoning)",
@@ -11744,7 +11744,7 @@
         "canonical": "kimi-k2-preview-0711",
         "loose": "kimi-k2",
         "org": "moonshot",
-        "reason": "ambiguous"
+        "reason": "not on openrouter"
       },
       {
         "arena": "ERNIE-5.0-Preview (1022)",
@@ -11908,6 +11908,13 @@
         "reason": "not on openrouter"
       },
       {
+        "arena": "o4-mini (2025-04-16)",
+        "canonical": "o4-mini",
+        "loose": "o4-mini",
+        "org": "openai",
+        "reason": "not on openrouter"
+      },
+      {
         "arena": "Claude Sonnet 4 (20250514)",
         "canonical": "claude-sonnet-4",
         "loose": "claude-sonnet-4",
@@ -12041,6 +12048,13 @@
         "reason": "not on openrouter"
       },
       {
+        "arena": "o3-mini (High)",
+        "canonical": "o3-mini",
+        "loose": "o3-mini",
+        "org": "openai",
+        "reason": "not on openrouter"
+      },
+      {
         "arena": "amazon-nova-experimental-chat (11-10)",
         "canonical": "amazon-nova-experimental-chat",
         "loose": "amazon-nova-experimental-chat",
@@ -12115,6 +12129,13 @@
         "canonical": "hunyuan-turbos",
         "loose": "hunyuan-turbos",
         "org": "tencent",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "o3-mini",
+        "canonical": "o3-mini",
+        "loose": "o3-mini",
+        "org": "openai",
         "reason": "not on openrouter"
       },
       {
@@ -12279,6 +12300,13 @@
         "reason": "not on openrouter"
       },
       {
+        "arena": "GPT-4 Turbo (2024-04-09)",
+        "canonical": "gpt-4-turbo",
+        "loose": "gpt-4-turbo",
+        "org": "openai",
+        "reason": "not on openrouter"
+      },
+      {
         "arena": "Gemini 1.5 Pro (001)",
         "canonical": "gemini-1.5-pro-001",
         "loose": "gemini-1.5-pro-001",
@@ -12367,14 +12395,14 @@
         "canonical": "gpt-4-turbo-preview-0125",
         "loose": "gpt-4-turbo",
         "org": "openai",
-        "reason": "ambiguous"
+        "reason": "not on openrouter"
       },
       {
         "arena": "GPT-4 Turbo Preview (1106)",
         "canonical": "gpt-4-turbo-preview-1106",
         "loose": "gpt-4-turbo",
         "org": "openai",
-        "reason": "ambiguous"
+        "reason": "not on openrouter"
       },
       {
         "arena": "Hunyuan Standard (2025-02-10)",

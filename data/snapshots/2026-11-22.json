@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-05T15:31:05.008Z",
+  "generated_at": "2026-12-05T17:59:08.112Z",
   "arena": {
     "published_at": "2026-11-22",
     "source": "https://arena.ai/leaderboard",
@@ -2176,8 +2176,8 @@
       "openrouter_id": "tencent/hy3",
       "released_at": "2026-07-06",
       "context_length": 262144,
-      "price_input_per_mtok": 0.132,
-      "price_output_per_mtok": 0.528,
+      "price_input_per_mtok": 0.0825,
+      "price_output_per_mtok": 0.33,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -3337,7 +3337,7 @@
       "price_source": "official",
       "price_provider": "openai",
       "modelsdev_id": "o3",
-      "knowledge_cutoff": "2024-05"
+      "knowledge_cutoff": "2024-06"
     },
     {
       "arena_model_name": "Grok 4.1 Fast (Reasoning)",
@@ -4213,7 +4213,7 @@
       "price_source": "official",
       "price_provider": "openai",
       "modelsdev_id": "gpt-4.1",
-      "knowledge_cutoff": "2024-04"
+      "knowledge_cutoff": "2024-06"
     },
     {
       "arena_model_name": "Claude Opus 4 (20250514)",
@@ -5422,7 +5422,7 @@
       "price_source": "official",
       "price_provider": "openai",
       "modelsdev_id": "gpt-4.1-mini",
-      "knowledge_cutoff": "2024-04"
+      "knowledge_cutoff": "2024-06"
     },
     {
       "arena_model_name": "Qwen3-30B-A3B-Instruct (2507)",
@@ -6451,7 +6451,7 @@
       "price_source": "official",
       "price_provider": "openai",
       "modelsdev_id": "gpt-4o",
-      "knowledge_cutoff": "2023-09"
+      "knowledge_cutoff": "2023-10"
     },
     {
       "arena_model_name": "Qwen-Plus (0125)",
@@ -6853,7 +6853,7 @@
       "price_source": "official",
       "price_provider": "openai",
       "modelsdev_id": "gpt-4o",
-      "knowledge_cutoff": "2023-09"
+      "knowledge_cutoff": "2023-10"
     },
     {
       "arena_model_name": "Llama 3.1 405B Instruct (BF16)",
@@ -7535,7 +7535,7 @@
       "price_source": "official",
       "price_provider": "openai",
       "modelsdev_id": "gpt-4o-mini",
-      "knowledge_cutoff": "2023-09"
+      "knowledge_cutoff": "2023-10"
     },
     {
       "arena_model_name": "gpt-oss-20b",
@@ -7558,8 +7558,8 @@
       "openrouter_id": "openai/gpt-oss-20b",
       "released_at": "2025-08-05",
       "context_length": 131072,
-      "price_input_per_mtok": 0.17,
-      "price_output_per_mtok": 0.36,
+      "price_input_per_mtok": 0.03,
+      "price_output_per_mtok": 0.13,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -11451,7 +11451,7 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-12-05T15:31:05.008Z",
+    "fetched_at": "2026-12-05T17:59:08.112Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"

@@ -215,6 +215,7 @@ export function plan(existing, wanted) {
   const bySlug = new Map(existing.map((it) => [it.fieldData?.slug, it]));
   const create = [];
   const update = [];
+  const publish = [];
   for (const w of wanted) {
     const cur = bySlug.get(w.slug);
     bySlug.delete(w.slug);
@@ -224,12 +225,15 @@ export function plan(existing, wanted) {
     }
     const changed = Object.entries(w.fieldData).filter(([k, v]) => !same(cur.fieldData?.[k], v));
     if (changed.length || cur.isDraft || cur.isArchived) update.push({ id: cur.id, slug: w.slug, fieldData: w.fieldData, changed: changed.map(([k]) => k) });
+    // Saved earlier but never published (e.g. the collection was not on the
+    // published site yet): publish without patching.
+    else if (!cur.lastPublished || Date.parse(cur.lastUpdated) > Date.parse(cur.lastPublished)) publish.push(cur.id);
   }
-  return { create, update, remove: [...bySlug.values()] };
+  return { create, update, publish, remove: [...bySlug.values()] };
 }
 
 async function apply(collectionId, label, p) {
-  const touched = [];
+  const touched = [...(p.publish ?? [])];
   for (let i = 0; i < p.create.length; i += 100) {
     const chunk = p.create.slice(i, i + 100);
     const res = await api("POST", `/collections/${collectionId}/items`, {
@@ -266,7 +270,7 @@ async function apply(collectionId, label, p) {
 }
 
 function report(label, p) {
-  console.log(`${label}: +${p.create.length} new, ~${p.update.length} changed, -${p.remove.length} removed`);
+  console.log(`${label}: +${p.create.length} new, ~${p.update.length} changed, -${p.remove.length} removed, ${p.publish.length} to publish`);
   for (const u of p.update.slice(0, 10)) console.log(`  ~ ${u.slug}: ${u.changed.join(", ") || "publish state"}`);
   for (const r of p.remove.slice(0, 10)) console.log(`  - ${r.fieldData?.slug}`);
 }

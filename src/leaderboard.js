@@ -67,6 +67,12 @@ export function licenseLabel(license) {
   if (/^llama/i.test(x)) x = "Llama";
   else if (/^gemma/i.test(x)) x = "Gemma";
   else if (/^qwen|qianwen/i.test(x)) x = "Qwen";
+  // Slug-style ids ("ltx-2-community-license-agreement") read as words.
+  if (/^[a-z0-9]+(-[a-z0-9.]+)+$/.test(x) && !/^cc-/i.test(x)) {
+    x = x.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+  }
+  x = x.replace(/\s+license(\s+agreement)?$/i, "").trim();
+  if (!x || /^(-|open|other)$/i.test(x)) return "Open";
   return `Open (${x})`;
 }
 

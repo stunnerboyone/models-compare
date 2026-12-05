@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-04T18:02:13.890Z",
+  "generated_at": "2026-12-05T15:31:05.008Z",
   "arena": {
     "published_at": "2026-11-22",
     "source": "https://arena.ai/leaderboard",
@@ -2176,8 +2176,8 @@
       "openrouter_id": "tencent/hy3",
       "released_at": "2026-07-06",
       "context_length": 262144,
-      "price_input_per_mtok": 0.0825,
-      "price_output_per_mtok": 0.33,
+      "price_input_per_mtok": 0.132,
+      "price_output_per_mtok": 0.528,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -3001,8 +3001,8 @@
       "openrouter_id": "google/gemma-4-26b-a4b-it",
       "released_at": "2026-04-03",
       "context_length": 262144,
-      "price_input_per_mtok": 0.09,
-      "price_output_per_mtok": 0.3,
+      "price_input_per_mtok": 0.0675,
+      "price_output_per_mtok": 0.225,
       "price_match": "loose",
       "price_source": "openrouter"
     },
@@ -3646,8 +3646,8 @@
       "openrouter_id": "deepseek/deepseek-v3.2",
       "released_at": "2025-12-01",
       "context_length": 163840,
-      "price_input_per_mtok": 0.26,
-      "price_output_per_mtok": 0.38,
+      "price_input_per_mtok": 0.28,
+      "price_output_per_mtok": 0.42,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -3756,8 +3756,8 @@
       "openrouter_id": "deepseek/deepseek-v3.2",
       "released_at": "2025-12-01",
       "context_length": 163840,
-      "price_input_per_mtok": 0.26,
-      "price_output_per_mtok": 0.38,
+      "price_input_per_mtok": 0.28,
+      "price_output_per_mtok": 0.42,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -6211,8 +6211,8 @@
       "openrouter_id": "openai/gpt-oss-120b",
       "released_at": "2025-08-05",
       "context_length": 131072,
-      "price_input_per_mtok": 0.03,
-      "price_output_per_mtok": 0.187,
+      "price_input_per_mtok": 0.09,
+      "price_output_per_mtok": 0.36,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -6928,8 +6928,8 @@
       "openrouter_id": "amazon/nova-2-lite-v1",
       "released_at": "2025-12-02",
       "context_length": 1000000,
-      "price_input_per_mtok": 0.3,
-      "price_output_per_mtok": 2.5,
+      "price_input_per_mtok": 0.33,
+      "price_output_per_mtok": 2.75,
       "price_match": "loose",
       "price_source": "openrouter"
     },
@@ -11451,7 +11451,7 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-12-04T18:02:13.890Z",
+    "fetched_at": "2026-12-05T15:31:05.008Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"

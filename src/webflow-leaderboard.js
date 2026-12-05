@@ -11,7 +11,7 @@
  *   node --env-file-if-exists=.env src/webflow-leaderboard.js            # write
  *   node --env-file-if-exists=.env src/webflow-leaderboard.js --dry-run  # print plan only
  *
- * Needs WEBFLOW_TOKEN with sites:read, cms:read, cms:write.
+ * Needs WEBFLOW_TOKEN with cms:read, cms:write.
  */
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -25,6 +25,8 @@ const DRY = process.argv.includes("--dry-run");
 
 // Any collection we already sync lives on the target site; used to find it.
 const ANCHOR_COLLECTION = "6aa6df5545b8d20c8c2936d2"; // Model Versions
+// ai.setapp.com — data-wf-site on the live page.
+const SITE_ID = "6a073f70e995e81c0dd7cb2e";
 const TOP_N = 50;
 
 const ROWS = {
@@ -90,7 +92,7 @@ async function api(method, path, body) {
       continue;
     }
     if (res.status === 401) throw new Error("401 — token rejected");
-    if (res.status === 403) throw new Error(`403 on ${method} ${path} — token lacks a scope (sites:read, cms:read, cms:write)`);
+    if (res.status === 403) throw new Error(`403 on ${method} ${path} — token lacks a scope (cms:read, cms:write)`);
     if (!res.ok) throw new Error(`HTTP ${res.status} on ${method} ${path}: ${(await res.text()).slice(0, 400)}`);
     return res.status === 204 ? {} : res.json();
   }
@@ -167,12 +169,10 @@ export function buildItems(data) {
 }
 
 async function findSiteId() {
-  const { sites } = await api("GET", "/sites");
-  for (const s of sites ?? []) {
-    const { collections } = await api("GET", `/sites/${s.id}/collections`);
-    if (collections?.some((c) => c.id === ANCHOR_COLLECTION)) return { siteId: s.id, collections };
-  }
-  throw new Error("no site holds the Model Versions collection — wrong token?");
+  // Listing /sites needs sites:read, which the token lacks; cms:read is enough here.
+  const { collections } = await api("GET", `/sites/${SITE_ID}/collections`);
+  if (!collections?.some((c) => c.id === ANCHOR_COLLECTION)) throw new Error(`site ${SITE_ID} has no Model Versions collection — wrong site id?`);
+  return { siteId: SITE_ID, collections };
 }
 
 async function ensureCollection(siteId, existing, spec) {

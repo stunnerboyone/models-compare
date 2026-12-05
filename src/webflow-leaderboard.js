@@ -48,6 +48,7 @@ const ROWS = {
     { slug: "is-open", type: "Switch", displayName: "Is Open" },
     { slug: "on-gateway", type: "Switch", displayName: "On Gateway" },
     { slug: "gateway-id", type: "PlainText", displayName: "Gateway ID" },
+    { slug: "score-label", type: "PlainText", displayName: "Score Label" },
   ],
 };
 
@@ -64,6 +65,7 @@ const BOARDS = {
     { slug: "published", type: "PlainText", displayName: "Published" },
     { slug: "leader", type: "PlainText", displayName: "Leader" },
     { slug: "leader-score", type: "Number", displayName: "Leader Score" },
+    { slug: "votes-short", type: "PlainText", displayName: "Votes Short" },
   ],
 };
 
@@ -99,6 +101,9 @@ async function api(method, path, body) {
 }
 
 const fmt = (n) => Number(n).toLocaleString("en-US");
+// 9,134,567 -> "9.1M+", 412,345 -> "412K+": floor, so the "+" stays true.
+export const short = (n) =>
+  n >= 1e6 ? `${Math.floor(n / 1e5) / 10}M+` : n >= 1e3 ? `${Math.floor(n / 1e3)}K+` : String(n);
 const fmtDate = (d) =>
   d ? new Date(`${String(d).slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : "";
 
@@ -130,6 +135,7 @@ export function buildItems(data) {
           "is-open": r.l !== "Proprietary",
           "on-gateway": Boolean(r.g),
           "gateway-id": r.g ?? "",
+          "score-label": `Arena score ${r.s} ±${r.c}`,
         },
       });
     });
@@ -146,6 +152,7 @@ export function buildItems(data) {
         published: fmtDate(b.published_at),
         leader: lead?.n ?? "",
         "leader-score": lead?.s ?? 0,
+        "votes-short": short(b.votes),
       },
     });
   });
@@ -163,6 +170,7 @@ export function buildItems(data) {
       published: fmtDate(newest),
       leader: "",
       "leader-score": 0,
+      "votes-short": short(data.boards.reduce((a, b) => a + b.votes, 0)),
     },
   });
   return { rows, boards };

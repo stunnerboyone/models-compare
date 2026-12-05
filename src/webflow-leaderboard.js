@@ -66,6 +66,7 @@ const BOARDS = {
     { slug: "leader", type: "PlainText", displayName: "Leader" },
     { slug: "leader-score", type: "Number", displayName: "Leader Score" },
     { slug: "votes-short", type: "PlainText", displayName: "Votes Short" },
+    { slug: "updated-label", type: "PlainText", displayName: "Updated Label" },
   ],
 };
 
@@ -153,6 +154,7 @@ export function buildItems(data) {
         leader: lead?.n ?? "",
         "leader-score": lead?.s ?? 0,
         "votes-short": short(b.votes),
+        "updated-label": `Updated ${fmtDate(b.published_at)}`,
       },
     });
   });
@@ -171,6 +173,7 @@ export function buildItems(data) {
       leader: "",
       "leader-score": 0,
       "votes-short": short(data.boards.reduce((a, b) => a + b.votes, 0)),
+      "updated-label": `Updated ${fmtDate(newest)}`,
     },
   });
   return { rows, boards };

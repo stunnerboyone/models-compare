@@ -39,8 +39,6 @@ export const BOARDS = [
 
 // Language and industry slices are not offered in the Category dropdown.
 const SKIP_CATEGORY = /^(chinese|english|french|german|japanese|korean|polish|russian|spanish|non_english|exclude_ties|hard_prompts_english)$|^industry_/;
-// Categories keep their top rows only; overall keeps everything for "Show all".
-const CATEGORY_ROWS = 100;
 
 const ORG = {
   openai: "OpenAI", google: "Google", alibaba: "Alibaba", anthropic: "Anthropic", meta: "Meta",
@@ -175,7 +173,7 @@ export async function buildLeaderboard({ log = console.log } = {}) {
     const categories = {};
     let published = null;
     for (const c of ["overall", ...cats.filter((x) => x !== "overall")]) {
-      const raw = await rowsFor(b.config, c, c === "overall" ? Infinity : CATEGORY_ROWS);
+      const raw = await rowsFor(b.config, c);
       if (!raw.length) continue;
       published = published ?? raw[0].leaderboard_publish_date;
       categories[c] = raw.map((r) => toRow(r, gw));

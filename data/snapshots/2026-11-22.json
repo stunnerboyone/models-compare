@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-05T17:59:08.112Z",
+  "generated_at": "2026-12-06T15:34:16.727Z",
   "arena": {
     "published_at": "2026-11-22",
     "source": "https://arena.ai/leaderboard",
@@ -2176,8 +2176,8 @@
       "openrouter_id": "tencent/hy3",
       "released_at": "2026-07-06",
       "context_length": 262144,
-      "price_input_per_mtok": 0.0825,
-      "price_output_per_mtok": 0.33,
+      "price_input_per_mtok": 0.132,
+      "price_output_per_mtok": 0.528,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -9251,13 +9251,13 @@
       "arena_votes": 51416,
       "canonical_id": "mixtral-8x22b-instruct-v0.1",
       "reasoning_mode": null,
-      "openrouter_id": "mistralai/mixtral-8x22b-instruct",
-      "released_at": "2024-04-17",
-      "context_length": 65536,
-      "price_input_per_mtok": 2,
-      "price_output_per_mtok": 6,
-      "price_match": "loose",
-      "price_source": "openrouter"
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
     },
     {
       "arena_model_name": "Command R",
@@ -11451,19 +11451,19 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-12-05T17:59:08.112Z",
+    "fetched_at": "2026-12-06T15:34:16.727Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"
     },
     "unit": "USD per 1M tokens",
     "note": "Each model carries price_source: 'official' is the vendor's own list price from models.dev and can be published as such; 'openrouter' includes OpenRouter's service fee and must be labelled accordingly.",
-    "matched": 165,
+    "matched": 164,
     "official": 113,
     "matched_strict": 126,
-    "matched_loose": 39,
-    "blocked_ambiguous": 9,
-    "unmatched": 262,
+    "matched_loose": 38,
+    "blocked_ambiguous": 5,
+    "unmatched": 263,
     "coverage_top50": 44,
     "unmatched_models": [
       {
@@ -12521,7 +12521,7 @@
         "canonical": "gpt-4.0314",
         "loose": "gpt-4",
         "org": "openai",
-        "reason": "ambiguous"
+        "reason": "not on openrouter"
       },
       {
         "arena": "Granite-4.0-H-Small",
@@ -12598,7 +12598,7 @@
         "canonical": "gpt-4.0613",
         "loose": "gpt-4",
         "org": "openai",
-        "reason": "ambiguous"
+        "reason": "not on openrouter"
       },
       {
         "arena": "GLM-4 (0520)",
@@ -12741,6 +12741,13 @@
         "reason": "not on openrouter"
       },
       {
+        "arena": "Mixtral 8x22B Instruct v0.1",
+        "canonical": "mixtral-8x22b-instruct-v0.1",
+        "loose": "mixtral-8x22b-instruct",
+        "org": "mistral",
+        "reason": "not on openrouter"
+      },
+      {
         "arena": "Reka Flash 21B (20240226)",
         "canonical": "reka-flash-21b",
         "loose": "reka-flash-21b",
@@ -12752,7 +12759,7 @@
         "canonical": "gpt-3.5-turbo-0125",
         "loose": "gpt-3.5-turbo",
         "org": "openai",
-        "reason": "ambiguous"
+        "reason": "not on openrouter"
       },
       {
         "arena": "Llama 3 8B Instruct",
@@ -12808,7 +12815,7 @@
         "canonical": "gpt-3.5-turbo-1106",
         "loose": "gpt-3.5-turbo",
         "org": "openai",
-        "reason": "ambiguous"
+        "reason": "not on openrouter"
       },
       {
         "arena": "Qwen1.5-32B-Chat",

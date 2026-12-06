@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-06T15:34:16.727Z",
+  "generated_at": "2026-12-06T17:52:29.258Z",
   "arena": {
     "published_at": "2026-11-22",
     "source": "https://arena.ai/leaderboard",
@@ -2176,8 +2176,8 @@
       "openrouter_id": "tencent/hy3",
       "released_at": "2026-07-06",
       "context_length": 262144,
-      "price_input_per_mtok": 0.132,
-      "price_output_per_mtok": 0.528,
+      "price_input_per_mtok": 0.0825,
+      "price_output_per_mtok": 0.33,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -5156,7 +5156,7 @@
       "price_source": "official",
       "price_provider": "openai",
       "modelsdev_id": "gpt-5-mini",
-      "knowledge_cutoff": "2024-05-30"
+      "knowledge_cutoff": "2024-05-31"
     },
     {
       "arena_model_name": "o1-preview",
@@ -6746,7 +6746,7 @@
       "price_source": "official",
       "price_provider": "openai",
       "modelsdev_id": "gpt-5-nano",
-      "knowledge_cutoff": "2024-05-30"
+      "knowledge_cutoff": "2024-05-31"
     },
     {
       "arena_model_name": "o1-mini",
@@ -11451,7 +11451,7 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-12-06T15:34:16.727Z",
+    "fetched_at": "2026-12-06T17:52:29.258Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"

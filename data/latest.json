@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-06T17:52:29.258Z",
+  "generated_at": "2026-12-07T19:05:48.037Z",
   "arena": {
     "published_at": "2026-11-22",
     "source": "https://arena.ai/leaderboard",
@@ -3001,8 +3001,8 @@
       "openrouter_id": "google/gemma-4-26b-a4b-it",
       "released_at": "2026-04-03",
       "context_length": 262144,
-      "price_input_per_mtok": 0.0675,
-      "price_output_per_mtok": 0.225,
+      "price_input_per_mtok": 0.0765,
+      "price_output_per_mtok": 0.2295,
       "price_match": "loose",
       "price_source": "openrouter"
     },
@@ -3464,8 +3464,8 @@
       "openrouter_id": "nvidia/nemotron-3-ultra-550b-a55b",
       "released_at": "2026-06-04",
       "context_length": 262144,
-      "price_input_per_mtok": 0.5,
-      "price_output_per_mtok": 2.15,
+      "price_input_per_mtok": 0.25,
+      "price_output_per_mtok": 2,
       "price_match": "loose",
       "price_source": "openrouter"
     },
@@ -5790,7 +5790,7 @@
       "released_at": "2025-03-12",
       "context_length": 131072,
       "price_input_per_mtok": 0.08,
-      "price_output_per_mtok": 0.45,
+      "price_output_per_mtok": 0.16,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -11451,7 +11451,7 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-12-06T17:52:29.258Z",
+    "fetched_at": "2026-12-07T19:05:48.037Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"

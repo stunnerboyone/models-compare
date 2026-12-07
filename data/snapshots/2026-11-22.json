@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-07T19:05:48.037Z",
+  "generated_at": "2026-12-07T22:52:25.500Z",
   "arena": {
     "published_at": "2026-11-22",
     "source": "https://arena.ai/leaderboard",
@@ -3001,8 +3001,8 @@
       "openrouter_id": "google/gemma-4-26b-a4b-it",
       "released_at": "2026-04-03",
       "context_length": 262144,
-      "price_input_per_mtok": 0.0765,
-      "price_output_per_mtok": 0.2295,
+      "price_input_per_mtok": 0.04455,
+      "price_output_per_mtok": 0.16335,
       "price_match": "loose",
       "price_source": "openrouter"
     },
@@ -5763,8 +5763,8 @@
       "openrouter_id": "thinkingmachines/inkling-2-mini",
       "released_at": "2026-11-21",
       "context_length": 1048576,
-      "price_input_per_mtok": 0.06,
-      "price_output_per_mtok": 0.24,
+      "price_input_per_mtok": 0.02475,
+      "price_output_per_mtok": 0.099,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -11451,7 +11451,7 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-12-07T19:05:48.037Z",
+    "fetched_at": "2026-12-07T22:52:25.500Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"

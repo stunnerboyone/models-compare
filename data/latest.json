@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-07T22:52:25.500Z",
+  "generated_at": "2026-12-08T18:10:04.526Z",
   "arena": {
     "published_at": "2026-11-22",
     "source": "https://arena.ai/leaderboard",
@@ -774,8 +774,8 @@
       "openrouter_id": "moonshotai/kimi-k3.1-pro",
       "released_at": "2026-10-23",
       "context_length": 1048576,
-      "price_input_per_mtok": 2,
-      "price_output_per_mtok": 10,
+      "price_input_per_mtok": 1.837,
+      "price_output_per_mtok": 9.611,
       "price_match": "loose",
       "price_source": "official",
       "price_provider": "alibaba",
@@ -2202,8 +2202,8 @@
       "openrouter_id": "qwen/qwen3.7-plus",
       "released_at": "2026-06-02",
       "context_length": 1000000,
-      "price_input_per_mtok": 0.4,
-      "price_output_per_mtok": 1.6,
+      "price_input_per_mtok": 0.276,
+      "price_output_per_mtok": 1.101,
       "price_match": "strict",
       "price_source": "official",
       "price_provider": "alibaba",
@@ -3001,8 +3001,8 @@
       "openrouter_id": "google/gemma-4-26b-a4b-it",
       "released_at": "2026-04-03",
       "context_length": 262144,
-      "price_input_per_mtok": 0.04455,
-      "price_output_per_mtok": 0.16335,
+      "price_input_per_mtok": 0.09,
+      "price_output_per_mtok": 0.27,
       "price_match": "loose",
       "price_source": "openrouter"
     },
@@ -5763,8 +5763,8 @@
       "openrouter_id": "thinkingmachines/inkling-2-mini",
       "released_at": "2026-11-21",
       "context_length": 1048576,
-      "price_input_per_mtok": 0.02475,
-      "price_output_per_mtok": 0.099,
+      "price_input_per_mtok": 0.06,
+      "price_output_per_mtok": 0.24,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -8003,8 +8003,8 @@
       "openrouter_id": "google/gemma-3-4b-it",
       "released_at": "2025-03-13",
       "context_length": 131072,
-      "price_input_per_mtok": 0.05,
-      "price_output_per_mtok": 0.1,
+      "price_input_per_mtok": 0.04,
+      "price_output_per_mtok": 0.05,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -11451,7 +11451,7 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-12-07T22:52:25.500Z",
+    "fetched_at": "2026-12-08T18:10:04.526Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"

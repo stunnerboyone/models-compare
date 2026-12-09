@@ -1,0 +1,222 @@
+{
+ "source": "https://docs.google.com/spreadsheets/d/1ZE3L0rqSA6E8l-k3hXjunfI2usnClZ1edFwoGgH9gSg",
+ "read_at": "2026-12-09",
+ "pages": [
+  {
+   "path": "models/perplexity",
+   "h1": "Perplexity AI models comparison",
+   "title": "Perplexity API Models | Perplexity AI API Pricing | Setapp",
+   "description": "What LLMs power Perplexity and what does its API cost? See every Perplexity model side by side with context limits, token prices and best use cases."
+  },
+  {
+   "path": "models/seedance",
+   "h1": "Seedance models comparison",
+   "title": "Seedance API | ByteDance Seedance AI Model Pricing | Setapp",
+   "description": "ByteDance's Seedance turns text and images into video. See how every Seedance model ranks on quality and find the right version for your app."
+  },
+  {
+   "path": "models/kling",
+   "h1": "Kling AI models comparison",
+   "title": "Kling AI API Pricing | Kling AI Video Model Versions | Setapp",
+   "description": "Kling AI turns prompts and images into cinematic video. See how every Kling model ranks on quality and pick the version that fits your project."
+  },
+  {
+   "path": "models/veo",
+   "h1": "Google Veo versions comparison",
+   "title": "Veo API Pricing | Google Veo API for Video Generation | Setapp",
+   "description": "Google's Veo models create high-quality video with native audio. See how each Veo version ranks on quality and choose the right one before you build."
+  },
+  {
+   "path": "models/runway",
+   "h1": "Runway AI models comparison",
+   "title": "Runway API | Runway ML API Pricing & Video Models | Setapp",
+   "description": "Generate and edit video with Runway's AI models. See how each one ranks on quality and how Runway stacks up against other video generators."
+  },
+  {
+   "path": "models/grok-imagine",
+   "h1": "Grok Imagine models comparison",
+   "title": "Grok Imagine API | Grok Image & Video API Pricing | Setapp",
+   "description": "Create video and images with xAI's Grok Imagine. See how its image and video models rank on quality and choose the right one for your app."
+  },
+  {
+   "path": "models/gpt-image",
+   "h1": "GPT Image models comparison",
+   "title": "GPT Image API | OpenAI Image Generation API Pricing | Setapp",
+   "description": "Generate and edit images with OpenAI's GPT Image models. See how each version ranks on image generation and editing quality to find your best fit."
+  },
+  {
+   "path": "models/flux",
+   "h1": "FLUX AI models comparison",
+   "title": "FLUX AI API | Black Forest Labs API Pricing | Setapp",
+   "description": "Black Forest Labs' FLUX models cover image generation, editing and video. See how each one ranks on quality, from open-weight releases to pro models."
+  },
+  {
+   "path": "models/wan",
+   "h1": "Wan AI models comparison",
+   "title": "Wan AI Model API | Alibaba Wan Video Pricing | Setapp",
+   "description": "Alibaba's Wan models generate video from text and images. See how Wan and related Alibaba video models rank on quality, from open to API-only."
+  },
+  {
+   "path": "models/minimax",
+   "h1": "MiniMax AI models comparison",
+   "title": "MiniMax API | MiniMax Hailuo & LLM API Pricing | Setapp",
+   "description": "MiniMax builds open-weight LLMs and Hailuo video models. Compare its language models by context and price, and see how its video models rank."
+  },
+  {
+   "path": "models/kimi",
+   "h1": "Kimi models comparison",
+   "title": "Kimi API | Moonshot AI API Features & Pricing | Setapp",
+   "description": "Moonshot AI's Kimi models are built for long context, coding and agents. Compare Kimi releases by context window, license and token price."
+  },
+  {
+   "path": "models/glm",
+   "h1": "GLM AI models comparison",
+   "title": "Z.ai GLM API | GLM AI Pricing & Benchmarks | Setapp",
+   "description": "Z.ai, formerly Zhipu AI, builds the open-weight GLM family. Compare GLM models by context window, license and API price per 1M tokens."
+  },
+  {
+   "path": "models/luma",
+   "h1": "Luma AI models comparison",
+   "title": "Luma AI API | Luma Ray Video Models & API Pricing | Setapp",
+   "description": "Luma AI's Ray models generate and edit video, while its image models handle stills. See how every Luma model ranks and pick the right one."
+  },
+  {
+   "path": "leaderboard",
+   "h1": "LLM leaderboard",
+   "title": "AI Leaderboard 2026 | Best AI Models Ranked | Setapp",
+   "description": "Which AI model is the best right now? See the top LLMs ranked by millions of human votes, with context windows and API prices to help you choose."
+  },
+  {
+   "path": "compare/perplexity-vs-chatgpt",
+   "h1": "Perplexity vs ChatGPT — benchmark comparison",
+   "title": "Perplexity AI vs ChatGPT Differences | ChatGPT vs Perplexity | Setapp",
+   "description": "Search engine or chatbot? See how Perplexity and ChatGPT differ in answers, sources, coding and price, and which one fits the way you work."
+  },
+  {
+   "path": "compare/perplexity-vs-claude",
+   "h1": "Perplexity vs Claude — benchmark comparison",
+   "title": "Claude vs Perplexity AI Comparison | Perplexity AI vs Claude | Setapp",
+   "description": "Research with cited sources or deep writing and coding help? Compare Perplexity and Claude on sources, reasoning, context and price to pick the right AI."
+  },
+  {
+   "path": "compare/perplexity-vs-gemini",
+   "h1": "Perplexity vs Gemini — benchmark comparison",
+   "title": "Gemini vs Perplexity AI | Perplexity vs Google Gemini 2026 | Setapp",
+   "description": "Both search the web, but in different ways. Compare Perplexity and Google Gemini on answer quality, sources, context and price before you choose."
+  },
+  {
+   "path": "compare/perplexity-vs-grok",
+   "h1": "Perplexity vs Grok — benchmark comparison",
+   "title": "Grok vs Perplexity AI Comparison 2026 | Perplexity vs xAI Grok | Setapp",
+   "description": "Real-time X data or cited web answers? Compare Perplexity and xAI's Grok on research quality, sources, context and pricing to see which suits you."
+  },
+  {
+   "path": "compare/perplexity-vs-copilot",
+   "h1": "Perplexity vs Copilot — benchmark comparison",
+   "title": "Perplexity vs Microsoft Copilot | Copilot vs Perplexity AI | Setapp",
+   "description": "Microsoft 365 assistant or answer engine with sources? Compare Copilot and Perplexity on research, work tasks, models under the hood and price."
+  },
+  {
+   "path": "compare/perplexity-vs-deepseek",
+   "h1": "Perplexity vs DeepSeek — benchmark comparison",
+   "title": "Perplexity AI vs DeepSeek | DeepSeek vs Perplexity Comparison | Setapp",
+   "description": "Cited web search or a low-cost open-weight model? Compare Perplexity and DeepSeek on answer quality, reasoning, context and API price."
+  },
+  {
+   "path": "compare/claude-opus-vs-sonnet",
+   "h1": "Claude Opus vs Sonnet — benchmark comparison",
+   "title": "Sonnet vs Opus for Coding & Cost | Claude Sonnet vs Opus | Setapp",
+   "description": "Opus for the hardest tasks, Sonnet for everyday work. Compare Claude Opus and Sonnet on coding, reasoning, context and token price to know when each pays off."
+  },
+  {
+   "path": "compare/claude-haiku-vs-sonnet",
+   "h1": "Claude Haiku vs Sonnet — benchmark comparison",
+   "title": "Haiku vs Sonnet Cost & Speed | Claude Sonnet vs Haiku | Setapp",
+   "description": "Haiku is fast and cheap, Sonnet is smarter. Compare Claude Haiku and Sonnet on quality, speed, token use and price to choose the right model for each task."
+  },
+  {
+   "path": "compare/claude-fable-vs-opus",
+   "h1": "Claude Fable vs Opus — benchmark comparison",
+   "title": "Fable vs Opus Pricing & Benchmarks | Claude Opus vs Fable | Setapp",
+   "description": "Is Fable worth the premium over Opus? Compare Anthropic's top Claude tiers on coding, reasoning, speed and token cost to see when the upgrade pays off."
+  },
+  {
+   "path": "compare/gpt-sol-vs-terra-vs-luna",
+   "h1": "GPT Sol vs Terra vs Luna — benchmark comparison",
+   "title": "Sol vs Terra vs Luna Differences | ChatGPT Sol, Terra, Luna | Setapp",
+   "description": "Flagship, balanced or fastest? Compare OpenAI's GPT Sol, Terra and Luna tiers on reasoning, speed, context and token price to pick the right one."
+  },
+  {
+   "path": "compare/gemini-pro-vs-flash",
+   "h1": "Gemini Pro vs Flash — benchmark comparison",
+   "title": "Gemini Flash vs Pro Pricing | Gemini Pro vs Gemini Flash | Setapp",
+   "description": "Pro or Flash, and what replaced them in Gemini 4? Compare Google's last Pro and Flash models on quality, context and price per token."
+  },
+  {
+   "path": "compare/qwen-vs-claude",
+   "h1": "Qwen vs Claude — benchmark comparison",
+   "title": "Qwen vs Claude Comparison 2026 | Claude vs Qwen for Coding | Setapp",
+   "description": "Open-weight Qwen or Anthropic's Claude? Compare them on coding, reasoning, context window and token price to see if the cheaper option is good enough."
+  },
+  {
+   "path": "compare/kimi-vs-claude",
+   "h1": "Kimi vs Claude — benchmark comparison",
+   "title": "Kimi AI vs Claude Pricing | Claude vs Kimi for Coding | Setapp",
+   "description": "Moonshot's open-weight Kimi costs far less than Claude, but how close is it? Compare both on coding, agents, context and token price."
+  },
+  {
+   "path": "compare/kimi-vs-deepseek",
+   "h1": "Kimi vs DeepSeek — benchmark comparison",
+   "title": "DeepSeek vs Kimi Comparison 2026 | Kimi AI vs DeepSeek | Setapp",
+   "description": "Two leading Chinese open-weight model families head to head. Compare Kimi and DeepSeek on coding, reasoning, context, licenses and API price."
+  },
+  {
+   "path": "compare/deepseek-vs-qwen",
+   "h1": "DeepSeek vs Qwen — benchmark comparison",
+   "title": "Qwen vs DeepSeek Comparison 2026 | DeepSeek vs Qwen Pricing | Setapp",
+   "description": "Which open-weight family fits your stack? Compare DeepSeek and Qwen on reasoning, coding, model sizes, licenses and API price per token."
+  },
+  {
+   "path": "compare/mistral-vs-claude",
+   "h1": "Mistral vs Claude — benchmark comparison",
+   "title": "Mistral AI vs Claude for Business | Claude vs Mistral | Setapp",
+   "description": "Europe's Mistral or Anthropic's Claude? Compare Le Chat and Claude models on coding, business use, deployment options and token price."
+  },
+  {
+   "path": "compare/llama-vs-chatgpt",
+   "h1": "Llama vs ChatGPT — benchmark comparison",
+   "title": "Meta Llama vs GPT Models | ChatGPT vs Llama Performance | Setapp",
+   "description": "Open-weight Meta Llama or OpenAI's GPT behind ChatGPT? Compare them on quality, cost, self-hosting and licensing to see which fits your project."
+  },
+  {
+   "path": "compare/qwen-vs-chatgpt",
+   "h1": "Qwen vs ChatGPT — benchmark comparison",
+   "title": "Qwen vs GPT Comparison | ChatGPT vs Qwen Key Differences | Setapp",
+   "description": "Alibaba's Qwen or OpenAI's GPT? Compare them on multilingual tasks, coding, reasoning and price, and see where the open-weight option wins."
+  },
+  {
+   "path": "compare/deepseek-vs-llama",
+   "h1": "DeepSeek vs Llama — benchmark comparison",
+   "title": "Llama vs DeepSeek Benchmarks | DeepSeek vs Meta Llama | Setapp",
+   "description": "Two open-weight model families compared. See how DeepSeek and Meta's Llama differ on reasoning, coding, efficiency, licenses and API price."
+  },
+  {
+   "path": "compare/llama-vs-qwen",
+   "h1": "Qwen vs Llama — benchmark comparison",
+   "title": "Llama vs Qwen Benchmarks | Qwen or Llama for Your App | Setapp",
+   "description": "Picking an open-weight model? Compare Qwen and Meta's Llama on reasoning, multilingual skills, model sizes, licenses and hardware needs."
+  },
+  {
+   "path": "compare/llama-vs-mistral",
+   "h1": "Mistral vs Llama — benchmark comparison",
+   "title": "Llama vs Mistral Benchmarks | Llama or Mistral for Your App | Setapp",
+   "description": "Two pioneers of open-weight AI side by side. Compare Mistral and Meta's Llama models on quality, model sizes, licenses and API price."
+  },
+  {
+   "path": "compare/mistral-vs-chatgpt",
+   "h1": "Mistral vs ChatGPT — benchmark comparison",
+   "title": "Mistral AI vs ChatGPT | Le Chat vs ChatGPT Comparison | Setapp",
+   "description": "Is Mistral's Le Chat a real ChatGPT alternative? Compare Mistral and OpenAI models on quality, speed, deployment options and token price."
+  }
+ ]
+}

@@ -41,6 +41,8 @@ export const VENDORS = [
   { label: "Qwen",       org: "alibaba" },
   { label: "Copilot",    org: "openai", ...curated("copilot") },
   { label: "Perplexity", org: "perplexity" },
+  { label: "Kimi",       org: "moonshot", namePrefix: "kimi" },
+  { label: "GLM",        org: "zai", namePrefix: "glm" },
 ];
 
 export const VENDOR_BY_LABEL = new Map(VENDORS.map((v) => [v.label, v]));

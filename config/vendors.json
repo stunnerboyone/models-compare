@@ -115,6 +115,20 @@
       "sources": [],
       "note": "Runs a mix of third-party models plus its own Sonar family. Sonar is not benchmarked on Arena, so it will have no score — decide whether the table shows only the third-party models or needs an extra column.",
       "models": []
+    },
+    "kimi": {
+      "mode": "org",
+      "org": "moonshot",
+      "include": [
+        "kimi"
+      ]
+    },
+    "glm": {
+      "mode": "org",
+      "org": "zai",
+      "include": [
+        "glm"
+      ]
     }
   }
 }

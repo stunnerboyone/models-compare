@@ -1,14 +1,30 @@
 name: webflow-pages
 
-# Manual only. Read-only inspection of the Models / Comparisons collections.
+# Manual only.
+#   inspect        read-only dump of Models / Compares fields and items
+#   sprint2        create sprint 2 pages as CMS drafts (dry run unless apply)
 on:
   workflow_dispatch:
+    inputs:
+      action:
+        description: "What to run"
+        type: choice
+        options: [inspect, sprint2]
+        default: inspect
+      apply:
+        description: "sprint2 only: write to Webflow (otherwise dry run)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
+concurrency:
+  group: webflow-sync
+  cancel-in-progress: false
+
 jobs:
-  inspect:
+  run:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,6 +32,12 @@ jobs:
         with:
           node-version: "22"
       - name: Inspect collections
+        if: inputs.action == 'inspect'
         env:
           WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
         run: node src/webflow-pages-inspect.js
+      - name: Sprint 2 pages
+        if: inputs.action == 'sprint2'
+        env:
+          WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
+        run: node src/webflow-sprint2.js ${{ inputs.apply && '--apply' || '' }}

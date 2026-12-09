@@ -91,5 +91,8 @@ if (!updates.length) { console.log('nothing to update'); process.exit(0); }
 if (!APPLY) { console.log('DRY RUN, nothing written. Re-run with --apply.'); process.exit(0); }
 await api('/collections/' + C_COMPARES + '/items', { method: 'PATCH', body: JSON.stringify({ items: updates }) });
 console.log('patched staged');
-const res = await api('/collections/' + C_COMPARES + '/items/live', { method: 'PATCH', body: JSON.stringify({ items: updates }) });
+// Draft pages (not published yet) have no live copy to patch.
+const liveUpdates = updates.filter((u) => liveById.has(u.id));
+if (!liveUpdates.length) { console.log('no published items to patch live'); process.exit(0); }
+const res = await api('/collections/' + C_COMPARES + '/items/live', { method: 'PATCH', body: JSON.stringify({ items: liveUpdates }) });
 console.log('patched live:', (res.items || []).length, 'item(s)');

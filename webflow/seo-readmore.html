@@ -1,0 +1,36 @@
+<!-- SEO text block: H2 + 2 paragraphs visible, the rest under Read more / See less. Same code as the Compares template, plus a page background
+     for templates whose body is white. Used as a Code Embed inside .seo-section on the Models and Tools
+     templates, and as the whole block (section + text + button + this code) on /, /models, /tools, /compare. -->
+<style>
+  .seo-section { background-color: #050505; }
+  .seo-text:not(.is-open) > :nth-child(n+4) { display: none; }
+  .seo-text { scroll-margin-top: 110px; }
+  .seo-text h2 { margin: 48px 0 16px; font-size: 32px; line-height: 40px; }
+  .seo-text h2:first-child { margin-top: 0; }
+  .seo-text p,
+  .seo-text li { font-size: 16px; line-height: 26px; color: rgba(255, 255, 255, .75); }
+  .seo-text p { margin: 0 0 16px; }
+  .seo-text ul { margin: 0 0 16px; padding-left: 22px; }
+  .seo-text li { margin-bottom: 8px; }
+  .seo-text strong { color: #fff; }
+  .seo-text a { font-size: inherit; line-height: inherit; }
+  .seo-more { margin-top: 16px; }
+  @media (max-width: 767px) {
+    .seo-text h2 { margin-top: 32px; font-size: 22px; line-height: 30px; }
+    .seo-more { width: 100%; }
+  }
+</style>
+<script>
+(function () {
+  var text = document.querySelector('.seo-text');
+  var btn = document.querySelector('.seo-more');
+  if (!text || !btn) return;
+  btn.setAttribute('aria-expanded', 'false');
+  btn.addEventListener('click', function () {
+    var open = text.classList.toggle('is-open');
+    btn.textContent = open ? 'See less' : 'Read more';
+    btn.setAttribute('aria-expanded', String(open));
+    if (!open) text.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>

@@ -3,16 +3,17 @@ name: webflow-pages
 # Manual only.
 #   inspect        read-only dump of Models / Compares fields and items
 #   sprint2        create sprint 2 pages as CMS drafts (dry run unless apply)
+#   content        SEO text + FAQ for Models/Tools, Transcrybe slogan (dry run unless apply)
 on:
   workflow_dispatch:
     inputs:
       action:
         description: "What to run"
         type: choice
-        options: [inspect, sprint2]
+        options: [inspect, sprint2, content]
         default: inspect
       apply:
-        description: "sprint2 only: write to Webflow (otherwise dry run)"
+        description: "sprint2/content: write to Webflow (otherwise dry run)"
         type: boolean
         default: false
 
@@ -41,3 +42,8 @@ jobs:
         env:
           WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
         run: node src/webflow-sprint2.js ${{ inputs.apply && '--apply' || '' }}
+      - name: Site content
+        if: inputs.action == 'content'
+        env:
+          WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
+        run: node scripts/site-content.mjs ${{ inputs.apply && '--apply' || '' }}

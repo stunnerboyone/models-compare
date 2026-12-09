@@ -1,0 +1,1439 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-09T20:47:41.966Z",
+  "arena": {
+    "published_at": "2026-11-19",
+    "source": "https://arena.ai/leaderboard",
+    "license": "CC-BY-4.0",
+    "attribution_required": true
+  },
+  "models": [
+    {
+      "arena_model_name": "GPT-5.6 Sol (xHigh)",
+      "organization": "openai",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1253.6,
+          "score_lower": 1247,
+          "score_upper": 1260.3,
+          "rank": 1,
+          "votes": 68265
+        }
+      },
+      "arena_score": 1253.6,
+      "arena_rank": 1,
+      "arena_votes": 68265,
+      "canonical_id": "gpt-5.6-sol",
+      "reasoning_mode": "xhigh",
+      "openrouter_id": "openai/gpt-5.6-sol",
+      "released_at": "2026-07-09",
+      "context_length": 1050000,
+      "price_input_per_mtok": 5,
+      "price_output_per_mtok": 30,
+      "price_match": "strict",
+      "price_source": "official",
+      "price_provider": "openai",
+      "modelsdev_id": "gpt-5.6-sol",
+      "knowledge_cutoff": "2026-02-16"
+    },
+    {
+      "arena_model_name": "GPT-6.1 Sol (Max)",
+      "organization": "openai",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1248.9,
+          "score_lower": 1241.4,
+          "score_upper": 1256.4,
+          "rank": 2,
+          "votes": 33142
+        }
+      },
+      "arena_score": 1248.9,
+      "arena_rank": 2,
+      "arena_votes": 33142,
+      "canonical_id": "gpt-6.1-sol-max",
+      "reasoning_mode": null,
+      "openrouter_id": "openai/gpt-6.1-sol",
+      "released_at": "2026-09-29",
+      "context_length": 1050000,
+      "price_input_per_mtok": 2,
+      "price_output_per_mtok": 10,
+      "price_match": "loose",
+      "price_source": "official",
+      "price_provider": "openai",
+      "modelsdev_id": "gpt-6.1-sol",
+      "knowledge_cutoff": "2026-04-30"
+    },
+    {
+      "arena_model_name": "GPT-6.2 Astra (Max)",
+      "organization": "openai",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1248.8,
+          "score_lower": 1228.2,
+          "score_upper": 1269.5,
+          "rank": 3,
+          "votes": 1077
+        }
+      },
+      "arena_score": 1248.8,
+      "arena_rank": 3,
+      "arena_votes": 1077,
+      "canonical_id": "gpt-6.2-astra-max",
+      "reasoning_mode": null,
+      "openrouter_id": "openai/gpt-6.2-astra",
+      "released_at": "2026-11-17",
+      "context_length": 1050000,
+      "price_input_per_mtok": 8,
+      "price_output_per_mtok": 40,
+      "price_match": "loose",
+      "price_source": "official",
+      "price_provider": "openai",
+      "modelsdev_id": "gpt-6.2-astra",
+      "knowledge_cutoff": "2026-05-18"
+    },
+    {
+      "arena_model_name": "GPT-6 Astra (Max)",
+      "organization": "openai",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1244.6,
+          "score_lower": 1236.5,
+          "score_upper": 1252.6,
+          "rank": 4,
+          "votes": 17308
+        }
+      },
+      "arena_score": 1244.6,
+      "arena_rank": 4,
+      "arena_votes": 17308,
+      "canonical_id": "gpt-6-astra-max",
+      "reasoning_mode": null,
+      "openrouter_id": "openai/gpt-6-astra",
+      "released_at": "2026-09-04",
+      "context_length": 1050000,
+      "price_input_per_mtok": 10,
+      "price_output_per_mtok": 50,
+      "price_match": "loose",
+      "price_source": "official",
+      "price_provider": "openai",
+      "modelsdev_id": "gpt-6-astra",
+      "knowledge_cutoff": "2026-04-30"
+    },
+    {
+      "arena_model_name": "GPT-6 Sol (Max)",
+      "organization": "openai",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1228.6,
+          "score_lower": 1220.8,
+          "score_upper": 1236.4,
+          "rank": 5,
+          "votes": 13355
+        }
+      },
+      "arena_score": 1228.6,
+      "arena_rank": 5,
+      "arena_votes": 13355,
+      "canonical_id": "gpt-6-sol-max",
+      "reasoning_mode": null,
+      "openrouter_id": "openai/gpt-6-sol",
+      "released_at": "2026-09-22",
+      "context_length": 1050000,
+      "price_input_per_mtok": 2,
+      "price_output_per_mtok": 10,
+      "price_match": "loose",
+      "price_source": "official",
+      "price_provider": "openai",
+      "modelsdev_id": "gpt-6-sol",
+      "knowledge_cutoff": "2026-04-20"
+    },
+    {
+      "arena_model_name": "Claude Fable 5 (High)",
+      "organization": "anthropic",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1228.3,
+          "score_lower": 1221.6,
+          "score_upper": 1235.1,
+          "rank": 6,
+          "votes": 69017
+        }
+      },
+      "arena_score": 1228.3,
+      "arena_rank": 6,
+      "arena_votes": 69017,
+      "canonical_id": "claude-fable-5",
+      "reasoning_mode": "high",
+      "openrouter_id": "anthropic/claude-fable-5",
+      "released_at": "2026-06-07",
+      "context_length": 1000000,
+      "price_input_per_mtok": 10,
+      "price_output_per_mtok": 50,
+      "price_match": "strict",
+      "price_source": "official",
+      "price_provider": "anthropic",
+      "modelsdev_id": "claude-fable-5",
+      "knowledge_cutoff": "2026-01-31"
+    },
+    {
+      "arena_model_name": "GPT-6.2 Sol (Max)",
+      "organization": "openai",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1227.6,
+          "score_lower": 1208.1,
+          "score_upper": 1247.2,
+          "rank": 7,
+          "votes": 1202
+        }
+      },
+      "arena_score": 1227.6,
+      "arena_rank": 7,
+      "arena_votes": 1202,
+      "canonical_id": "gpt-6.2-sol-max",
+      "reasoning_mode": null,
+      "openrouter_id": "openai/gpt-6.2-sol",
+      "released_at": "2026-11-17",
+      "context_length": 1050000,
+      "price_input_per_mtok": 2,
+      "price_output_per_mtok": 10,
+      "price_match": "loose",
+      "price_source": "official",
+      "price_provider": "openai",
+      "modelsdev_id": "gpt-6.2-sol",
+      "knowledge_cutoff": "2026-06-01"
+    },
+    {
+      "arena_model_name": "Claude Fable 5.1 (High)",
+      "organization": "anthropic",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1227.1,
+          "score_lower": 1220.1,
+          "score_upper": 1234.2,
+          "rank": 8,
+          "votes": 39817
+        }
+      },
+      "arena_score": 1227.1,
+      "arena_rank": 8,
+      "arena_votes": 39817,
+      "canonical_id": "claude-fable-5.1",
+      "reasoning_mode": "high",
+      "openrouter_id": "anthropic/claude-fable-5.1",
+      "released_at": "2026-09-01",
+      "context_length": 1000000,
+      "price_input_per_mtok": 10,
+      "price_output_per_mtok": 50,
+      "price_match": "strict",
+      "price_source": "official",
+      "price_provider": "anthropic",
+      "modelsdev_id": "claude-fable-5-1",
+      "knowledge_cutoff": "2026-06"
+    },
+    {
+      "arena_model_name": "GPT-5.5 (Search)",
+      "organization": "openai",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1226.6,
+          "score_lower": 1221.4,
+          "score_upper": 1231.9,
+          "rank": 9,
+          "votes": 127296
+        }
+      },
+      "arena_score": 1226.6,
+      "arena_rank": 9,
+      "arena_votes": 127296,
+      "canonical_id": "gpt-5.5-search",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "Qwen3.8-Max",
+      "organization": "alibaba",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1226.2,
+          "score_lower": 1215.4,
+          "score_upper": 1237,
+          "rank": 10,
+          "votes": 3737
+        }
+      },
+      "arena_score": 1226.2,
+      "arena_rank": 10,
+      "arena_votes": 3737,
+      "canonical_id": "qwen3.8-max",
+      "reasoning_mode": null,
+      "openrouter_id": "qwen/qwen3.8-max-0902",
+      "released_at": "2026-08-03",
+      "context_length": 1000000,
+      "price_input_per_mtok": 2,
+      "price_output_per_mtok": 6,
+      "price_match": "strict",
+      "price_source": "official",
+      "price_provider": "alibaba",
+      "modelsdev_id": "qwen3.8-max",
+      "knowledge_cutoff": null
+    },
+    {
+      "arena_model_name": "Claude Opus 4.6 (Search)",
+      "organization": "anthropic",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1221.8,
+          "score_lower": 1217,
+          "score_upper": 1226.6,
+          "rank": 11,
+          "votes": 165940
+        }
+      },
+      "arena_score": 1221.8,
+      "arena_rank": 11,
+      "arena_votes": 165940,
+      "canonical_id": "claude-opus-4.6-search",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "Claude Opus 5.5 (Medium)",
+      "organization": "anthropic",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1212.9,
+          "score_lower": 1205.9,
+          "score_upper": 1219.8,
+          "rank": 12,
+          "votes": 37774
+        }
+      },
+      "arena_score": 1212.9,
+      "arena_rank": 12,
+      "arena_votes": 37774,
+      "canonical_id": "claude-opus-5.5",
+      "reasoning_mode": "medium",
+      "openrouter_id": "anthropic/claude-opus-5.5",
+      "released_at": "2026-09-22",
+      "context_length": 1000000,
+      "price_input_per_mtok": 4,
+      "price_output_per_mtok": 20,
+      "price_match": "strict",
+      "price_source": "official",
+      "price_provider": "anthropic",
+      "modelsdev_id": "claude-opus-5-5",
+      "knowledge_cutoff": "2026-06"
+    },
+    {
+      "arena_model_name": "Claude Opus 5 (High)",
+      "organization": "anthropic",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1212.8,
+          "score_lower": 1206.1,
+          "score_upper": 1219.4,
+          "rank": 13,
+          "votes": 39953
+        }
+      },
+      "arena_score": 1212.8,
+      "arena_rank": 13,
+      "arena_votes": 39953,
+      "canonical_id": "claude-opus-5",
+      "reasoning_mode": "high",
+      "openrouter_id": "anthropic/claude-opus-5",
+      "released_at": "2026-07-24",
+      "context_length": 1000000,
+      "price_input_per_mtok": 5,
+      "price_output_per_mtok": 25,
+      "price_match": "strict",
+      "price_source": "official",
+      "price_provider": "anthropic",
+      "modelsdev_id": "claude-opus-5",
+      "knowledge_cutoff": "2026-05"
+    },
+    {
+      "arena_model_name": "Claude Opus 4.7",
+      "organization": "anthropic",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1209.8,
+          "score_lower": 1204.7,
+          "score_upper": 1214.9,
+          "rank": 14,
+          "votes": 121123
+        }
+      },
+      "arena_score": 1209.8,
+      "arena_rank": 14,
+      "arena_votes": 121123,
+      "canonical_id": "claude-opus-4.7",
+      "reasoning_mode": null,
+      "openrouter_id": "anthropic/claude-opus-4.7",
+      "released_at": "2026-04-14",
+      "context_length": 1000000,
+      "price_input_per_mtok": 5,
+      "price_output_per_mtok": 25,
+      "price_match": "strict",
+      "price_source": "official",
+      "price_provider": "anthropic",
+      "modelsdev_id": "claude-opus-4-7",
+      "knowledge_cutoff": "2026-01-31"
+    },
+    {
+      "arena_model_name": "Gemini 3.1 Pro (Grounding)",
+      "organization": "google",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1209.5,
+          "score_lower": 1204.8,
+          "score_upper": 1214.1,
+          "rank": 15,
+          "votes": 185144
+        }
+      },
+      "arena_score": 1209.5,
+      "arena_rank": 15,
+      "arena_votes": 185144,
+      "canonical_id": "gemini-3.1-pro-grounding",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "GPT-6 Luna (Max)",
+      "organization": "openai",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1208.4,
+          "score_lower": 1202,
+          "score_upper": 1214.9,
+          "rank": 16,
+          "votes": 65680
+        }
+      },
+      "arena_score": 1208.4,
+      "arena_rank": 16,
+      "arena_votes": 65680,
+      "canonical_id": "gpt-6-luna-max",
+      "reasoning_mode": null,
+      "openrouter_id": "openai/gpt-6-luna",
+      "released_at": "2026-09-22",
+      "context_length": 1050000,
+      "price_input_per_mtok": 0.1,
+      "price_output_per_mtok": 0.5,
+      "price_match": "loose",
+      "price_source": "official",
+      "price_provider": "openai",
+      "modelsdev_id": "gpt-6-luna",
+      "knowledge_cutoff": "2026-05-18"
+    },
+    {
+      "arena_model_name": "Grok 4.20 Multi-Agent Beta (0309)",
+      "organization": "xai",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1207,
+          "score_lower": 1201.3,
+          "score_upper": 1212.7,
+          "rank": 17,
+          "votes": 120496
+        }
+      },
+      "arena_score": 1207,
+      "arena_rank": 17,
+      "arena_votes": 120496,
+      "canonical_id": "grok-4.20-multi-agent-beta-0309",
+      "reasoning_mode": null,
+      "openrouter_id": "x-ai/grok-4.20-multi-agent",
+      "released_at": "2026-03-09",
+      "context_length": 2000000,
+      "price_input_per_mtok": 1.25,
+      "price_output_per_mtok": 2.5,
+      "price_match": "loose",
+      "price_source": "official",
+      "price_provider": "xai",
+      "modelsdev_id": "grok-4.20-multi-agent-0309",
+      "knowledge_cutoff": null
+    },
+    {
+      "arena_model_name": "Grok 4.5",
+      "organization": "xai",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1205.6,
+          "score_lower": 1200,
+          "score_upper": 1211.2,
+          "rank": 18,
+          "votes": 115851
+        }
+      },
+      "arena_score": 1205.6,
+      "arena_rank": 18,
+      "arena_votes": 115851,
+      "canonical_id": "grok-4.5",
+      "reasoning_mode": null,
+      "openrouter_id": "x-ai/grok-4.5",
+      "released_at": "2026-07-08",
+      "context_length": 500000,
+      "price_input_per_mtok": 2,
+      "price_output_per_mtok": 6,
+      "price_match": "strict",
+      "price_source": "official",
+      "price_provider": "xai",
+      "modelsdev_id": "grok-4.5",
+      "knowledge_cutoff": null
+    },
+    {
+      "arena_model_name": "Gemini 3 Pro (Grounding)",
+      "organization": "google",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1201,
+          "score_lower": 1195.4,
+          "score_upper": 1206.6,
+          "rank": 19,
+          "votes": 38262
+        }
+      },
+      "arena_score": 1201,
+      "arena_rank": 19,
+      "arena_votes": 38262,
+      "canonical_id": "gemini-3-pro-grounding",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "Claude Sonnet 4.6 (Search)",
+      "organization": "anthropic",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1201,
+          "score_lower": 1196.1,
+          "score_upper": 1205.8,
+          "rank": 20,
+          "votes": 166671
+        }
+      },
+      "arena_score": 1201,
+      "arena_rank": 20,
+      "arena_votes": 166671,
+      "canonical_id": "claude-sonnet-4.6-search",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "Grok 4.20 Beta 1",
+      "organization": "xai",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1199.7,
+          "score_lower": 1193.6,
+          "score_upper": 1205.9,
+          "rank": 21,
+          "votes": 55735
+        }
+      },
+      "arena_score": 1199.7,
+      "arena_rank": 21,
+      "arena_votes": 55735,
+      "canonical_id": "grok-4.20-beta-1",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "o3 (Search)",
+      "organization": "openai",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1198,
+          "score_lower": 1191.1,
+          "score_upper": 1204.8,
+          "rank": 22,
+          "votes": 20616
+        }
+      },
+      "arena_score": 1198,
+      "arena_rank": 22,
+      "arena_votes": 20616,
+      "canonical_id": "o3-search",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "Grok 4.1 Fast (Search)",
+      "organization": "xai",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1196.1,
+          "score_lower": 1191,
+          "score_upper": 1201.3,
+          "rank": 23,
+          "votes": 84258
+        }
+      },
+      "arena_score": 1196.1,
+      "arena_rank": 23,
+      "arena_votes": 84258,
+      "canonical_id": "grok-4.1-fast-search",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "GPT-5.4 (Search)",
+      "organization": "openai",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1195.3,
+          "score_lower": 1189.6,
+          "score_upper": 1201.1,
+          "rank": 24,
+          "votes": 120996
+        }
+      },
+      "arena_score": 1195.3,
+      "arena_rank": 24,
+      "arena_votes": 120996,
+      "canonical_id": "gpt-5.4-search",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "Claude Opus 4.8",
+      "organization": "anthropic",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1194,
+          "score_lower": 1188.2,
+          "score_upper": 1199.8,
+          "rank": 25,
+          "votes": 100556
+        }
+      },
+      "arena_score": 1194,
+      "arena_rank": 25,
+      "arena_votes": 100556,
+      "canonical_id": "claude-opus-4.8",
+      "reasoning_mode": null,
+      "openrouter_id": "anthropic/claude-opus-4.8",
+      "released_at": "2026-05-28",
+      "context_length": 1000000,
+      "price_input_per_mtok": 5,
+      "price_output_per_mtok": 25,
+      "price_match": "strict",
+      "price_source": "official",
+      "price_provider": "anthropic",
+      "modelsdev_id": "claude-opus-4-8",
+      "knowledge_cutoff": "2026-01"
+    },
+    {
+      "arena_model_name": "Grok 4.3",
+      "organization": "xai",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1193.6,
+          "score_lower": 1188.6,
+          "score_upper": 1198.6,
+          "rank": 26,
+          "votes": 121970
+        }
+      },
+      "arena_score": 1193.6,
+      "arena_rank": 26,
+      "arena_votes": 121970,
+      "canonical_id": "grok-4.3",
+      "reasoning_mode": null,
+      "openrouter_id": "x-ai/grok-4.3",
+      "released_at": "2026-04-17",
+      "context_length": 1000000,
+      "price_input_per_mtok": 1.25,
+      "price_output_per_mtok": 2.5,
+      "price_match": "strict",
+      "price_source": "official",
+      "price_provider": "xai",
+      "modelsdev_id": "grok-4.3",
+      "knowledge_cutoff": null
+    },
+    {
+      "arena_model_name": "ERNIE 5.1",
+      "organization": "baidu",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1192.1,
+          "score_lower": 1182.5,
+          "score_upper": 1201.8,
+          "rank": 27,
+          "votes": 3912
+        }
+      },
+      "arena_score": 1192.1,
+      "arena_rank": 27,
+      "arena_votes": 3912,
+      "canonical_id": "ernie-5.1",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "Claude Sonnet 5 (Search)",
+      "organization": "anthropic",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1190.5,
+          "score_lower": 1183.9,
+          "score_upper": 1197,
+          "rank": 28,
+          "votes": 70734
+        }
+      },
+      "arena_score": 1190.5,
+      "arena_rank": 28,
+      "arena_votes": 70734,
+      "canonical_id": "claude-sonnet-5-search",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "GPT-5 (Search)",
+      "organization": "openai",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1189.6,
+          "score_lower": 1182.1,
+          "score_upper": 1197.1,
+          "rank": 29,
+          "votes": 20707
+        }
+      },
+      "arena_score": 1189.6,
+      "arena_rank": 29,
+      "arena_votes": 20707,
+      "canonical_id": "gpt-5-search",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "Gemini 3 Flash (Grounding)",
+      "organization": "google",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1188,
+          "score_lower": 1183.4,
+          "score_upper": 1192.5,
+          "rank": 30,
+          "votes": 188717
+        }
+      },
+      "arena_score": 1188,
+      "arena_rank": 30,
+      "arena_votes": 188717,
+      "canonical_id": "gemini-3-flash-grounding",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "Claude Opus 4.5 (Search)",
+      "organization": "anthropic",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1186.3,
+          "score_lower": 1180.5,
+          "score_upper": 1192.2,
+          "rank": 31,
+          "votes": 63735
+        }
+      },
+      "arena_score": 1186.3,
+      "arena_rank": 31,
+      "arena_votes": 63735,
+      "canonical_id": "claude-opus-4.5-search",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "GPT-5.1 (Search)",
+      "organization": "openai",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1183.7,
+          "score_lower": 1178.2,
+          "score_upper": 1189.2,
+          "rank": 32,
+          "votes": 61858
+        }
+      },
+      "arena_score": 1183.7,
+      "arena_rank": 32,
+      "arena_votes": 61858,
+      "canonical_id": "gpt-5.1-search",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "Amazon-Web-Search-Agent",
+      "organization": "amazon",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1177.6,
+          "score_lower": 1162.4,
+          "score_upper": 1192.9,
+          "rank": 33,
+          "votes": 1565
+        }
+      },
+      "arena_score": 1177.6,
+      "arena_rank": 33,
+      "arena_votes": 1565,
+      "canonical_id": "amazon-web-search-agent",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "Claude Sonnet 4.5 (Search)",
+      "organization": "anthropic",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1174.3,
+          "score_lower": 1169,
+          "score_upper": 1179.7,
+          "rank": 34,
+          "votes": 138925
+        }
+      },
+      "arena_score": 1174.3,
+      "arena_rank": 34,
+      "arena_votes": 138925,
+      "canonical_id": "claude-sonnet-4.5-search",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "Claude Opus 4.1 (Search)",
+      "organization": "anthropic",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1166.9,
+          "score_lower": 1161.8,
+          "score_upper": 1172,
+          "rank": 35,
+          "votes": 78614
+        }
+      },
+      "arena_score": 1166.9,
+      "arena_rank": 35,
+      "arena_votes": 78614,
+      "canonical_id": "claude-opus-4.1-search",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "Grok 4 Fast (Search)",
+      "organization": "xai",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1162.4,
+          "score_lower": 1157.5,
+          "score_upper": 1167.4,
+          "rank": 36,
+          "votes": 42555
+        }
+      },
+      "arena_score": 1162.4,
+      "arena_rank": 36,
+      "arena_votes": 42555,
+      "canonical_id": "grok-4-fast-search",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "GPT-5.2 (Search)",
+      "organization": "openai",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1160.7,
+          "score_lower": 1154.8,
+          "score_upper": 1166.6,
+          "rank": 37,
+          "votes": 54537
+        }
+      },
+      "arena_score": 1160.7,
+      "arena_rank": 37,
+      "arena_votes": 54537,
+      "canonical_id": "gpt-5.2-search",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "Claude Opus 4 (Search)",
+      "organization": "anthropic",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1151.5,
+          "score_lower": 1145.9,
+          "score_upper": 1157.2,
+          "rank": 38,
+          "votes": 31209
+        }
+      },
+      "arena_score": 1151.5,
+      "arena_rank": 38,
+      "arena_votes": 31209,
+      "canonical_id": "claude-opus-4-search",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "Gemini 2.5 Pro (Grounding)",
+      "organization": "google",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1145,
+          "score_lower": 1140.1,
+          "score_upper": 1149.9,
+          "rank": 39,
+          "votes": 85319
+        }
+      },
+      "arena_score": 1145,
+      "arena_rank": 39,
+      "arena_votes": 85319,
+      "canonical_id": "gemini-2.5-pro-grounding",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "Sonar Pro (High)",
+      "organization": "perplexity",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1142.3,
+          "score_lower": 1136.3,
+          "score_upper": 1148.3,
+          "rank": 40,
+          "votes": 28611
+        }
+      },
+      "arena_score": 1142.3,
+      "arena_rank": 40,
+      "arena_votes": 28611,
+      "canonical_id": "sonar-pro",
+      "reasoning_mode": "high",
+      "openrouter_id": "perplexity/sonar-pro",
+      "released_at": "2025-01-21",
+      "context_length": 200000,
+      "price_input_per_mtok": 3,
+      "price_output_per_mtok": 15,
+      "price_match": "strict",
+      "price_source": "official",
+      "price_provider": "perplexity",
+      "modelsdev_id": "sonar-pro",
+      "knowledge_cutoff": "2025-09-01"
+    },
+    {
+      "arena_model_name": "Sonar Reasoning Pro (High)",
+      "organization": "perplexity",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1138.2,
+          "score_lower": 1132.2,
+          "score_upper": 1144.3,
+          "rank": 41,
+          "votes": 29154
+        }
+      },
+      "arena_score": 1138.2,
+      "arena_rank": 41,
+      "arena_votes": 29154,
+      "canonical_id": "sonar-reasoning-pro",
+      "reasoning_mode": "high",
+      "openrouter_id": "perplexity/sonar-reasoning-pro",
+      "released_at": "2024-01-01",
+      "context_length": 128000,
+      "price_input_per_mtok": 2,
+      "price_output_per_mtok": 8,
+      "price_match": "strict",
+      "price_source": "official",
+      "price_provider": "perplexity",
+      "modelsdev_id": "sonar-reasoning-pro",
+      "knowledge_cutoff": "2025-09-01"
+    },
+    {
+      "arena_model_name": "GPT-5.2 (Search, Non-Reasoning)",
+      "organization": "openai",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1135.9,
+          "score_lower": 1130,
+          "score_upper": 1141.8,
+          "rank": 42,
+          "votes": 78271
+        }
+      },
+      "arena_score": 1135.9,
+      "arena_rank": 42,
+      "arena_votes": 78271,
+      "canonical_id": "gpt-5.2-search,-non",
+      "reasoning_mode": "reasoning",
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "Grok 4 (Search)",
+      "organization": "xai",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1123,
+          "score_lower": 1116.8,
+          "score_upper": 1129.3,
+          "rank": 43,
+          "votes": 19048
+        }
+      },
+      "arena_score": 1123,
+      "arena_rank": 43,
+      "arena_votes": 19048,
+      "canonical_id": "grok-4-search",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "GPT-4o (Search)",
+      "organization": "openai",
+      "license": "Proprietary",
+      "categories": {
+        "overall": {
+          "score": 1083.8,
+          "score_lower": 1072.3,
+          "score_upper": 1095.3,
+          "rank": 44,
+          "votes": 3392
+        }
+      },
+      "arena_score": 1083.8,
+      "arena_rank": 44,
+      "arena_votes": 3392,
+      "canonical_id": "gpt-4o-search",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    },
+    {
+      "arena_model_name": "Diffbot-Small-XL",
+      "organization": "diffbot",
+      "license": "Apache 2.0",
+      "categories": {
+        "overall": {
+          "score": 1061.9,
+          "score_lower": 1053.1,
+          "score_upper": 1070.7,
+          "rank": 45,
+          "votes": 6336
+        }
+      },
+      "arena_score": 1061.9,
+      "arena_rank": 45,
+      "arena_votes": 6336,
+      "canonical_id": "diffbot-small-xl",
+      "reasoning_mode": null,
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
+    }
+  ],
+  "pricing": {
+    "fetched_at": "2026-12-09T20:47:41.966Z",
+    "sources": {
+      "official": "https://models.dev/api.json",
+      "fallback": "https://openrouter.ai/api/v1/models"
+    },
+    "unit": "USD per 1M tokens",
+    "note": "Each model carries price_source: 'official' is the vendor's own list price from models.dev and can be published as such; 'openrouter' includes OpenRouter's service fee and must be labelled accordingly.",
+    "matched": 19,
+    "official": 19,
+    "matched_strict": 11,
+    "matched_loose": 8,
+    "blocked_ambiguous": 0,
+    "unmatched": 26,
+    "coverage_top50": 19,
+    "unmatched_models": [
+      {
+        "arena": "GPT-5.5 (Search)",
+        "canonical": "gpt-5.5-search",
+        "loose": "gpt-5.5-search",
+        "org": "openai",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "Claude Opus 4.6 (Search)",
+        "canonical": "claude-opus-4.6-search",
+        "loose": "claude-opus-4.6-search",
+        "org": "anthropic",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "Gemini 3.1 Pro (Grounding)",
+        "canonical": "gemini-3.1-pro-grounding",
+        "loose": "gemini-3.1-pro-grounding",
+        "org": "google",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "Gemini 3 Pro (Grounding)",
+        "canonical": "gemini-3-pro-grounding",
+        "loose": "gemini-3-pro-grounding",
+        "org": "google",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "Claude Sonnet 4.6 (Search)",
+        "canonical": "claude-sonnet-4.6-search",
+        "loose": "claude-sonnet-4.6-search",
+        "org": "anthropic",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "Grok 4.20 Beta 1",
+        "canonical": "grok-4.20-beta-1",
+        "loose": "grok-4.20-beta-1",
+        "org": "xai",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "o3 (Search)",
+        "canonical": "o3-search",
+        "loose": "o3-search",
+        "org": "openai",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "Grok 4.1 Fast (Search)",
+        "canonical": "grok-4.1-fast-search",
+        "loose": "grok-4.1-fast-search",
+        "org": "xai",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "GPT-5.4 (Search)",
+        "canonical": "gpt-5.4-search",
+        "loose": "gpt-5.4-search",
+        "org": "openai",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "ERNIE 5.1",
+        "canonical": "ernie-5.1",
+        "loose": "ernie-5.1",
+        "org": "baidu",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "Claude Sonnet 5 (Search)",
+        "canonical": "claude-sonnet-5-search",
+        "loose": "claude-sonnet-5-search",
+        "org": "anthropic",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "GPT-5 (Search)",
+        "canonical": "gpt-5-search",
+        "loose": "gpt-5-search",
+        "org": "openai",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "Gemini 3 Flash (Grounding)",
+        "canonical": "gemini-3-flash-grounding",
+        "loose": "gemini-3-flash-grounding",
+        "org": "google",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "Claude Opus 4.5 (Search)",
+        "canonical": "claude-opus-4.5-search",
+        "loose": "claude-opus-4.5-search",
+        "org": "anthropic",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "GPT-5.1 (Search)",
+        "canonical": "gpt-5.1-search",
+        "loose": "gpt-5.1-search",
+        "org": "openai",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "Amazon-Web-Search-Agent",
+        "canonical": "amazon-web-search-agent",
+        "loose": "amazon-web-search-agent",
+        "org": "amazon",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "Claude Sonnet 4.5 (Search)",
+        "canonical": "claude-sonnet-4.5-search",
+        "loose": "claude-sonnet-4.5-search",
+        "org": "anthropic",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "Claude Opus 4.1 (Search)",
+        "canonical": "claude-opus-4.1-search",
+        "loose": "claude-opus-4.1-search",
+        "org": "anthropic",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "Grok 4 Fast (Search)",
+        "canonical": "grok-4-fast-search",
+        "loose": "grok-4-fast-search",
+        "org": "xai",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "GPT-5.2 (Search)",
+        "canonical": "gpt-5.2-search",
+        "loose": "gpt-5.2-search",
+        "org": "openai",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "Claude Opus 4 (Search)",
+        "canonical": "claude-opus-4-search",
+        "loose": "claude-opus-4-search",
+        "org": "anthropic",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "Gemini 2.5 Pro (Grounding)",
+        "canonical": "gemini-2.5-pro-grounding",
+        "loose": "gemini-2.5-pro-grounding",
+        "org": "google",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "GPT-5.2 (Search, Non-Reasoning)",
+        "canonical": "gpt-5.2-search,-non",
+        "loose": "gpt-5.2-search,-non",
+        "org": "openai",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "Grok 4 (Search)",
+        "canonical": "grok-4-search",
+        "loose": "grok-4-search",
+        "org": "xai",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "GPT-4o (Search)",
+        "canonical": "gpt-4o-search",
+        "loose": "gpt-4o-search",
+        "org": "openai",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "Diffbot-Small-XL",
+        "canonical": "diffbot-small-xl",
+        "loose": "diffbot-small-xl",
+        "org": "diffbot",
+        "reason": "not on openrouter"
+      }
+    ]
+  }
+}

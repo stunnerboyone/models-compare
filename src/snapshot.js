@@ -24,7 +24,12 @@ import { validate, diffReport } from "./validate.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = join(ROOT, "data");
-const LATEST = join(DATA, "latest.json");
+// SNAPSHOT_NAME picks the output file, so the same pipeline can snapshot another
+// Arena board next to the text one. Unset: data/latest.json (the text board,
+// what every vendor page reads). "search": data/search.json, used only by the
+// Perplexity pages (ARENA_CONFIG=search_style_control).
+const NAME = process.env.SNAPSHOT_NAME || "";
+const LATEST = join(DATA, NAME ? `${NAME}.json` : "latest.json");
 
 const dryRun = process.argv.includes("--dry-run");
 // Pricing is on by default. WITHOUT_PRICING=1 to skip it.
@@ -158,14 +163,14 @@ async function main() {
   const json = JSON.stringify(payload, null, 2) + "\n";
   await writeFile(LATEST, json);
   await writeFile(
-    join(DATA, "snapshots", `${payload.arena.published_at}.json`),
+    join(DATA, "snapshots", `${NAME ? NAME + "-" : ""}${payload.arena.published_at}.json`),
     json
   );
 
-  console.log(`\nwrote data/latest.json and data/snapshots/${payload.arena.published_at}.json`);
+  console.log(`\nwrote ${LATEST.slice(ROOT.length + 1)} and data/snapshots/${NAME ? NAME + "-" : ""}${payload.arena.published_at}.json`);
 
   // Surfaced to the workflow so the alert step knows what to say.
-  if (process.env.GITHUB_OUTPUT) {
+  if (process.env.GITHUB_OUTPUT && !NAME) {
     const summary = [...report.changes, ...report.warnings].join("; ") || "routine update";
     await writeFile(
       process.env.GITHUB_OUTPUT,

@@ -42,6 +42,17 @@ jobs:
           set -o pipefail
           node src/snapshot.js 2>&1 | tee step.log
 
+      # Search arena board for the Perplexity pages (both columns of the
+      # perplexity-vs-* comparisons come from it). Separate file, and allowed to
+      # fail: a Search hiccup must not block the text snapshot that every other
+      # page depends on.
+      - name: Fetch Search arena
+        continue-on-error: true
+        env:
+          ARENA_CONFIG: search_style_control
+          SNAPSHOT_NAME: search
+        run: node src/snapshot.js
+
       - name: Commit
         id: commit
         run: |

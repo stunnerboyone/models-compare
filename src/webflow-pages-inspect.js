@@ -29,7 +29,7 @@ const { collections } = await api(`/sites/${SITE_ID}/collections`);
 console.log("COLLECTIONS");
 for (const c of collections) console.log(`  ${c.displayName.padEnd(24)} ${c.slug.padEnd(22)} ${c.id}`);
 
-for (const slug of ["models", "compare", "comparisons", "model-versions", "tools", "apps"]) {
+for (const slug of ["models", "compare", "comparisons", "model-versions", "tools", "apps", "blogs", "blog", "authors", "categories"]) {
   const c = collections.find((x) => x.slug === slug);
   if (!c) continue;
   const full = await api(`/collections/${c.id}`);
@@ -42,7 +42,7 @@ for (const slug of ["models", "compare", "comparisons", "model-versions", "tools
   const { items } = await api(`/collections/${c.id}/items?limit=100`);
   console.log(`  items: ${items.length}`);
   for (const it of items) console.log(`  - ${it.fieldData.slug}${it.isDraft ? " [draft]" : ""}${it.isArchived ? " [archived]" : ""}`);
-  const sample = items.find((i) => /claude|ai-translator|transcrybe/.test(i.fieldData.slug)) ?? items[0];
+  const sample = items.find((i) => /claude|ai-translator|transcrybe|gemini-3-for/.test(i.fieldData.slug)) ?? items[0];
   if (sample) {
     console.log(`  sample ${sample.fieldData.slug}:`);
     for (const [k, v] of Object.entries(sample.fieldData)) console.log(`    ${k.padEnd(28)} ${short(v)}`);

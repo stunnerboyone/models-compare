@@ -25,6 +25,13 @@ const short = (v) => {
   return v;
 };
 
+// Which scopes the token has (asset uploads need assets:write).
+try {
+  const intro = await api("/token/introspect");
+  console.log("token scopes:", JSON.stringify(intro.authorization?.authorization?.scopes ?? intro.authorization?.scopes ?? intro).slice(0, 400));
+} catch (e) { console.log("introspect failed:", e.message); }
+try { const a = await api(`/sites/${SITE_ID}/assets?limit=1`); console.log("assets read ok, total:", a.pagination?.total ?? a.assets?.length); } catch (e) { console.log("assets read failed:", e.message); }
+
 const { collections } = await api(`/sites/${SITE_ID}/collections`);
 console.log("COLLECTIONS");
 for (const c of collections) console.log(`  ${c.displayName.padEnd(24)} ${c.slug.padEnd(22)} ${c.id}`);

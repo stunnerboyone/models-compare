@@ -5,13 +5,14 @@ name: webflow-pages
 #   sprint2        create sprint 2 pages as CMS drafts (dry run unless apply)
 #   content        SEO text + FAQ for Models/Tools, Transcrybe slogan (dry run unless apply)
 #   blog           create blog articles from content/blog/*.json as drafts (dry run unless apply)
+#   blog-publish   take those articles out of draft and publish them live (dry run unless apply)
 on:
   workflow_dispatch:
     inputs:
       action:
         description: "What to run"
         type: choice
-        options: [inspect, sprint2, content, blog]
+        options: [inspect, sprint2, content, blog, blog-publish]
         default: inspect
       apply:
         description: "sprint2/content/blog: write to Webflow (otherwise dry run)"
@@ -53,3 +54,8 @@ jobs:
         env:
           WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
         run: node scripts/blog-import.mjs ${{ inputs.apply && '--apply' || '' }}
+      - name: Publish blog articles
+        if: inputs.action == 'blog-publish'
+        env:
+          WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
+        run: node scripts/blog-publish.mjs ${{ inputs.apply && '--apply' || '' }}

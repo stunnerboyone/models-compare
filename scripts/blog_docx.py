@@ -7,7 +7,8 @@ What the docs look like and what each part becomes:
   "N words"                       dropped
   "Meta title:" / "Meta description:" / "URL:"   meta-title-2 / meta-description-2 / slug
   Heading 1                       name (the page H1 comes from the template)
-  first paragraph after H1        intro (lead line under the title)
+  first paragraph after H1        intro, and also the article's first paragraph
+                                  (the template shows the meta description under the H1, not intro)
   Heading 2 / 3                   <h2><strong>..</strong></h2> / <h3>.. (same as earlier articles)
   numbered/bulleted paragraphs    <ul>/<ol>
   Courier New paragraphs          ==> START CODE <== block (blog-static turns it into <pre>)
@@ -281,7 +282,6 @@ def main():
 
         if intro is None and not blocks:
             intro = text
-            continue
         blocks.append(f"<p>{run_html(p)}</p>")
 
     flush_all()

@@ -35,6 +35,7 @@ for (let offset = 0; ; offset += 100) {
 
 const today = new Date().toISOString().slice(0, 10) + 'T00:00:00.000Z';
 const create = [];
+const patch = [];
 for (const file of readdirSync(DIR).filter((f) => f.endsWith('.json')).sort()) {
   const x = JSON.parse(readFileSync(new URL(file, DIR), 'utf8'));
   const article = x.article.replace(/src="IMG\//g, `src="${IMG_BASE}/${x.slug}/`);
@@ -49,12 +50,23 @@ for (const file of readdirSync(DIR).filter((f) => f.endsWith('.json')).sort()) {
   };
   const left = (article.match(/src="(?!https:)[^"]*"/g) || []);
   if (left.length) throw new Error(`${file}: image without URL: ${left.join(', ')}`);
-  if (existing.has(x.slug)) { console.log(`exists ${x.slug}${existing.get(x.slug).isDraft ? ' [draft]' : ''}`); continue; }
+  if (existing.has(x.slug)) {
+    const cur = existing.get(x.slug);
+    // Drafts created before the lead line went into the article: add it on top
+    // of the current (already converted) article instead of re-uploading.
+    const lead = `<p>${x.intro?.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>`;
+    if (cur.isDraft && x.intro && !cur.fieldData.article.startsWith(lead)) {
+      console.log(`update ${x.slug} [draft] | add lead paragraph`);
+      patch.push({ id: cur.id, fieldData: { article: lead + cur.fieldData.article } });
+    } else console.log(`exists ${x.slug}${cur.isDraft ? ' [draft]' : ''}`);
+    continue;
+  }
   console.log(`create ${x.slug} | ${x.name} | ${article.length} chars, ${(article.match(/<img/g) || []).length} images`);
   create.push({ isDraft: true, fieldData });
 }
 
-if (!APPLY) { console.log(`\nDRY RUN: ${create.length} to create. Re-run with --apply.`); process.exit(0); }
+if (!APPLY) { console.log(`\nDRY RUN: ${create.length} to create, ${patch.length} to update. Re-run with --apply.`); process.exit(0); }
+if (patch.length) { await api(`/collections/${C_BLOGS}/items`, { method: 'PATCH', body: JSON.stringify({ items: patch }) }); console.log(`updated ${patch.length}`); }
 for (const item of create) {
   const res = await api(`/collections/${C_BLOGS}/items`, { method: 'POST', body: JSON.stringify({ items: [item] }) });
   const made = res.items?.[0] ?? res;

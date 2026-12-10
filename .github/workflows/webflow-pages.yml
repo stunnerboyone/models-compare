@@ -4,16 +4,17 @@ name: webflow-pages
 #   inspect        read-only dump of Models / Compares fields and items
 #   sprint2        create sprint 2 pages as CMS drafts (dry run unless apply)
 #   content        SEO text + FAQ for Models/Tools, Transcrybe slogan (dry run unless apply)
+#   blog           create blog articles from content/blog/*.json as drafts (dry run unless apply)
 on:
   workflow_dispatch:
     inputs:
       action:
         description: "What to run"
         type: choice
-        options: [inspect, sprint2, content]
+        options: [inspect, sprint2, content, blog]
         default: inspect
       apply:
-        description: "sprint2/content: write to Webflow (otherwise dry run)"
+        description: "sprint2/content/blog: write to Webflow (otherwise dry run)"
         type: boolean
         default: false
 
@@ -47,3 +48,8 @@ jobs:
         env:
           WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
         run: node scripts/site-content.mjs ${{ inputs.apply && '--apply' || '' }}
+      - name: Blog articles
+        if: inputs.action == 'blog'
+        env:
+          WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
+        run: node scripts/blog-import.mjs ${{ inputs.apply && '--apply' || '' }}

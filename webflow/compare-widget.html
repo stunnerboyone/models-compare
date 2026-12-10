@@ -1,0 +1,357 @@
+<div id="mc-pair" data-pair="{{wf:Name|Dynamo}}"></div>
+
+<!-- Setapp AI model compare widget. Reads .mv data divs rendered by the hidden Model Versions collection list. -->
+<style>
+.mc{--pink:#ff1eb0;--card:#1a1a1a;--line:rgba(255,255,255,.1);--t40:rgba(255,255,255,.4);--t27:rgba(255,255,255,.27);--t60:rgba(255,255,255,.6);color:#fff;font-family:inherit;width:100%}
+.mc *{box-sizing:border-box}
+.mc-txt{font-variation-settings:"wdth" 75}
+.mc-card{background:var(--card);border-radius:20px;overflow:hidden;width:100%}
+.mc-pick{display:flex;gap:16px;align-items:flex-start;padding:24px 32px;border-bottom:1px solid var(--line)}
+.mc-side{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:20px}
+.mc-vs{flex:0 0 40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:18px;font-weight:500;color:var(--t40)}
+.mc-cap{font-size:12px;line-height:18px;color:var(--t40)}
+.mc-fields{display:flex;flex-direction:column;gap:12px}
+.mc-field{display:flex;flex-direction:column;gap:4px}
+.mc-field label{font-size:12px;line-height:18px;color:var(--t27)}
+.mc-sel{appearance:none;-webkit-appearance:none;width:100%;margin:0;padding:12px 44px 12px 16px;background:rgba(255,255,255,.05) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center;border:1px solid var(--line);border-radius:10px;color:#fff;font:inherit;font-size:16px;line-height:24px;font-weight:500;font-variation-settings:"wdth" 75;cursor:pointer;outline:none;transition:border-color .15s}
+.mc-sel:hover{border-color:rgba(255,255,255,.25)}
+.mc-sel:focus{border-color:var(--pink)}
+.mc-sel option{background:#1a1a1a;color:#fff}
+.mc-chip{display:flex;gap:10px;align-items:center;padding:12px;border-radius:10px;background:rgba(255,255,255,.05)}
+.mc-logo{flex:0 0 36px;width:36px;height:36px;border-radius:8.4px;object-fit:cover;background:#333;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:16px;overflow:hidden}
+.mc-chip-name{font-size:16px;line-height:24px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-chip-prov{font-size:12px;line-height:18px;color:var(--t40)}
+.mc-chip-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mc-row{display:flex;align-items:flex-start;padding:24px 32px;border-bottom:1px solid var(--line)}
+.mc-head{align-items:center;padding-top:12px;padding-bottom:12px}
+.mc-head .mc-cell,.mc-head .mc-metric{font-size:12px;line-height:18px;font-weight:500;color:var(--t40)}
+.mc-metric{flex:0 0 280px;width:280px;display:flex;flex-direction:column;gap:8px}
+.mc-mname{font-size:16px;line-height:24px;font-weight:600}
+.mc-mdesc{font-size:12px;line-height:18px;color:var(--t40);max-width:240px}
+.mc-cell{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:10px}
+.mc-val{display:flex;align-items:center;gap:8px;font-size:16px;line-height:24px;font-weight:500}
+.mc-val.is-lead{color:var(--pink)}
+.mc-val.is-lead::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink);flex:0 0 8px}
+.mc-bar{position:relative;width:250px;max-width:100%;height:4px;border-radius:2px;background:#4d4d4d}
+.mc-bar i{position:absolute;left:0;top:0;height:4px;border-radius:2px;background:#808080;transition:width .3s}
+.mc-bar.is-lead i{background:var(--pink)}
+.mc-foot{display:flex;justify-content:space-between;gap:16px;padding:16px 32px;font-size:12px;line-height:18px;color:var(--t27)}
+.mc-foot a{color:inherit;text-decoration:underline;font:inherit;font-size:inherit;line-height:inherit;letter-spacing:inherit}
+.mc-empty{padding:32px;color:var(--t40)}
+@media (max-width:991px){
+  .mc-pick,.mc-row,.mc-foot{padding-left:24px;padding-right:24px}
+  .mc-metric{flex-basis:200px;width:200px}
+}
+@media (max-width:767px){
+  .mc-pick{flex-direction:column;gap:12px}
+  .mc-side{width:100%}
+  .mc-vs{align-self:center}
+  .mc-row{flex-wrap:wrap;gap:12px 16px;padding:20px 16px}
+  .mc-metric{flex:0 0 100%;width:100%}
+  .mc-mdesc{max-width:none}
+  .mc-head .mc-metric{display:none}
+  .mc-pick{padding:20px 16px}
+  .mc-foot{flex-direction:column;padding:16px}
+  .mc-bar{width:100%}
+}
+</style>
+
+<div class="mc mc-txt" id="mc">
+  <div class="mc-card">
+    <div class="mc-pick">
+      <div class="mc-side" data-side="a">
+        <div class="mc-cap">Model A</div>
+        <div class="mc-fields">
+          <div class="mc-field"><label for="mc-a-prov">Provider</label><select class="mc-sel" id="mc-a-prov"></select></div>
+          <div class="mc-field"><label for="mc-a-model">Model</label><select class="mc-sel" id="mc-a-model"></select></div>
+        </div>
+        <div class="mc-chip" id="mc-a-chip"></div>
+      </div>
+      <div class="mc-vs">VS</div>
+      <div class="mc-side" data-side="b">
+        <div class="mc-cap">Model B</div>
+        <div class="mc-fields">
+          <div class="mc-field"><label for="mc-b-prov">Provider</label><select class="mc-sel" id="mc-b-prov"></select></div>
+          <div class="mc-field"><label for="mc-b-model">Model</label><select class="mc-sel" id="mc-b-model"></select></div>
+        </div>
+        <div class="mc-chip" id="mc-b-chip"></div>
+      </div>
+    </div>
+    <div id="mc-table">
+<div class="mc-row mc-head"><div class="mc-metric">Metric</div><div class="mc-cell">{{wf:A model|Dynamo}}</div><div class="mc-cell">{{wf:B model|Dynamo}}</div></div>
+<div class="mc-row"><div class="mc-metric"><div class="mc-mname">Arena Score</div><div class="mc-mdesc">Community rating from LMArena, where users blindly vote on responses from two models. Higher scores mean the model wins more head-to-head matchups in real prompts.</div></div><div class="mc-cell"><div class="mc-val">{{wf:A score|Dynamo}}</div></div><div class="mc-cell"><div class="mc-val">{{wf:B score|Dynamo}}</div></div></div>
+<div class="mc-row"><div class="mc-metric"><div class="mc-mname">Arena rank</div><div class="mc-mdesc">Position on the LMArena overall leaderboard. Lower is better.</div></div><div class="mc-cell"><div class="mc-val">{{wf:A rank|Dynamo}}</div></div><div class="mc-cell"><div class="mc-val">{{wf:B rank|Dynamo}}</div></div></div>
+<div class="mc-row"><div class="mc-metric"><div class="mc-mname">Votes</div><div class="mc-mdesc">Number of blind head-to-head votes behind the score. More votes mean a more stable rating.</div></div><div class="mc-cell"><div class="mc-val">{{wf:A votes|Dynamo}}</div></div><div class="mc-cell"><div class="mc-val">{{wf:B votes|Dynamo}}</div></div></div>
+<div class="mc-row"><div class="mc-metric"><div class="mc-mname">Context window</div><div class="mc-mdesc">How much text the model can process in a single request, measured in tokens. Larger windows fit longer documents, bigger codebases, and more back-and-forth history.</div></div><div class="mc-cell"><div class="mc-val">{{wf:A context|Dynamo}}</div></div><div class="mc-cell"><div class="mc-val">{{wf:B context|Dynamo}}</div></div></div>
+<div class="mc-row"><div class="mc-metric"><div class="mc-mname">Input price</div><div class="mc-mdesc">Cost per million input tokens — the text you send to the model, including prompts, documents, and prior conversation.</div></div><div class="mc-cell"><div class="mc-val">{{wf:A input price|Dynamo}}</div></div><div class="mc-cell"><div class="mc-val">{{wf:B input price|Dynamo}}</div></div></div>
+<div class="mc-row"><div class="mc-metric"><div class="mc-mname">Output price</div><div class="mc-mdesc">Cost per million output tokens — the text the model generates in response. Usually priced higher than input.</div></div><div class="mc-cell"><div class="mc-val">{{wf:A output price|Dynamo}}</div></div><div class="mc-cell"><div class="mc-val">{{wf:B output price|Dynamo}}</div></div></div>
+<div class="mc-row"><div class="mc-metric"><div class="mc-mname">License</div><div class="mc-mdesc">Proprietary models are available only through the vendor; open-weight models can be self-hosted.</div></div><div class="mc-cell"><div class="mc-val">{{wf:A license|Dynamo}}</div></div><div class="mc-cell"><div class="mc-val">{{wf:B license|Dynamo}}</div></div></div>
+</div>
+    <div class="mc-foot">
+      <span>Data source: <a href="https://lmarena.ai/leaderboard" target="_blank" rel="noopener">Arena</a> (CC BY 4.0) · Last updated: <span id="mc-date">{{wf:Data date|Dynamo}}</span></span>
+      <span>Scores normalised for display</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('mc');
+  if (!root) return;
+
+  var METRICS = [
+    { key: 'score', name: 'Arena Score', better: 'high', bar: true,
+      desc: 'Community rating from LMArena, where users blindly vote on responses from two models. Higher scores mean the model wins more head-to-head matchups in real prompts.' },
+    { key: 'rank', name: 'Arena rank', better: 'low',
+      desc: 'Position on the LMArena overall leaderboard. Lower is better.' },
+    { key: 'votes', name: 'Votes', better: null,
+      desc: 'Number of blind head-to-head votes behind the score. More votes mean a more stable rating.' },
+    { key: 'context', name: 'Context window', better: 'high',
+      desc: 'How much text the model can process in a single request, measured in tokens. Larger windows fit longer documents, bigger codebases, and more back-and-forth history.' },
+    { key: 'in', name: 'Input price', better: 'low',
+      desc: 'Cost per million input tokens — the text you send to the model, including prompts, documents, and prior conversation.' },
+    { key: 'out', name: 'Output price', better: 'low',
+      desc: 'Cost per million output tokens — the text the model generates in response. Usually priced higher than input.' },
+    { key: 'license', name: 'License', better: null,
+      desc: 'Proprietary models are available only through the vendor; open-weight models can be self-hosted.' }
+  ];
+
+  function num(v) {
+    if (v == null) return null;
+    var n = parseFloat(String(v).replace(/[^0-9.\-]/g, ''));
+    return isFinite(n) ? n : null;
+  }
+  function ctxTokens(label) {
+    var m = String(label || '').match(/([\d.]+)\s*([KM])/i);
+    if (!m) return null;
+    return parseFloat(m[1]) * (m[2].toUpperCase() === 'M' ? 1e6 : 1e3);
+  }
+  function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function money(n) { return n == null ? '—' : '$' + n.toFixed(2) + ' / 1M'; }
+
+  // Vendor logos from the hidden Models list: .mv-vendor[data-provider][data-logo].
+  function provKey(s) { return (String(s || '').toLowerCase().match(/[a-z0-9]+/) || [''])[0]; }
+  var logoByProvider = {};
+  Array.prototype.forEach.call(document.querySelectorAll('.mv-vendor'), function (el) {
+    var k = provKey(el.dataset.provider), logo = (el.dataset.logo || '').trim();
+    if (k && logo && !logoByProvider[k]) logoByProvider[k] = logo;
+  });
+
+  var models = Array.prototype.map.call(document.querySelectorAll('.mv'), function (el) {
+    var d = el.dataset;
+    var pin = num(d.inManual), pout = num(d.outManual);
+    return {
+      id: slug(d.name || ''),
+      name: (d.name || '').trim(),
+      provider: (d.provider || 'Other').trim(),
+      logo: (d.logo || '').trim() || logoByProvider[provKey(d.provider)] || '',
+      score: num(d.score),
+      rank: num(d.rank),
+      votes: num(d.votes),
+      contextLabel: (d.context || '').trim(),
+      context: ctxTokens(d.context),
+      'in': pin != null ? pin : num(d['in']),
+      out: pout != null ? pout : num(d.out),
+      license: (d.license || '').trim(),
+      date: (d.date || '').trim()
+    };
+  }).filter(function (m) { return m.name; });
+
+  var table = document.getElementById('mc-table');
+  if (!models.length) {
+    table.innerHTML = '<div class="mc-empty">Model data is not available right now.</div>';
+    return;
+  }
+
+  // Bars: score mapped onto 15–100% of the track across every model on the page.
+  var scores = models.map(function (m) { return m.score; }).filter(function (v) { return v != null; });
+  var sMin = Math.min.apply(null, scores), sMax = Math.max.apply(null, scores);
+  function barPct(s) {
+    if (s == null) return 0;
+    if (sMax === sMin) return 100;
+    return 15 + 85 * (s - sMin) / (sMax - sMin);
+  }
+
+  var date = models.map(function (m) { return m.date; }).filter(Boolean)[0];
+  document.getElementById('mc-date').textContent = date || '—';
+
+  var byProvider = {};
+  models.forEach(function (m) { (byProvider[m.provider] = byProvider[m.provider] || []).push(m); });
+  var providers = Object.keys(byProvider).sort(function (a, b) { return a.localeCompare(b); });
+  providers.forEach(function (p) {
+    byProvider[p].sort(function (x, y) { return (x.rank == null ? 1e9 : x.rank) - (y.rank == null ? 1e9 : y.rank); });
+  });
+  var byId = {};
+  models.forEach(function (m) { byId[m.id] = m; });
+
+  var sides = {
+    a: { prov: document.getElementById('mc-a-prov'), model: document.getElementById('mc-a-model'), chip: document.getElementById('mc-a-chip') },
+    b: { prov: document.getElementById('mc-b-prov'), model: document.getElementById('mc-b-model'), chip: document.getElementById('mc-b-chip') }
+  };
+
+  function fillProviders(sel) {
+    sel.innerHTML = providers.map(function (p) { return '<option value="' + esc(p) + '">' + esc(p) + '</option>'; }).join('');
+  }
+  function fillModels(side, provider, pickId) {
+    var list = byProvider[provider] || [];
+    side.model.innerHTML = list.map(function (m) { return '<option value="' + esc(m.id) + '">' + esc(m.name) + '</option>'; }).join('');
+    if (pickId && list.some(function (m) { return m.id === pickId; })) side.model.value = pickId;
+  }
+
+  function pickDefault(preferred, avoidId) {
+    for (var i = 0; i < preferred.length; i++) {
+      var list = byProvider[preferred[i]];
+      if (list && list.length && list[0].id !== avoidId) return list[0];
+    }
+    return models.filter(function (m) { return m.id !== avoidId; })[0] || models[0];
+  }
+
+  function chip(m) {
+    var logo = m.logo
+      ? '<img class="mc-logo" src="' + esc(m.logo) + '" alt="' + esc(m.provider) + '" loading="lazy">'
+      : '<span class="mc-logo">' + esc(m.provider.charAt(0)) + '</span>';
+    return logo + '<div class="mc-chip-txt"><div class="mc-chip-name">' + esc(m.name) + '</div><div class="mc-chip-prov">' + esc(m.provider) + '</div></div>';
+  }
+
+  function display(m, key) {
+    switch (key) {
+      case 'score': return m.score == null ? '—' : m.score.toLocaleString('en-US', { maximumFractionDigits: 1 });
+      case 'rank': return m.rank == null ? '—' : '#' + m.rank;
+      case 'votes': return m.votes == null ? '—' : m.votes.toLocaleString('en-US');
+      case 'context': return m.contextLabel || '—';
+      case 'in': return money(m['in']);
+      case 'out': return money(m.out);
+      case 'license': return m.license || '—';
+    }
+    return '—';
+  }
+  function raw(m, key) { return key === 'context' ? m.context : m[key]; }
+
+  function lead(metric, a, b) {
+    if (!metric.better) return null;
+    var x = raw(a, metric.key), y = raw(b, metric.key);
+    if (x == null || y == null || x === y) return null;
+    if (metric.better === 'high') return x > y ? 'a' : 'b';
+    return x < y ? 'a' : 'b';
+  }
+
+  function cell(m, metric, isLead) {
+    var html = '<div class="mc-val' + (isLead ? ' is-lead' : '') + '">' + esc(display(m, metric.key)) + '</div>';
+    if (metric.bar) {
+      html += '<div class="mc-bar' + (isLead ? ' is-lead' : '') + '"><i style="width:' + barPct(m.score).toFixed(1) + '%"></i></div>';
+    }
+    return '<div class="mc-cell">' + html + '</div>';
+  }
+
+  function render() {
+    var a = byId[sides.a.model.value], b = byId[sides.b.model.value];
+    if (!a || !b) return;
+    sides.a.chip.innerHTML = chip(a);
+    sides.b.chip.innerHTML = chip(b);
+
+    var html = '<div class="mc-row mc-head"><div class="mc-metric">Metric</div><div class="mc-cell">' + esc(a.name) + '</div><div class="mc-cell">' + esc(b.name) + '</div></div>';
+    METRICS.forEach(function (metric) {
+      var l = lead(metric, a, b);
+      html += '<div class="mc-row"><div class="mc-metric"><div class="mc-mname">' + esc(metric.name) + '</div><div class="mc-mdesc">' + esc(metric.desc) + '</div></div>' +
+        cell(a, metric, l === 'a') + cell(b, metric, l === 'b') + '</div>';
+    });
+    table.innerHTML = html;
+  }
+
+  function bind(key) {
+    var side = sides[key];
+    side.prov.addEventListener('change', function () { fillModels(side, side.prov.value); render(); });
+    side.model.addEventListener('change', render);
+  }
+
+  var ALIAS = { chatgpt: 'gpt', openai: 'gpt', copilot: 'gpt', meta: 'llama', google: 'gemini', xai: 'grok', anthropic: 'claude' };
+  function findProvider(token) {
+    var t = String(token || '').toLowerCase().replace(/[^a-z0-9.]/g, '');
+    t = ALIAS[t] || t;
+    if (!t) return null;
+    for (var i = 0; i < providers.length; i++) {
+      var p = providers[i];
+      if (p.toLowerCase().indexOf(t) !== -1) return p;
+      if (byProvider[p].some(function (m) { return m.name.toLowerCase().indexOf(t) !== -1; })) return p;
+    }
+    return null;
+  }
+  // Initial state: ?a=&b= from the URL, else top Anthropic vs top OpenAI.
+  var params = new URLSearchParams(window.location.search);
+  var initA = byId[params.get('a')] || pickDefault(['Anthropic', 'OpenAI', 'Google']);
+  var initB = byId[params.get('b')] || pickDefault(['OpenAI', 'Google', 'Anthropic'], initA.id);
+
+  // Pair pages: <div id="mc-pair" data-a="ChatGPT" data-b="Claude"></div> locks each column
+  // to one vendor. The provider dropdowns are hidden; only the model can be changed.
+  var pairEl = document.getElementById('mc-pair');
+  var pairNames = pairEl ? [pairEl.getAttribute('data-a'), pairEl.getAttribute('data-b')] : [];
+  var pairText = pairEl && pairEl.getAttribute('data-pair');
+  var pm = pairText && pairText.match(/(.+?)\s+vs\.?\s+(.+)/i);
+  if (pm) pairNames = [pm[1].trim(), pm[2].trim()];
+  var pairA = pairEl && findProvider(pairNames[0]);
+  var pairB = pairEl && findProvider(pairNames[1]);
+  // Same-vendor pages ("Claude Opus vs Sonnet"): the names are model tiers, not
+  // vendors, so take the vendor from the two models the CMS table shows.
+  var hc0 = table.querySelectorAll('.mc-head .mc-cell');
+  var s0a = hc0[0] && byId[slug(hc0[0].textContent)], s0b = hc0[1] && byId[slug(hc0[1].textContent)];
+  if (pairEl && s0a && s0b && s0a.provider === s0b.provider) pairA = pairB = s0a.provider;
+  if (pairA && pairB) {
+    var la = byProvider[pairA], lb = byProvider[pairB];
+    var qa = byId[params.get('a')], qb = byId[params.get('b')];
+    // Static table rendered from CMS: start from the same models it shows.
+    var hc = table.querySelectorAll('.mc-head .mc-cell');
+        var sa = hc[0] && byId[slug(hc[0].textContent)], sb = hc[1] && byId[slug(hc[1].textContent)];
+    initA = qa && qa.provider === pairA ? qa : (sa && sa.provider === pairA ? sa : la[0]);
+    initB = qb && qb.provider === pairB ? qb
+      : (sb && sb.provider === pairB && sb.id !== initA.id ? sb : (lb.filter(function (m) { return m.id !== initA.id; })[0] || lb[0]));
+    [sides.a.prov, sides.b.prov].forEach(function (sel) {
+      var field = sel.closest('.mc-field');
+      if (field) field.style.display = 'none';
+    });
+  }
+
+  [['a', initA], ['b', initB]].forEach(function (pair) {
+    var side = sides[pair[0]], m = pair[1];
+    fillProviders(side.prov);
+    side.prov.value = m.provider;
+    fillModels(side, m.provider, m.id);
+    bind(pair[0]);
+  });
+  render();
+
+  // Pair cards: a link whose text reads "X vs Y" (or with data-compare-a / data-compare-b)
+  // switches both columns to the top model of each vendor and scrolls to the widget.
+  function setSide(key, provider) {
+    var side = sides[key];
+    side.prov.value = provider;
+    fillModels(side, provider);
+  }
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest ? e.target.closest('a') : null;
+    if (!link || root.contains(link)) return;
+    var a = link.getAttribute('data-compare-a'), b = link.getAttribute('data-compare-b');
+    if (!a || !b) {
+      var href = link.getAttribute('href') || '';
+      if (href !== '#' && href !== '#compare' && href !== '') return;
+      var m = null, walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT), node;
+      while (!m && (node = walker.nextNode())) {
+        m = node.nodeValue.match(/([A-Za-z][\w.\-]*)\s+vs\.?\s+([A-Za-z][\w.\-]*)/i);
+      }
+      if (!m) return;
+      a = m[1]; b = m[2];
+    }
+    var pa = findProvider(a), pb = findProvider(b);
+    if (!pa || !pb) return;
+    e.preventDefault();
+    setSide('a', pa);
+    setSide('b', pb);
+    render();
+    root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>

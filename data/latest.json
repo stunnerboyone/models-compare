@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-10T00:04:58.548Z",
+  "generated_at": "2026-12-10T22:29:23.115Z",
   "arena": {
     "published_at": "2026-11-22",
     "source": "https://arena.ai/leaderboard",
@@ -1143,7 +1143,7 @@
       "canonical_id": "glm-5.2-max",
       "reasoning_mode": null,
       "openrouter_id": "z-ai/glm-5.2",
-      "released_at": "2026-06-13",
+      "released_at": "2026-06-16",
       "context_length": 1048576,
       "price_input_per_mtok": 1.4,
       "price_output_per_mtok": 4.4,
@@ -2176,8 +2176,8 @@
       "openrouter_id": "tencent/hy3",
       "released_at": "2026-07-06",
       "context_length": 262144,
-      "price_input_per_mtok": 0.132,
-      "price_output_per_mtok": 0.528,
+      "price_input_per_mtok": 0.0825,
+      "price_output_per_mtok": 0.33,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -2373,8 +2373,8 @@
       "openrouter_id": "google/gemma-4-31b-it",
       "released_at": "2026-04-02",
       "context_length": 262144,
-      "price_input_per_mtok": 0.1,
-      "price_output_per_mtok": 0.34,
+      "price_input_per_mtok": 0.2,
+      "price_output_per_mtok": 0.4,
       "price_match": "loose",
       "price_source": "openrouter"
     },
@@ -3001,8 +3001,8 @@
       "openrouter_id": "google/gemma-4-26b-a4b-it",
       "released_at": "2026-04-03",
       "context_length": 262144,
-      "price_input_per_mtok": 0.04455,
-      "price_output_per_mtok": 0.16335,
+      "price_input_per_mtok": 0.032878,
+      "price_output_per_mtok": 0.120553,
       "price_match": "loose",
       "price_source": "openrouter"
     },
@@ -11451,7 +11451,7 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-12-10T00:04:58.548Z",
+    "fetched_at": "2026-12-10T22:29:23.115Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"

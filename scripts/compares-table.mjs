@@ -31,6 +31,7 @@ const c = finder(fC, 'Compares'), v = finder(fV, 'Model Versions');
 
 const S = {
   modelA: c('Model A').slug, modelB: c('Model B').slug,
+  versionA: c('Version A').slug, versionB: c('Version B').slug,
   shownOn: v('Shown on').slug, isDefault: v('Is default').slug, provider: v('Provider').slug,
   score: v('Arena score').slug, rank: v('Arena rank').slug, votes: v('Arena votes').slug,
   ctx: v('Context label').slug, pin: v('Price input').slug, pout: v('Price output').slug,
@@ -70,8 +71,10 @@ function fmt(x) {
 const updates = [];
 for (const item of iC) {
   const d = item.fieldData;
-  const a = pick(d[S.modelA]);
-  const b = pick(d[S.modelB], a && a.id);
+  // Version A / B pin exact models (same-vendor pages); otherwise the vendor's default.
+  const byId = (id) => (id ? iV.find((x) => x.id === id) || null : null);
+  const a = byId(d[S.versionA]) || pick(d[S.modelA]);
+  const b = byId(d[S.versionB]) || pick(d[S.modelB], a && a.id);
   if (!a || !b) { console.log('SKIP', d.name, '- no model for', !a ? vendorName.get(d[S.modelA]) : vendorName.get(d[S.modelB])); continue; }
   const A = fmt(a), B = fmt(b);
   const fieldData = { [c('Data date').slug]: A.date || B.date };

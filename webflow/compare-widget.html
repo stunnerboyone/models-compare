@@ -158,11 +158,20 @@
       'in': pin != null ? pin : num(d['in']),
       out: pout != null ? pout : num(d.out),
       license: (d.license || '').trim(),
-      date: (d.date || '').trim()
+      date: (d.date || '').trim(),
+      board: (d.board || '').trim()
     };
   }).filter(function (m) { return m.name; });
 
   var table = document.getElementById('mc-table');
+  // Arena boards: Search-board versions (Perplexity pages) are compared only with
+  // each other; every other page keeps them out of the pickers.
+  var headCells = table.querySelectorAll('.mc-head .mc-cell');
+  var onSearchPage = Array.prototype.some.call(headCells, function (c) {
+    var id = slug(c.textContent);
+    return models.some(function (m) { return m.id === id && m.board === 'Search'; });
+  });
+  models = models.filter(function (m) { return onSearchPage ? m.board === 'Search' : m.board !== 'Search'; });
   if (!models.length) {
     table.innerHTML = '<div class="mc-empty">Model data is not available right now.</div>';
     return;

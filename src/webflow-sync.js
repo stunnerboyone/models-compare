@@ -65,6 +65,9 @@ const REPORT_PATH = parseReportFlag(process.argv);
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const LATEST = join(ROOT, "data", "latest.json");
+// Arena Search board (Perplexity pages). Versions whose "Arena board" option is
+// "Search" take their metrics from here instead of the Text board.
+const SEARCH = join(ROOT, "data", "search.json");
 const ALIASES = join(ROOT, "config", "arena-aliases.json");
 
 const PROVIDER_MAP = {
@@ -147,12 +150,12 @@ async function api(method, path, body) {
   }
 }
 
-async function readSnapshot() {
+async function readSnapshot(path = LATEST) {
   let raw;
   try {
-    raw = await readFile(LATEST, "utf8");
+    raw = await readFile(path, "utf8");
   } catch (err) {
-    throw new Error(`cannot read data/latest.json — ${err.message}`);
+    throw new Error(`cannot read ${path} — ${err.message}`);
   }
   let doc;
   try {
@@ -170,6 +173,16 @@ async function readSnapshot() {
 // hash id, but PATCH accepts either id or name. Fetch the schema once so we
 // can PATCH with id and compare id-to-id — otherwise every run would look
 // like "d9ded6b7... -> Proprietary" and thrash the field forever.
+// "Arena board" option id -> name ("Text" / "Search"). No field means every
+// version is on the Text board, as before the field existed.
+async function fetchBoardOptions() {
+  const collection = await api("GET", `/collections/${COLLECTION_ID}`);
+  const field = collection.fields?.find((f) => f.displayName === "Arena board");
+  const idToName = new Map();
+  for (const opt of field?.validations?.options ?? []) idToName.set(opt.id, opt.name);
+  return idToName;
+}
+
 async function fetchLicenseOptions() {
   const collection = await api("GET", `/collections/${COLLECTION_ID}`);
   const field = collection.fields?.find((f) => f.slug === "license");
@@ -631,6 +644,24 @@ async function main() {
     `snapshot: ${snapshot.models.length} models, ${index.size} normalised keys (base variants), ${Object.keys(aliases).length} alias(es)`
   );
 
+  // Search board: optional. If the file is missing or broken, Search
+  // versions are reported as missed and everything else syncs as usual.
+  let search = null;
+  try {
+    const doc = await readSnapshot(SEARCH);
+    const idx = buildIndex(doc.models, warnings);
+    search = { resolve: makeResolver(idx, {}), dateLabel: formatArenaDate(doc.arena?.published_at) };
+    console.log(`search:   ${doc.models.length} models (Arena Search board)`);
+  } catch (err) {
+    warnings.push(`Search board not loaded (${err.message}) — Search versions not synced`);
+  }
+  const boardIdToName = await fetchBoardOptions();
+  let boardSlug = null;
+  {
+    const collection = await api("GET", `/collections/${COLLECTION_ID}`);
+    boardSlug = collection.fields?.find((f) => f.displayName === "Arena board")?.slug ?? null;
+  }
+
   const licenseOptions = await fetchLicenseOptions();
   const licenseIdToName = licenseOptions?.idToName ?? null;
 
@@ -673,8 +704,13 @@ async function main() {
       continue;
     }
 
+    const onSearch = boardSlug && boardIdToName.get(item.fieldData?.[boardSlug]) === "Search";
+    if (onSearch && !search) {
+      skipped.push({ name, reason: "Search board not loaded" });
+      continue;
+    }
     // The index holds base variants only, so a match is always one.
-    const model = resolveKey(key);
+    const model = onSearch ? search.resolve(key) : resolveKey(key);
     if (!model) {
       missed.push({ name, key, candidates: findCandidates(key, snapshot.models) });
       continue;
@@ -686,7 +722,7 @@ async function main() {
     // never 409s on unpublished drafts.
     const isPublished = item.isDraft !== true && Boolean(item.lastPublished);
 
-    const next = buildFieldData(model, name, warnings, licenseOptions, arenaDateLabel);
+    const next = buildFieldData(model, name, warnings, licenseOptions, onSearch ? search.dateLabel : arenaDateLabel);
     const changes = diffFields(item.fieldData, next);
     matched.push({ id: item.id, name, next, changes, isPublished });
   }

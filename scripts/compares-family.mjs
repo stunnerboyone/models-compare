@@ -30,7 +30,7 @@ const PAGES = [
   { slug: 'claude-haiku-vs-sonnet', vendor: 'claude', a: 'Claude Haiku 5.5 (High)', b: 'Claude Sonnet 5.5 (xHigh)' },
   { slug: 'claude-fable-vs-opus', vendor: 'claude', a: 'Claude Fable 5.2 (Max)', b: 'Claude Opus 5.5 (High)' },
   {
-    slug: 'gpt-sol-vs-terra', vendor: 'chatgpt', a: 'GPT-6.1 Sol (Max)', b: 'GPT-6.1 Terra (Max)',
+    slug: 'gpt-sol-vs-terra', vendor: 'chatgpt', a: 'GPT-6.2 Sol (Max)', b: 'GPT-6.1 Terra (Max)',
     meta: {
       h1: 'GPT Sol vs Terra — benchmark comparison',
       title: 'Sol vs Terra Differences | ChatGPT Sol vs Terra | Setapp',
@@ -95,7 +95,19 @@ for (const p of PAGES) {
 
 // 2. Compares drafts.
 for (const p of PAGES) {
-  if (compareSlugs.has(p.slug)) { console.log(`compare/${p.slug}: exists, skip`); continue; }
+  if (compareSlugs.has(p.slug)) {
+    // Existing draft: only re-point Version A / B when the pick changed (11 Dec:
+    // GPT Sol 6.1 -> 6.2, the version the client's FAQ is written about).
+    const cur = compares.find((c) => c.fieldData.slug === p.slug);
+    const A = findVersion(p.a), B = findVersion(p.b);
+    const fd = {};
+    if (A && cur.fieldData[vA] !== A.id) fd[vA] = A.id;
+    if (B && cur.fieldData[vB] !== B.id) fd[vB] = B.id;
+    if (!Object.keys(fd).length || !cur.isDraft) { console.log(`compare/${p.slug}: exists, skip`); continue; }
+    console.log(`compare/${p.slug}: exists [draft], set versions ${p.a} vs ${p.b}`);
+    if (APPLY) await api(`/collections/${C_COMPARES}/items`, { method: 'PATCH', body: JSON.stringify({ items: [{ id: cur.id, fieldData: fd }] }) });
+    continue;
+  }
   const m = p.meta || sheet(`compare/${p.slug}`);
   const V = vendor.get(p.vendor);
   const A = findVersion(p.a), B = findVersion(p.b);

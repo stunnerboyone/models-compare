@@ -43,18 +43,28 @@ async function all(path) {
   }
 }
 
-// A word character, closing punctuation or closing tag right before <a ...> gets a space.
+// A link glued to what comes before it gets a space: a word character or
+// punctuation ("The<a>"), or a closing </strong>/</em> ("app?</strong><a>").
+// Links whose own text already starts with a space are left alone.
 function spaceLinks(html) {
   let n = 0;
-  const out = html.replace(/([A-Za-z0-9,.;:!?)])((?:<(?:strong|em)>)*)<a\s/g, (m, ch, tags) => { n++; return `${ch} ${tags}<a `; });
+  const out = html.replace(/([A-Za-z0-9,.;:!?)]|<\/strong>|<\/em>)((?:<(?:strong|em)>)*)(<a\s[^>]*>)((?:<[^>]+>)*)(.)/g,
+    (m, ch, tags, a, inner, first) => {
+      if (/\s/.test(first)) return m;
+      n++;
+      return `${ch} ${tags}${a}${inner}${first}`;
+    });
   return { html: out, n };
 }
 
-// The converted table: find the Pricing row and the stray row after it.
+// The converted table: the Pricing cell broke into two rows. Put both plans
+// back into one row, comma-separated, and drop the stray row.
 function fixPricing(html) {
-  const i = html.indexOf('Pricing (USD)');
-  if (i < 0) return { html, note: 'no Pricing row' };
-  return { html, note: 'context:\n' + html.slice(Math.max(0, i - 400), i + 1400) };
+  const bad = /<tr><td data-label="Dimension">Pricing \(USD\)<\/td>[\s\S]*?<\/tr><tr><td data-label="Dimension">Super \$100\/month<\/td>[\s\S]*?<\/tr>/;
+  if (!bad.test(html)) return { html, note: 'Pricing row: already fixed or not found' };
+  const row = '<tr><td data-label="Dimension">Pricing (USD)</td><td data-label="Cursor">' + PRICING.cursor +
+    '</td><td data-label="Claude Code">' + PRICING.claude + '</td></tr>';
+  return { html: html.replace(bad, row), note: 'Pricing row: fixed -> ' + row };
 }
 
 const staged = await all(`/collections/${C_BLOGS}/items`);
@@ -74,7 +84,6 @@ for (const it of staged) {
   }
   if (html !== it.fieldData.article) fd.article = html;
   console.log(`${slug} | date ${it.fieldData['modified-date']} -> ${fd['modified-date'] || 'same'} | links spaced: ${n} | live: ${live.has(it.id)}`);
-  for (const m of (it.fieldData.article.match(/.{30}[A-Za-z0-9,.;:!?)](?:<(?:strong|em)>)*<a\s[^>]*>[^<]{0,30}/g) || [])) console.log('   ', m.replace(/href="[^"]*"/, 'href'));
   if (Object.keys(fd).length) patches.push({ id: it.id, fieldData: fd, isLive: live.has(it.id) });
 }
 if (!APPLY) { console.log(`\nDRY RUN: ${patches.length} items to patch.`); process.exit(0); }

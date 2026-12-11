@@ -44,6 +44,10 @@ def run_html(p):
             inner = re.sub(r"</?(?:u)>", "", inner)
             if inner.strip():
                 out.append(f'<a href="{html.escape(href)}">{inner}</a>')
+            elif inner:
+                # Google Docs sometimes wraps just the space before a link in its
+                # own link; keep the space, or the link sticks to the word before.
+                out.append(" ")
     s = "".join(out)
     # merge adjacent identical tags produced by run splitting
     for t in ("strong", "em", "code"):
@@ -106,7 +110,10 @@ def numbering_map(d):
 
 def cell_html(tc, d):
     parts = [run_html(Paragraph(p, d)) for p in tc.findall(qn("w:p"))]
-    return "<br>".join(x for x in parts if x).replace("|", "&#124;")
+    # One line per table row: a <br> would split the row in blog-static, so
+    # several paragraphs in a cell are joined with commas.
+    joined = ", ".join(x for x in parts if x)
+    return re.sub(r"\s*<br>\s*", ", ", joined).replace("|", "&#124;")
 
 def main():
     ap = argparse.ArgumentParser()

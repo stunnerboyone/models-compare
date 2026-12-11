@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-11T02:37:37.924Z",
+  "generated_at": "2026-12-11T23:20:34.672Z",
   "arena": {
     "published_at": "2026-11-22",
     "source": "https://arena.ai/leaderboard",
@@ -2173,13 +2173,13 @@
       "arena_votes": 16292,
       "canonical_id": "hy3",
       "reasoning_mode": null,
-      "openrouter_id": "tencent/hy3",
-      "released_at": "2026-07-06",
-      "context_length": 262144,
-      "price_input_per_mtok": 0.132,
-      "price_output_per_mtok": 0.528,
-      "price_match": "strict",
-      "price_source": "openrouter"
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
     },
     {
       "arena_model_name": "Qwen3.7-Plus",
@@ -3001,8 +3001,8 @@
       "openrouter_id": "google/gemma-4-26b-a4b-it",
       "released_at": "2026-04-03",
       "context_length": 262144,
-      "price_input_per_mtok": 0.032878,
-      "price_output_per_mtok": 0.120553,
+      "price_input_per_mtok": 0.0675,
+      "price_output_per_mtok": 0.2025,
       "price_match": "loose",
       "price_source": "openrouter"
     },
@@ -3140,8 +3140,8 @@
       "openrouter_id": "qwen/qwen3.8-27b",
       "released_at": "2026-08-14",
       "context_length": 1024000,
-      "price_input_per_mtok": 0.06,
-      "price_output_per_mtok": 1.96,
+      "price_input_per_mtok": 0.04,
+      "price_output_per_mtok": 1.35,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -3328,15 +3328,15 @@
       "arena_votes": 58788,
       "canonical_id": "o3",
       "reasoning_mode": null,
-      "openrouter_id": "openai/o3",
-      "released_at": "2025-04-16",
-      "context_length": 200000,
+      "openrouter_id": null,
       "price_input_per_mtok": 2,
       "price_output_per_mtok": 8,
-      "price_match": "strict",
       "price_source": "official",
       "price_provider": "openai",
+      "price_match": "strict",
       "modelsdev_id": "o3",
+      "released_at": "2025-04-16",
+      "context_length": 200000,
       "knowledge_cutoff": "2024-06"
     },
     {
@@ -4317,8 +4317,8 @@
       "openrouter_id": "thinkingmachines/inkling-2-small",
       "released_at": "2026-11-09",
       "context_length": 1048576,
-      "price_input_per_mtok": 0.15,
-      "price_output_per_mtok": 0.5,
+      "price_input_per_mtok": 0.3,
+      "price_output_per_mtok": 1,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -11451,19 +11451,19 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-12-11T02:37:37.924Z",
+    "fetched_at": "2026-12-11T23:20:34.672Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"
     },
     "unit": "USD per 1M tokens",
     "note": "Each model carries price_source: 'official' is the vendor's own list price from models.dev and can be published as such; 'openrouter' includes OpenRouter's service fee and must be labelled accordingly.",
-    "matched": 164,
+    "matched": 163,
     "official": 113,
-    "matched_strict": 126,
+    "matched_strict": 125,
     "matched_loose": 38,
-    "blocked_ambiguous": 5,
-    "unmatched": 263,
+    "blocked_ambiguous": 4,
+    "unmatched": 264,
     "coverage_top50": 44,
     "unmatched_models": [
       {
@@ -11576,6 +11576,13 @@
         "canonical": "claude-sonnet-4.5-high,-32k,",
         "loose": "claude-sonnet-4.5-high,-32k,",
         "org": "anthropic",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "Hy3",
+        "canonical": "hy3",
+        "loose": "hy3",
+        "org": "tencent",
         "reason": "not on openrouter"
       },
       {
@@ -11814,7 +11821,7 @@
         "canonical": "hy3-preview",
         "loose": "hy3",
         "org": "tencent",
-        "reason": "ambiguous"
+        "reason": "not on openrouter"
       },
       {
         "arena": "Mistral Medium 3.1 (2508)",

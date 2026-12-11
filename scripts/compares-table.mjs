@@ -47,11 +47,16 @@ const num = (x) => (x === null || x === undefined || x === '' ? null : Number(x)
 const rankOf = (x) => num(x.fieldData[S.rank]) ?? 1e9;
 
 function pick(vendorId, avoidId) {
-  // Draft versions are not on the live site, so the page widget cannot show them:
-  // the vendor default only comes from published versions.
-  const list = iV.filter((x) => !x.isDraft && (x.fieldData[S.shownOn] || []).includes(vendorId) && x.id !== avoidId)
+  const list = iV.filter((x) => (x.fieldData[S.shownOn] || []).includes(vendorId) && x.id !== avoidId)
     .sort((a, b) => rankOf(a) - rankOf(b));
-  return list.find((x) => x.fieldData[S.isDefault]) || list[0] || null;
+  // Draft versions are not on the live site, so the page widget cannot show them.
+  const pub = list.filter((x) => !x.isDraft);
+  const def = list.find((x) => x.fieldData[S.isDefault]);
+  if (def && !def.isDraft) return def;
+  // Default still a draft (a new release): take the best published model from the
+  // same provider, which is also what the widget starts from.
+  const same = def && pub.find((x) => x.fieldData[S.provider] === def.fieldData[S.provider]);
+  return same || pub[0] || null;
 }
 const money = (n) => (n == null ? '—' : '$' + n.toFixed(2) + ' / 1M');
 function fmt(x) {

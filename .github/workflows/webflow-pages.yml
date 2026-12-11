@@ -14,7 +14,7 @@ on:
       action:
         description: "What to run"
         type: choice
-        options: [inspect, sprint2, content, blog, blog-publish, family, table, blog-fix]
+        options: [inspect, sprint2, content, blog, blog-publish, family, table, blog-fix, faq2]
         default: inspect
       apply:
         description: "sprint2/content/blog: write to Webflow (otherwise dry run)"
@@ -76,3 +76,8 @@ jobs:
         env:
           WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
         run: node scripts/blog-fix.mjs ${{ inputs.apply && '--apply' || '' }}
+      - name: Sprint 2 FAQ
+        if: inputs.action == 'faq2'
+        env:
+          WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
+        run: node scripts/faq-sprint2.mjs ${{ inputs.apply && '--apply' || '' }}

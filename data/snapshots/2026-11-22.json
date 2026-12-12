@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-11T23:20:34.672Z",
+  "generated_at": "2026-12-12T02:28:22.265Z",
   "arena": {
     "published_at": "2026-11-22",
     "source": "https://arena.ai/leaderboard",
@@ -2749,8 +2749,8 @@
       "openrouter_id": "thinkingmachines/inkling",
       "released_at": "2026-07-17",
       "context_length": 1048576,
-      "price_input_per_mtok": 1.25,
-      "price_output_per_mtok": 5.0625,
+      "price_input_per_mtok": 1.2,
+      "price_output_per_mtok": 5,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -11451,7 +11451,7 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-12-11T23:20:34.672Z",
+    "fetched_at": "2026-12-12T02:28:22.265Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"

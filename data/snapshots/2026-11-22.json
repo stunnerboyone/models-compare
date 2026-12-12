@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-12T02:28:22.265Z",
+  "generated_at": "2026-12-12T21:59:34.070Z",
   "arena": {
     "published_at": "2026-11-22",
     "source": "https://arena.ai/leaderboard",
@@ -3140,8 +3140,8 @@
       "openrouter_id": "qwen/qwen3.8-27b",
       "released_at": "2026-08-14",
       "context_length": 1024000,
-      "price_input_per_mtok": 0.04,
-      "price_output_per_mtok": 1.35,
+      "price_input_per_mtok": 0.06,
+      "price_output_per_mtok": 1.96,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -3169,10 +3169,7 @@
       "price_input_per_mtok": 1.25,
       "price_output_per_mtok": 10,
       "price_match": "strict",
-      "price_source": "official",
-      "price_provider": "openai",
-      "modelsdev_id": "gpt-5",
-      "knowledge_cutoff": "2024-09-30"
+      "price_source": "openrouter"
     },
     {
       "arena_model_name": "Qwen3-Max-Preview",
@@ -3329,15 +3326,12 @@
       "canonical_id": "o3",
       "reasoning_mode": null,
       "openrouter_id": null,
-      "price_input_per_mtok": 2,
-      "price_output_per_mtok": 8,
-      "price_source": "official",
-      "price_provider": "openai",
-      "price_match": "strict",
-      "modelsdev_id": "o3",
-      "released_at": "2025-04-16",
-      "context_length": 200000,
-      "knowledge_cutoff": "2024-06"
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
     },
     {
       "arena_model_name": "Grok 4.1 Fast (Reasoning)",
@@ -5153,10 +5147,7 @@
       "price_input_per_mtok": 0.25,
       "price_output_per_mtok": 2,
       "price_match": "strict",
-      "price_source": "official",
-      "price_provider": "openai",
-      "modelsdev_id": "gpt-5-mini",
-      "knowledge_cutoff": "2024-05-31"
+      "price_source": "openrouter"
     },
     {
       "arena_model_name": "o1-preview",
@@ -6743,10 +6734,7 @@
       "price_input_per_mtok": 0.05,
       "price_output_per_mtok": 0.4,
       "price_match": "strict",
-      "price_source": "official",
-      "price_provider": "openai",
-      "modelsdev_id": "gpt-5-nano",
-      "knowledge_cutoff": "2024-05-31"
+      "price_source": "openrouter"
     },
     {
       "arena_model_name": "o1-mini",
@@ -7952,9 +7940,9 @@
       "price_provider": "mistral",
       "price_match": "loose",
       "modelsdev_id": "magistral-medium-latest",
-      "released_at": "2025-03-17",
+      "released_at": "2026-04-28",
       "context_length": 262144,
-      "knowledge_cutoff": "2025-06"
+      "knowledge_cutoff": null
     },
     {
       "arena_model_name": "Granite 4.1 8B",
@@ -11451,19 +11439,19 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-12-12T02:28:22.265Z",
+    "fetched_at": "2026-12-12T21:59:34.070Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"
     },
     "unit": "USD per 1M tokens",
     "note": "Each model carries price_source: 'official' is the vendor's own list price from models.dev and can be published as such; 'openrouter' includes OpenRouter's service fee and must be labelled accordingly.",
-    "matched": 163,
-    "official": 113,
-    "matched_strict": 125,
+    "matched": 162,
+    "official": 109,
+    "matched_strict": 124,
     "matched_loose": 38,
     "blocked_ambiguous": 4,
-    "unmatched": 264,
+    "unmatched": 265,
     "coverage_top50": 44,
     "unmatched_models": [
       {
@@ -11660,6 +11648,13 @@
         "canonical": "mimo-v2.5",
         "loose": "mimo-v2.5",
         "org": "xiaomi",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "o3 (2025-04-16)",
+        "canonical": "o3",
+        "loose": "o3",
+        "org": "openai",
         "reason": "not on openrouter"
       },
       {

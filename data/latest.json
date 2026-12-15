@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-14T00:54:16.525Z",
+  "generated_at": "2026-12-15T01:27:23.113Z",
   "arena": {
     "published_at": "2026-11-22",
     "source": "https://arena.ai/leaderboard",
@@ -3001,8 +3001,8 @@
       "openrouter_id": "google/gemma-4-26b-a4b-it",
       "released_at": "2026-04-03",
       "context_length": 262144,
-      "price_input_per_mtok": 0.0675,
-      "price_output_per_mtok": 0.2025,
+      "price_input_per_mtok": 0.0765,
+      "price_output_per_mtok": 0.2295,
       "price_match": "loose",
       "price_source": "openrouter"
     },
@@ -3080,7 +3080,7 @@
       "canonical_id": "deepseek-v4-flash",
       "reasoning_mode": null,
       "openrouter_id": "deepseek/deepseek-v4-flash",
-      "released_at": "2026-10-17",
+      "released_at": "2026-12-14",
       "context_length": 1048576,
       "price_input_per_mtok": 0.15,
       "price_output_per_mtok": 0.6,
@@ -3140,8 +3140,8 @@
       "openrouter_id": "qwen/qwen3.8-27b",
       "released_at": "2026-08-14",
       "context_length": 1024000,
-      "price_input_per_mtok": 0.45,
-      "price_output_per_mtok": 3,
+      "price_input_per_mtok": 0.035,
+      "price_output_per_mtok": 1.5,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -3273,7 +3273,7 @@
       "openrouter_id": "reflection/beam-1.0-501b-a23b",
       "released_at": "2026-10-16",
       "context_length": 1048576,
-      "price_input_per_mtok": 0.25,
+      "price_input_per_mtok": 0.3,
       "price_output_per_mtok": 1,
       "price_match": "strict",
       "price_source": "openrouter"
@@ -11439,7 +11439,7 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-12-14T00:54:16.525Z",
+    "fetched_at": "2026-12-15T01:27:23.113Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"

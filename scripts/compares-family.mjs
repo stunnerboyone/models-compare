@@ -30,7 +30,8 @@ const PAGES = [
   { slug: 'claude-haiku-vs-sonnet', vendor: 'claude', a: 'Claude Haiku 5.5 (High)', b: 'Claude Sonnet 5.5 (xHigh)' },
   { slug: 'claude-fable-vs-opus', vendor: 'claude', a: 'Claude Fable 5.2 (Max)', b: 'Claude Opus 5.5 (High)' },
   {
-    slug: 'gpt-sol-vs-terra', vendor: 'chatgpt', a: 'GPT-6.2 Sol (Max)', b: 'GPT-6.1 Terra (Max)',
+    // Renamed to gpt-sol-vs-terra-vs-luna by compares-c.mjs (16 Dec, 3 models).
+    slug: 'gpt-sol-vs-terra-vs-luna', vendor: 'chatgpt', a: 'GPT-6.2 Sol (Max)', b: 'GPT-6.1 Terra (Max)',
     meta: {
       h1: 'GPT Sol vs Terra — benchmark comparison',
       title: 'Sol vs Terra Differences | ChatGPT Sol vs Terra | Setapp',

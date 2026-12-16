@@ -12,9 +12,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const APPLY = process.argv.includes('--apply');
 const API = 'https://api.webflow.com/v2';
 const C = { models: '6a72e32efc969860203df096', compares: '6aef0ce9b43f0fc19ff8634c' };
-// The doc's GPT page is written for three models (Sol, Terra, Luna); the page is
-// two models (gpt-sol-vs-terra), so its FAQ waits for the client.
-const HOLD = new Set(['/compare/gpt-sol-vs-terra-vs-luna']);
+// The GPT page was held until it became three models (16 Dec, compares-c.mjs).
+const HOLD = new Set();
 
 const root = new URL('../', import.meta.url);
 const doc = readFileSync(new URL('content/faq-sprint2-doc.md', root), 'utf8');

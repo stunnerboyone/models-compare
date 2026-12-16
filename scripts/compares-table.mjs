@@ -32,6 +32,8 @@ const c = finder(fC, 'Compares'), v = finder(fV, 'Model Versions');
 const S = {
   modelA: c('Model A').slug, modelB: c('Model B').slug,
   versionA: c('Version A').slug, versionB: c('Version B').slug,
+  // Optional third column (GPT Sol vs Terra vs Luna); absent before compares-c ran.
+  versionC: fC.find((x) => x.displayName.trim() === 'Version C')?.slug,
   shownOn: v('Shown on').slug, isDefault: v('Is default').slug, provider: v('Provider').slug,
   score: v('Arena score').slug, rank: v('Arena rank').slug, votes: v('Arena votes').slug,
   ctx: v('Context label').slug, pin: v('Price input').slug, pout: v('Price output').slug,
@@ -84,13 +86,17 @@ for (const item of iC) {
   const b = byId(d[S.versionB]) || pick(d[S.modelB], a && a.id);
   if (!a || !b) { console.log('SKIP', d.name, '- no model for', !a ? vendorName.get(d[S.modelA]) : vendorName.get(d[S.modelB])); continue; }
   const A = fmt(a), B = fmt(b);
+  const cv = S.versionC ? byId(d[S.versionC]) : null;
+  const C = cv ? fmt(cv) : null;
   const fieldData = { [c('Data date').slug]: A.date || B.date };
+  const KEYS = ['model', 'provider', 'score', 'rank', 'votes', 'context', 'input price', 'output price', 'license'];
   for (const [side, M] of [['A', A], ['B', B]]) {
-    for (const k of ['model', 'provider', 'score', 'rank', 'votes', 'context', 'input price', 'output price', 'license']) {
-      fieldData[c(`${side} ${k}`).slug] = M[k];
-    }
+    for (const k of KEYS) fieldData[c(`${side} ${k}`).slug] = M[k];
   }
-  console.log(d.name.padEnd(20), '|', `${A.model} ${A.score} ${A.rank} ${A['input price']}`, '||', `${B.model} ${B.score} ${B.rank} ${B['input price']}`, '|', fieldData[c('Data date').slug]);
+  // C fields stay empty unless the page pins Version C (Designer shows the
+  // third column only when "C model" is set).
+  if (S.versionC) for (const k of KEYS) fieldData[c(`C ${k}`).slug] = C ? C[k] : '';
+  console.log(d.name.padEnd(20), '|', `${A.model} ${A.score} ${A.rank} ${A['input price']}`, '||', `${B.model} ${B.score} ${B.rank} ${B['input price']}`, C ? `|| ${C.model} ${C.score} ${C.rank}` : '', '|', fieldData[c('Data date').slug]);
   const same = (src) => Object.entries(fieldData).every(([k, val]) => (src?.[k] ?? '') === val);
   if (same(d) && same(liveById.get(item.id)?.fieldData)) continue;
   updates.push({ id: item.id, fieldData });

@@ -25,12 +25,12 @@ const CHANGES = 'family-changes.txt';
 const SIDES = ['A', 'B', 'C'];
 const EXCLUDE = /\b(preview|beta|experimental|exp)\b/i;
 
-// One-time Family values (client spec, 15 Dec). Luna (C) waits for Version C.
+// One-time Family values (client spec, 15 Dec).
 const SETUP_VALUES = {
   'claude-opus-vs-sonnet': { A: 'Claude Opus', B: 'Claude Sonnet' },
   'claude-haiku-vs-sonnet': { A: 'Claude Haiku', B: 'Claude Sonnet' },
   'claude-fable-vs-opus': { A: 'Claude Fable', B: 'Claude Opus' },
-  'gpt-sol-vs-terra': { A: 'GPT Sol', B: 'GPT Terra' },
+  'gpt-sol-vs-terra-vs-luna': { A: 'GPT Sol', B: 'GPT Terra', C: 'GPT Luna' },
 };
 
 async function api(path, init = {}) {

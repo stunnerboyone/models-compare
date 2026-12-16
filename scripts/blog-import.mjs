@@ -46,7 +46,9 @@ for (const file of readdirSync(DIR).filter((f) => f.endsWith('.json')).sort()) {
     intro: x.intro,
     'meta-title-2': x['meta-title-2'],
     'meta-description-2': x['meta-description-2'],
-    'modified-date': today,
+    // _date: publication date agreed with the client (shown on the card and in
+    // BlogPosting datePublished); today when the article has none.
+    'modified-date': x._date ? `${x._date}T00:00:00.000Z` : today,
   };
   const left = (article.match(/src="(?!https:)[^"]*"/g) || []);
   if (left.length) throw new Error(`${file}: image without URL: ${left.join(', ')}`);

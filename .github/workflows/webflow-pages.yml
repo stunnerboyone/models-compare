@@ -7,6 +7,7 @@ name: webflow-pages
 #   blog           create blog articles from content/blog/*.json as drafts (dry run unless apply)
 #   blog-publish   take those articles out of draft and publish them live (dry run unless apply)
 #   family         same-vendor compare pages as drafts (dry run unless apply)
+#   blog-og        set the Blogs "OG image" field from the doc Title Image (dry run unless apply)
 #   table          fill the Compares comparison table now (dry run unless apply)
 on:
   workflow_dispatch:
@@ -14,7 +15,7 @@ on:
       action:
         description: "What to run"
         type: choice
-        options: [inspect, sprint2, content, blog, blog-publish, family, table, blog-fix, faq2, perplexity]
+        options: [inspect, sprint2, content, blog, blog-publish, family, table, blog-fix, faq2, perplexity, blog-og]
         default: inspect
       apply:
         description: "sprint2/content/blog: write to Webflow (otherwise dry run)"
@@ -86,3 +87,8 @@ jobs:
         env:
           WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
         run: node scripts/perplexity-pages.mjs ${{ inputs.apply && '--apply' || '' }}
+      - name: Blog OG images
+        if: inputs.action == 'blog-og'
+        env:
+          WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
+        run: node scripts/blog-og.mjs ${{ inputs.apply && '--apply' || '' }}

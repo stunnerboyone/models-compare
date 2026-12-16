@@ -1,0 +1,10 @@
+{
+  "_comment": "Model families for same-vendor Compares pages (Family A/B/C fields). pattern runs on the Arena model name; group 1 is the version number. Preview/Beta/Experimental names are never picked.",
+  "Claude Opus":   { "vendor": "claude",  "pattern": "^Claude Opus (\\d+(?:\\.\\d+)*)\\b" },
+  "Claude Sonnet": { "vendor": "claude",  "pattern": "^Claude Sonnet (\\d+(?:\\.\\d+)*)\\b" },
+  "Claude Haiku":  { "vendor": "claude",  "pattern": "^Claude Haiku (\\d+(?:\\.\\d+)*)\\b" },
+  "Claude Fable":  { "vendor": "claude",  "pattern": "^Claude Fable (\\d+(?:\\.\\d+)*)\\b" },
+  "GPT Sol":       { "vendor": "chatgpt", "pattern": "^GPT-(\\d+(?:\\.\\d+)*) Sol\\b" },
+  "GPT Terra":     { "vendor": "chatgpt", "pattern": "^GPT-(\\d+(?:\\.\\d+)*) Terra\\b" },
+  "GPT Luna":      { "vendor": "chatgpt", "pattern": "^GPT-(\\d+(?:\\.\\d+)*) Luna\\b" }
+}

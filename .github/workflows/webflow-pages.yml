@@ -8,6 +8,8 @@ name: webflow-pages
 #   blog-publish   take those articles out of draft and publish them live (dry run unless apply)
 #   family         same-vendor compare pages as drafts (dry run unless apply)
 #   blog-og        set the Blogs "OG image" field from the doc Title Image (dry run unless apply)
+#   auto           same-vendor Compares follow the newest model per Family (dry run unless apply)
+#   auto-setup     create Family A/B/C fields on Compares + initial values (dry run unless apply)
 #   table          fill the Compares comparison table now (dry run unless apply)
 on:
   workflow_dispatch:
@@ -15,7 +17,7 @@ on:
       action:
         description: "What to run"
         type: choice
-        options: [inspect, sprint2, content, blog, blog-publish, family, table, blog-fix, faq2, perplexity, blog-og]
+        options: [inspect, sprint2, content, blog, blog-publish, family, table, blog-fix, faq2, perplexity, blog-og, auto, auto-setup]
         default: inspect
       apply:
         description: "sprint2/content/blog: write to Webflow (otherwise dry run)"
@@ -92,3 +94,8 @@ jobs:
         env:
           WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
         run: node scripts/blog-og.mjs ${{ inputs.apply && '--apply' || '' }}
+      - name: Compares families
+        if: inputs.action == 'auto' || inputs.action == 'auto-setup'
+        env:
+          WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
+        run: node scripts/compares-auto.mjs ${{ inputs.action == 'auto-setup' && '--setup' || '' }} ${{ inputs.apply && '--apply' || '' }}

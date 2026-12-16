@@ -44,6 +44,17 @@ jobs:
           key: miss-state-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: miss-state-
 
+      # Same-vendor Compares pages: re-point Version A/B/C to the newest model
+      # of each Family. Before the push, so a newly created version gets its
+      # metrics in this same run.
+      - name: Follow model families
+        env:
+          WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
+        run: |
+          echo "Follow model families" > failed-step.txt
+          set -o pipefail
+          node --env-file-if-exists=.env scripts/compares-auto.mjs --apply 2>&1 | tee step.log
+
       - name: Push snapshot to Webflow
         env:
           # No .env file exists in CI — that's why the script uses
@@ -359,6 +370,19 @@ jobs:
           curl -s -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
             -d chat_id="${TG_CHAT}" \
             --data-urlencode "text@tg-message.txt" >/dev/null || true
+
+      - name: Notify family change
+        if: success()
+        continue-on-error: true
+        env:
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ -s family-changes.txt ] || exit 0
+          { echo "ai.setapp.com compare pages: model changed"; cat family-changes.txt; } > tg-family.txt
+          curl -s -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
+            -d chat_id="${TG_CHAT}" \
+            --data-urlencode "text@tg-family.txt" >/dev/null || true
 
       - name: Save reminder state
         if: success()

@@ -45,7 +45,7 @@ const page = items.find((x) => x.fieldData.slug === OLD) || items.find((x) => x.
 if (!page) throw new Error('GPT page not found');
 console.log(`GPT page ${page.id}: slug=${page.fieldData.slug} draft=${page.isDraft} lastPublished=${page.lastPublished ?? '-'}`);
 if (page.lastPublished) throw new Error('page was published before: slug change needs a redirect, stopping');
-const meta = JSON.parse(readFileSync(new URL('../config/sprint2-pages.json', import.meta.url), 'utf8'))
+const meta = JSON.parse(readFileSync(new URL('../config/sprint2-pages.json', import.meta.url), 'utf8')).pages
   .find((p) => p.path === `compare/${NEW}`);
 const fam = byName(fields, 'Family C');
 const fd = {

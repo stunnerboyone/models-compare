@@ -95,8 +95,15 @@ for (const p of PAIRS) p.version = await ensureVersion(searchName(p.rival), p.ri
 for (const p of TEXT_PAIRS) {
   const V = vendor.get(p.vendor);
   if (!V) throw new Error(`vendor missing: ${p.vendor}`);
-  const def = versions.find((v) => !v.isDraft && v.fieldData['is-default'] && (v.fieldData['shown-on'] || []).includes(V.id));
-  if (!def) throw new Error(`no published default version for ${p.vendor}`);
+  // Same rule as compares-table pick(): the default version if it is published,
+  // else the best-ranked published version of the default's provider, else the
+  // best-ranked published one (Copilot's default is still a draft).
+  const list = versions.filter((v) => (v.fieldData['shown-on'] || []).includes(V.id))
+    .sort((a, b) => (a.fieldData['arena-rank'] ?? 1e9) - (b.fieldData['arena-rank'] ?? 1e9));
+  const pub = list.filter((v) => !v.isDraft);
+  const dflt = list.find((v) => v.fieldData['is-default']);
+  const def = dflt && !dflt.isDraft ? dflt : (dflt && pub.find((v) => v.fieldData.provider === dflt.fieldData.provider)) || pub[0];
+  if (!def) throw new Error(`no published version for ${p.vendor}`);
   console.log(`text rival   ${p.vendor} -> ${def.fieldData.name}`);
   p.version = def;
   PAIRS.push(p);

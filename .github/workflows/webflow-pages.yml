@@ -17,7 +17,7 @@ on:
       action:
         description: "What to run"
         type: choice
-        options: [inspect, sprint2, content, blog, blog-publish, family, table, blog-fix, faq2, perplexity, blog-og, auto, auto-setup, third, status, logos, publish2]
+        options: [inspect, sprint2, content, blog, blog-publish, family, table, blog-fix, faq2, perplexity, blog-og, auto, auto-setup, third, status, logos, publish2, models-meta]
         default: inspect
       apply:
         description: "sprint2/content/blog: write to Webflow (otherwise dry run)"
@@ -120,3 +120,8 @@ jobs:
         env:
           WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
         run: node scripts/publish-sprint2.mjs ${{ inputs.apply && '--apply' || '' }}
+      - name: Models meta from sheet
+        if: inputs.action == 'models-meta'
+        env:
+          WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
+        run: node scripts/models-meta.mjs ${{ inputs.apply && '--apply' || '' }}

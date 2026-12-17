@@ -17,7 +17,7 @@ on:
       action:
         description: "What to run"
         type: choice
-        options: [inspect, sprint2, content, blog, blog-publish, family, table, blog-fix, faq2, perplexity, blog-og, auto, auto-setup, third, status]
+        options: [inspect, sprint2, content, blog, blog-publish, family, table, blog-fix, faq2, perplexity, blog-og, auto, auto-setup, third, status, logos]
         default: inspect
       apply:
         description: "sprint2/content/blog: write to Webflow (otherwise dry run)"
@@ -109,3 +109,9 @@ jobs:
         env:
           WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
         run: node scripts/cms-status.mjs
+      - name: Vendor logos
+        if: inputs.action == 'logos'
+        env:
+          WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
+          LOGO_REF: ${{ github.sha }}
+        run: node scripts/models-logos.mjs ${{ inputs.apply && '--apply' || '' }}

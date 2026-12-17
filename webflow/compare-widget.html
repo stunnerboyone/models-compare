@@ -39,6 +39,7 @@
 .mc-foot a{color:inherit;text-decoration:underline;font:inherit;font-size:inherit;line-height:inherit;letter-spacing:inherit}
 .mc-empty{padding:32px;color:var(--t40)}
 .mc [hidden]{display:none!important}
+.mc-note{display:block;padding:16px 32px 0;font-size:12px;line-height:18px;color:var(--t40)}
 @media (max-width:991px){
   .mc-pick,.mc-row,.mc-foot{padding-left:24px;padding-right:24px}
   .mc-metric{flex-basis:200px;width:200px}
@@ -182,11 +183,32 @@
   var cHead = table.querySelector('.mc-head .mc-c');
   var cName = cHead ? cHead.textContent.trim() : '';
   if (!cName) Array.prototype.forEach.call(table.querySelectorAll('.mc-c'), function (el) { el.parentNode.removeChild(el); });
-  var onSearchPage = Array.prototype.some.call(headCells, function (c) {
+  // Board of each model the CMS table shows. Search only (Perplexity vs ChatGPT):
+  // Search versions only. Text only: Text versions only. Both (Perplexity vs
+  // DeepSeek, whose models are on one board each): Text versions plus the Search
+  // versions of providers that have no Text version, and a note under the table.
+  var headBoards = Array.prototype.map.call(headCells, function (c) {
     var id = slug(c.textContent);
-    return models.some(function (m) { return m.id === id && m.board === 'Search'; });
+    var hit = models.filter(function (m) { return m.id === id; })[0];
+    return hit ? (hit.board === 'Search' ? 'Search' : 'Text') : null;
   });
-  models = models.filter(function (m) { return onSearchPage ? m.board === 'Search' : m.board !== 'Search'; });
+  var onSearchPage = headBoards.indexOf('Search') !== -1;
+  var mixedBoards = onSearchPage && headBoards.indexOf('Text') !== -1;
+  var textProviders = {};
+  models.forEach(function (m) { if (m.board !== 'Search') textProviders[m.provider] = true; });
+  models = models.filter(function (m) {
+    if (mixedBoards) return m.board !== 'Search' || !textProviders[m.provider];
+    return onSearchPage ? m.board === 'Search' : m.board !== 'Search';
+  });
+  if (mixedBoards) {
+    var foot = root.querySelector('.mc-foot');
+    if (foot) {
+      var note = document.createElement('span');
+      note.className = 'mc-note';
+      note.textContent = 'Perplexity is ranked on the Arena Search leaderboard, the other model on the Arena Text leaderboard, so their scores and ranks are not directly comparable.';
+      foot.parentNode.insertBefore(note, foot);
+    }
+  }
   if (!models.length) {
     table.innerHTML = '<div class="mc-empty">Model data is not available right now.</div>';
     return;

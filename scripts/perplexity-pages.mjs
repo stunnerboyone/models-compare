@@ -26,6 +26,13 @@ const PAIRS = [
   { slug: 'perplexity-vs-gemini', vendor: 'gemini', rival: 'Gemini 3.1 Pro (Grounding)' },
   { slug: 'perplexity-vs-grok', vendor: 'grok', rival: 'Grok 4.20 Multi-Agent Beta (0309)' },
 ];
+// DeepSeek and Copilot have no model on the Search board (client asked for these
+// pages anyway, 17 Dec): Sonar Pro vs the vendor's default Text-board version;
+// the widget notes under the table that the two scores come from different boards.
+const TEXT_PAIRS = [
+  { slug: 'perplexity-vs-deepseek', vendor: 'deepseek' },
+  { slug: 'perplexity-vs-copilot', vendor: 'copilot' },
+];
 const searchName = (n) => `${n} · Search`;
 
 const sheet = JSON.parse(readFileSync(new URL('config/sprint2-pages.json', root), 'utf8')).pages;
@@ -85,6 +92,15 @@ const pplx = vendor.get('perplexity');
 const sonar = [];
 for (const n of SONAR) sonar.push(await ensureVersion(n, n, [pplx.id]));
 for (const p of PAIRS) p.version = await ensureVersion(searchName(p.rival), p.rival, []);
+for (const p of TEXT_PAIRS) {
+  const V = vendor.get(p.vendor);
+  if (!V) throw new Error(`vendor missing: ${p.vendor}`);
+  const def = versions.find((v) => !v.isDraft && v.fieldData['is-default'] && (v.fieldData['shown-on'] || []).includes(V.id));
+  if (!def) throw new Error(`no published default version for ${p.vendor}`);
+  console.log(`text rival   ${p.vendor} -> ${def.fieldData.name}`);
+  p.version = def;
+  PAIRS.push(p);
+}
 
 for (const p of PAIRS) {
   if (compares.some((c) => c.fieldData.slug === p.slug)) { console.log(`compare/${p.slug}: exists, skip`); continue; }
@@ -96,7 +112,7 @@ for (const p of PAIRS) {
     'model-a': pplx.id, 'model-b': vendor.get(p.vendor).id,
   };
   q.forEach((x, i) => { fd[`faq-${i + 1}-q`] = x.q; fd[`faq-${i + 1}-a`] = x.a; });
-  console.log(`compare/${p.slug}: create draft | ${fd.name} | ${SONAR[0]} vs ${searchName(p.rival)} | faq ${q.length} | ${m.title}`);
+  console.log(`compare/${p.slug}: create draft | ${fd.name} | ${SONAR[0]} vs ${p.version.fieldData?.name || searchName(p.rival)} | faq ${q.length} | ${m.title}`);
   if (!APPLY) continue;
   fd[vA] = sonar[0].id;
   fd[vB] = p.version.id;

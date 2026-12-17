@@ -38,6 +38,7 @@
 .mc-foot{display:flex;justify-content:space-between;gap:16px;padding:16px 32px;font-size:12px;line-height:18px;color:var(--t27)}
 .mc-foot a{color:inherit;text-decoration:underline;font:inherit;font-size:inherit;line-height:inherit;letter-spacing:inherit}
 .mc-empty{padding:32px;color:var(--t40)}
+.mc [hidden]{display:none!important}
 @media (max-width:991px){
   .mc-pick,.mc-row,.mc-foot{padding-left:24px;padding-right:24px}
   .mc-metric{flex-basis:200px;width:200px}
@@ -76,16 +77,25 @@
         </div>
         <div class="mc-chip" id="mc-b-chip"></div>
       </div>
+      <div class="mc-vs mc-c-pick" hidden>VS</div>
+      <div class="mc-side mc-c-pick" data-side="c" hidden>
+        <div class="mc-cap">Model C</div>
+        <div class="mc-fields">
+          <div class="mc-field"><label for="mc-c-prov">Provider</label><select class="mc-sel" id="mc-c-prov"></select></div>
+          <div class="mc-field"><label for="mc-c-model">Model</label><select class="mc-sel" id="mc-c-model"></select></div>
+        </div>
+        <div class="mc-chip" id="mc-c-chip"></div>
+      </div>
     </div>
     <div id="mc-table">
-<div class="mc-row mc-head"><div class="mc-metric">Metric</div><div class="mc-cell">{{wf:A model|Dynamo}}</div><div class="mc-cell">{{wf:B model|Dynamo}}</div></div>
-<div class="mc-row"><div class="mc-metric"><div class="mc-mname">Arena Score</div><div class="mc-mdesc">Community rating from LMArena, where users blindly vote on responses from two models. Higher scores mean the model wins more head-to-head matchups in real prompts.</div></div><div class="mc-cell"><div class="mc-val">{{wf:A score|Dynamo}}</div></div><div class="mc-cell"><div class="mc-val">{{wf:B score|Dynamo}}</div></div></div>
-<div class="mc-row"><div class="mc-metric"><div class="mc-mname">Arena rank</div><div class="mc-mdesc">Position on the LMArena overall leaderboard. Lower is better.</div></div><div class="mc-cell"><div class="mc-val">{{wf:A rank|Dynamo}}</div></div><div class="mc-cell"><div class="mc-val">{{wf:B rank|Dynamo}}</div></div></div>
-<div class="mc-row"><div class="mc-metric"><div class="mc-mname">Votes</div><div class="mc-mdesc">Number of blind head-to-head votes behind the score. More votes mean a more stable rating.</div></div><div class="mc-cell"><div class="mc-val">{{wf:A votes|Dynamo}}</div></div><div class="mc-cell"><div class="mc-val">{{wf:B votes|Dynamo}}</div></div></div>
-<div class="mc-row"><div class="mc-metric"><div class="mc-mname">Context window</div><div class="mc-mdesc">How much text the model can process in a single request, measured in tokens. Larger windows fit longer documents, bigger codebases, and more back-and-forth history.</div></div><div class="mc-cell"><div class="mc-val">{{wf:A context|Dynamo}}</div></div><div class="mc-cell"><div class="mc-val">{{wf:B context|Dynamo}}</div></div></div>
-<div class="mc-row"><div class="mc-metric"><div class="mc-mname">Input price</div><div class="mc-mdesc">Cost per million input tokens — the text you send to the model, including prompts, documents, and prior conversation.</div></div><div class="mc-cell"><div class="mc-val">{{wf:A input price|Dynamo}}</div></div><div class="mc-cell"><div class="mc-val">{{wf:B input price|Dynamo}}</div></div></div>
-<div class="mc-row"><div class="mc-metric"><div class="mc-mname">Output price</div><div class="mc-mdesc">Cost per million output tokens — the text the model generates in response. Usually priced higher than input.</div></div><div class="mc-cell"><div class="mc-val">{{wf:A output price|Dynamo}}</div></div><div class="mc-cell"><div class="mc-val">{{wf:B output price|Dynamo}}</div></div></div>
-<div class="mc-row"><div class="mc-metric"><div class="mc-mname">License</div><div class="mc-mdesc">Proprietary models are available only through the vendor; open-weight models can be self-hosted.</div></div><div class="mc-cell"><div class="mc-val">{{wf:A license|Dynamo}}</div></div><div class="mc-cell"><div class="mc-val">{{wf:B license|Dynamo}}</div></div></div>
+<div class="mc-row mc-head"><div class="mc-metric">Metric</div><div class="mc-cell">{{wf:A model|Dynamo}}</div><div class="mc-cell">{{wf:B model|Dynamo}}</div><div class="mc-cell mc-c">{{wf:C model|Dynamo}}</div></div>
+<div class="mc-row"><div class="mc-metric"><div class="mc-mname">Arena Score</div><div class="mc-mdesc">Community rating from LMArena, where users blindly vote on responses from two models. Higher scores mean the model wins more head-to-head matchups in real prompts.</div></div><div class="mc-cell"><div class="mc-val">{{wf:A score|Dynamo}}</div></div><div class="mc-cell"><div class="mc-val">{{wf:B score|Dynamo}}</div></div><div class="mc-cell mc-c"><div class="mc-val">{{wf:C score|Dynamo}}</div></div></div>
+<div class="mc-row"><div class="mc-metric"><div class="mc-mname">Arena rank</div><div class="mc-mdesc">Position on the LMArena overall leaderboard. Lower is better.</div></div><div class="mc-cell"><div class="mc-val">{{wf:A rank|Dynamo}}</div></div><div class="mc-cell"><div class="mc-val">{{wf:B rank|Dynamo}}</div></div><div class="mc-cell mc-c"><div class="mc-val">{{wf:C rank|Dynamo}}</div></div></div>
+<div class="mc-row"><div class="mc-metric"><div class="mc-mname">Votes</div><div class="mc-mdesc">Number of blind head-to-head votes behind the score. More votes mean a more stable rating.</div></div><div class="mc-cell"><div class="mc-val">{{wf:A votes|Dynamo}}</div></div><div class="mc-cell"><div class="mc-val">{{wf:B votes|Dynamo}}</div></div><div class="mc-cell mc-c"><div class="mc-val">{{wf:C votes|Dynamo}}</div></div></div>
+<div class="mc-row"><div class="mc-metric"><div class="mc-mname">Context window</div><div class="mc-mdesc">How much text the model can process in a single request, measured in tokens. Larger windows fit longer documents, bigger codebases, and more back-and-forth history.</div></div><div class="mc-cell"><div class="mc-val">{{wf:A context|Dynamo}}</div></div><div class="mc-cell"><div class="mc-val">{{wf:B context|Dynamo}}</div></div><div class="mc-cell mc-c"><div class="mc-val">{{wf:C context|Dynamo}}</div></div></div>
+<div class="mc-row"><div class="mc-metric"><div class="mc-mname">Input price</div><div class="mc-mdesc">Cost per million input tokens — the text you send to the model, including prompts, documents, and prior conversation.</div></div><div class="mc-cell"><div class="mc-val">{{wf:A input price|Dynamo}}</div></div><div class="mc-cell"><div class="mc-val">{{wf:B input price|Dynamo}}</div></div><div class="mc-cell mc-c"><div class="mc-val">{{wf:C input price|Dynamo}}</div></div></div>
+<div class="mc-row"><div class="mc-metric"><div class="mc-mname">Output price</div><div class="mc-mdesc">Cost per million output tokens — the text the model generates in response. Usually priced higher than input.</div></div><div class="mc-cell"><div class="mc-val">{{wf:A output price|Dynamo}}</div></div><div class="mc-cell"><div class="mc-val">{{wf:B output price|Dynamo}}</div></div><div class="mc-cell mc-c"><div class="mc-val">{{wf:C output price|Dynamo}}</div></div></div>
+<div class="mc-row"><div class="mc-metric"><div class="mc-mname">License</div><div class="mc-mdesc">Proprietary models are available only through the vendor; open-weight models can be self-hosted.</div></div><div class="mc-cell"><div class="mc-val">{{wf:A license|Dynamo}}</div></div><div class="mc-cell"><div class="mc-val">{{wf:B license|Dynamo}}</div></div><div class="mc-cell mc-c"><div class="mc-val">{{wf:C license|Dynamo}}</div></div></div>
 </div>
     <div class="mc-foot">
       <span>Data source: <a href="https://lmarena.ai/leaderboard" target="_blank" rel="noopener">Arena</a> (CC BY 4.0) · Last updated: <span id="mc-date">{{wf:Data date|Dynamo}}</span></span>
@@ -167,6 +177,11 @@
   // Arena boards: Search-board versions (Perplexity pages) are compared only with
   // each other; every other page keeps them out of the pickers.
   var headCells = table.querySelectorAll('.mc-head .mc-cell');
+  // Optional third column (Compares "C model", e.g. GPT Sol vs Terra vs Luna).
+  // Pages without it drop the empty C cells and keep two columns.
+  var cHead = table.querySelector('.mc-head .mc-c');
+  var cName = cHead ? cHead.textContent.trim() : '';
+  if (!cName) Array.prototype.forEach.call(table.querySelectorAll('.mc-c'), function (el) { el.parentNode.removeChild(el); });
   var onSearchPage = Array.prototype.some.call(headCells, function (c) {
     var id = slug(c.textContent);
     return models.some(function (m) { return m.id === id && m.board === 'Search'; });
@@ -200,8 +215,12 @@
 
   var sides = {
     a: { prov: document.getElementById('mc-a-prov'), model: document.getElementById('mc-a-model'), chip: document.getElementById('mc-a-chip') },
-    b: { prov: document.getElementById('mc-b-prov'), model: document.getElementById('mc-b-model'), chip: document.getElementById('mc-b-chip') }
+    b: { prov: document.getElementById('mc-b-prov'), model: document.getElementById('mc-b-model'), chip: document.getElementById('mc-b-chip') },
+    c: { prov: document.getElementById('mc-c-prov'), model: document.getElementById('mc-c-model'), chip: document.getElementById('mc-c-chip') }
   };
+  var initC = cName && byId[slug(cName)];
+  var keys = initC ? ['a', 'b', 'c'] : ['a', 'b'];
+  if (initC) Array.prototype.forEach.call(root.querySelectorAll('.mc-c-pick'), function (el) { el.hidden = false; });
 
   function fillProviders(sel) {
     sel.innerHTML = providers.map(function (p) { return '<option value="' + esc(p) + '">' + esc(p) + '</option>'; }).join('');
@@ -241,12 +260,14 @@
   }
   function raw(m, key) { return key === 'context' ? m.context : m[key]; }
 
-  function lead(metric, a, b) {
-    if (!metric.better) return null;
-    var x = raw(a, metric.key), y = raw(b, metric.key);
-    if (x == null || y == null || x === y) return null;
-    if (metric.better === 'high') return x > y ? 'a' : 'b';
-    return x < y ? 'a' : 'b';
+  // Index of the single best model for the metric, or -1 (no rule, missing value, tie).
+  function lead(metric, list) {
+    if (!metric.better) return -1;
+    var vals = list.map(function (m) { return raw(m, metric.key); });
+    if (vals.some(function (v) { return v == null; })) return -1;
+    var best = metric.better === 'high' ? Math.max.apply(null, vals) : Math.min.apply(null, vals);
+    var hits = vals.filter(function (v) { return v === best; }).length;
+    return hits === 1 ? vals.indexOf(best) : -1;
   }
 
   function cell(m, metric, isLead) {
@@ -258,16 +279,16 @@
   }
 
   function render() {
-    var a = byId[sides.a.model.value], b = byId[sides.b.model.value];
-    if (!a || !b) return;
-    sides.a.chip.innerHTML = chip(a);
-    sides.b.chip.innerHTML = chip(b);
+    var list = keys.map(function (k) { return byId[sides[k].model.value]; });
+    if (list.some(function (m) { return !m; })) return;
+    keys.forEach(function (k, i) { sides[k].chip.innerHTML = chip(list[i]); });
 
-    var html = '<div class="mc-row mc-head"><div class="mc-metric">Metric</div><div class="mc-cell">' + esc(a.name) + '</div><div class="mc-cell">' + esc(b.name) + '</div></div>';
+    var html = '<div class="mc-row mc-head"><div class="mc-metric">Metric</div>' +
+      list.map(function (m) { return '<div class="mc-cell">' + esc(m.name) + '</div>'; }).join('') + '</div>';
     METRICS.forEach(function (metric) {
-      var l = lead(metric, a, b);
+      var l = lead(metric, list);
       html += '<div class="mc-row"><div class="mc-metric"><div class="mc-mname">' + esc(metric.name) + '</div><div class="mc-mdesc">' + esc(metric.desc) + '</div></div>' +
-        cell(a, metric, l === 'a') + cell(b, metric, l === 'b') + '</div>';
+        list.map(function (m, i) { return cell(m, metric, l === i); }).join('') + '</div>';
     });
     table.innerHTML = html;
   }
@@ -318,13 +339,15 @@
     initA = qa && qa.provider === pairA ? qa : (sa && sa.provider === pairA ? sa : la[0]);
     initB = qb && qb.provider === pairB ? qb
       : (sb && sb.provider === pairB && sb.id !== initA.id ? sb : (lb.filter(function (m) { return m.id !== initA.id; })[0] || lb[0]));
-    [sides.a.prov, sides.b.prov].forEach(function (sel) {
+    [sides.a.prov, sides.b.prov, sides.c.prov].forEach(function (sel) {
       var field = sel.closest('.mc-field');
       if (field) field.style.display = 'none';
     });
   }
 
-  [['a', initA], ['b', initB]].forEach(function (pair) {
+  var inits = [['a', initA], ['b', initB]];
+  if (initC) inits.push(['c', byId[params.get('c')] && byId[params.get('c')].provider === initC.provider ? byId[params.get('c')] : initC]);
+  inits.forEach(function (pair) {
     var side = sides[pair[0]], m = pair[1];
     fillProviders(side.prov);
     side.prov.value = m.provider;

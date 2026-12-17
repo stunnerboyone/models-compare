@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-16T19:27:33.169Z",
+  "generated_at": "2026-12-17T12:53:36.698Z",
   "arena": {
     "published_at": "2026-12-15",
     "source": "https://arena.ai/leaderboard",
@@ -3059,8 +3059,8 @@
       "openrouter_id": "google/gemma-4-26b-a4b-it",
       "released_at": "2026-04-03",
       "context_length": 262144,
-      "price_input_per_mtok": 0.0765,
-      "price_output_per_mtok": 0.2295,
+      "price_input_per_mtok": 0.09,
+      "price_output_per_mtok": 0.27,
       "price_match": "loose",
       "price_source": "openrouter"
     },
@@ -3331,8 +3331,8 @@
       "openrouter_id": "reflection/beam-1.0-501b-a23b",
       "released_at": "2026-10-16",
       "context_length": 1048576,
-      "price_input_per_mtok": 0.3,
-      "price_output_per_mtok": 1,
+      "price_input_per_mtok": 0.125,
+      "price_output_per_mtok": 0.4,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -3542,8 +3542,8 @@
       "openrouter_id": "nvidia/nemotron-3-ultra-550b-a55b",
       "released_at": "2026-06-04",
       "context_length": 262144,
-      "price_input_per_mtok": 0.5,
-      "price_output_per_mtok": 2.2,
+      "price_input_per_mtok": 0.3,
+      "price_output_per_mtok": 1.2,
       "price_match": "loose",
       "price_source": "openrouter"
     },
@@ -3698,8 +3698,8 @@
       "openrouter_id": "deepseek/deepseek-v3.2",
       "released_at": "2025-12-01",
       "context_length": 163840,
-      "price_input_per_mtok": 0.28,
-      "price_output_per_mtok": 0.42,
+      "price_input_per_mtok": 0.26,
+      "price_output_per_mtok": 0.38,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -3808,8 +3808,8 @@
       "openrouter_id": "deepseek/deepseek-v3.2",
       "released_at": "2025-12-01",
       "context_length": 163840,
-      "price_input_per_mtok": 0.28,
-      "price_output_per_mtok": 0.42,
+      "price_input_per_mtok": 0.26,
+      "price_output_per_mtok": 0.38,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -11497,7 +11497,7 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-12-16T19:27:33.169Z",
+    "fetched_at": "2026-12-17T12:53:36.698Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"

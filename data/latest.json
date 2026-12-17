@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-17T12:53:36.698Z",
+  "generated_at": "2026-12-17T15:48:37.756Z",
   "arena": {
     "published_at": "2026-12-15",
     "source": "https://arena.ai/leaderboard",
@@ -3224,8 +3224,8 @@
       "openrouter_id": "qwen/qwen3.8-27b",
       "released_at": "2026-08-14",
       "context_length": 1024000,
-      "price_input_per_mtok": 0.035,
-      "price_output_per_mtok": 1.5,
+      "price_input_per_mtok": 0.45,
+      "price_output_per_mtok": 3,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -11497,7 +11497,7 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-12-17T12:53:36.698Z",
+    "fetched_at": "2026-12-17T15:48:37.756Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"

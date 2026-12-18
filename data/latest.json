@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-17T15:48:37.756Z",
+  "generated_at": "2026-12-18T12:33:18.106Z",
   "arena": {
     "published_at": "2026-12-15",
     "source": "https://arena.ai/leaderboard",
@@ -2094,7 +2094,7 @@
       "reasoning_mode": null,
       "openrouter_id": "minimax/minimax-m4",
       "released_at": "2026-12-03",
-      "context_length": 1000000,
+      "context_length": 1048576,
       "price_input_per_mtok": 0.8,
       "price_output_per_mtok": 3.1,
       "price_match": "strict",
@@ -3059,8 +3059,8 @@
       "openrouter_id": "google/gemma-4-26b-a4b-it",
       "released_at": "2026-04-03",
       "context_length": 262144,
-      "price_input_per_mtok": 0.09,
-      "price_output_per_mtok": 0.27,
+      "price_input_per_mtok": 0.032878,
+      "price_output_per_mtok": 0.120553,
       "price_match": "loose",
       "price_source": "openrouter"
     },
@@ -3224,8 +3224,8 @@
       "openrouter_id": "qwen/qwen3.8-27b",
       "released_at": "2026-08-14",
       "context_length": 1024000,
-      "price_input_per_mtok": 0.45,
-      "price_output_per_mtok": 3,
+      "price_input_per_mtok": 0.04,
+      "price_output_per_mtok": 1.35,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -5812,8 +5812,8 @@
       "openrouter_id": "thinkingmachines/inkling-2-mini",
       "released_at": "2026-11-21",
       "context_length": 1048576,
-      "price_input_per_mtok": 0.075,
-      "price_output_per_mtok": 0.3,
+      "price_input_per_mtok": 0.02475,
+      "price_output_per_mtok": 0.099,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -11497,7 +11497,7 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-12-17T15:48:37.756Z",
+    "fetched_at": "2026-12-18T12:33:18.107Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"

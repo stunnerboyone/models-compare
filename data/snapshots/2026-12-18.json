@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-19T11:55:13.515Z",
+  "generated_at": "2026-12-19T15:02:12.927Z",
   "arena": {
     "published_at": "2026-12-18",
     "source": "https://arena.ai/leaderboard",
@@ -403,8 +403,8 @@
       "openrouter_id": "google/gemini-3.8-flash",
       "released_at": "2026-09-02",
       "context_length": 1048576,
-      "price_input_per_mtok": 0.75,
-      "price_output_per_mtok": 3.75,
+      "price_input_per_mtok": 1.5,
+      "price_output_per_mtok": 7.5,
       "price_match": "strict",
       "price_source": "official",
       "price_provider": "google",
@@ -577,8 +577,8 @@
       "openrouter_id": "google/gemini-3.7-flash",
       "released_at": "2026-08-13",
       "context_length": 1048576,
-      "price_input_per_mtok": 0.75,
-      "price_output_per_mtok": 3.75,
+      "price_input_per_mtok": 1.5,
+      "price_output_per_mtok": 7.5,
       "price_match": "strict",
       "price_source": "official",
       "price_provider": "google",
@@ -861,8 +861,8 @@
       "openrouter_id": "google/gemini-3.6-flash",
       "released_at": "2026-07-21",
       "context_length": 1048576,
-      "price_input_per_mtok": 0.75,
-      "price_output_per_mtok": 3.75,
+      "price_input_per_mtok": 1.5,
+      "price_output_per_mtok": 7.5,
       "price_match": "strict",
       "price_source": "official",
       "price_provider": "google",
@@ -2755,8 +2755,8 @@
       "openrouter_id": "google/gemini-2.5-pro-preview",
       "released_at": "2025-06-17",
       "context_length": 1048576,
-      "price_input_per_mtok": 0.75,
-      "price_output_per_mtok": 3.75,
+      "price_input_per_mtok": 1.5,
+      "price_output_per_mtok": 7.5,
       "price_match": "strict",
       "price_source": "official",
       "price_provider": "google",
@@ -11529,7 +11529,7 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-12-19T11:55:13.515Z",
+    "fetched_at": "2026-12-19T15:02:12.927Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"

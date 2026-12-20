@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-19T15:02:12.927Z",
+  "generated_at": "2026-12-20T12:01:25.373Z",
   "arena": {
     "published_at": "2026-12-18",
     "source": "https://arena.ai/leaderboard",
@@ -5871,7 +5871,7 @@
       "released_at": "2025-03-12",
       "context_length": 131072,
       "price_input_per_mtok": 0.08,
-      "price_output_per_mtok": 0.16,
+      "price_output_per_mtok": 0.45,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -11529,7 +11529,7 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-12-19T15:02:12.927Z",
+    "fetched_at": "2026-12-20T12:01:25.373Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"

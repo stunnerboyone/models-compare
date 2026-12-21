@@ -82,6 +82,17 @@ jobs:
           set -o pipefail
           node --env-file-if-exists=.env scripts/compares-table.mjs --apply 2>&1 | tee step.log
 
+      # /compare hub and vendor pages split pairs by the Compares "Same vendor"
+      # switch and show the vendor block by Models "Family compare title".
+      # Keep both in step with Model A/B when new Compares pages appear.
+      - name: Compare groups
+        env:
+          WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
+        run: |
+          echo "Compare groups" > failed-step.txt
+          set -o pipefail
+          node --env-file-if-exists=.env scripts/compare-groups.mjs --apply 2>&1 | tee step.log
+
       # Stay quiet on the "nothing to update" runs — that's most of them.
       # Ping only when the sync actually changed something (updated > 0) or
       # when a CMS item's arena-model-name has disappeared from the snapshot

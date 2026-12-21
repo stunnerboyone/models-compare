@@ -51,22 +51,10 @@ const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-
 
 const fMedia = await field(C.models, 'Media', 'Switch', 'Media (image/video) vendor page: hide context and per-token price rows, show Price label. Set by scripts/media-pages.mjs.');
 const fPrice = await field(C.versions, 'Price label', 'PlainText', 'Media models: official base price, e.g. "from $0.03 / image". Set by scripts/media-pages.mjs.');
-// "Arena board" is an Option field (Text / Search, used by webflow-sync); the
-// four media boards are added as options. Pinned media versions are skipped by
-// the sync either way.
-let boardF = (await api(`/collections/${C.versions}`)).fields.find((y) => y.displayName === 'Arena board');
-if (!boardF) throw new Error('Model Versions has no "Arena board" field');
-const fBoard = boardF.slug;
-const haveOpt = new Set((boardF.validations?.options || []).map((o) => o.name));
-const addOpt = Object.values({ a: 'Text-to-Image', b: 'Image Edit', c: 'Text-to-Video', d: 'Image-to-Video' }).filter((n) => !haveOpt.has(n));
-if (addOpt.length) {
-  console.log(`Arena board options: add ${addOpt.join(', ')}`);
-  if (APPLY) {
-    await api(`/collections/${C.versions}/fields/${boardF.id}`, { method: 'PATCH', body: JSON.stringify({ validations: { options: [...(boardF.validations?.options || []), ...addOpt.map((name) => ({ name }))] } }) });
-    boardF = (await api(`/collections/${C.versions}`)).fields.find((y) => y.displayName === 'Arena board');
-  }
-}
-const boardId = Object.fromEntries((boardF.validations?.options || []).map((o) => [o.name, o.id]));
+// "Arena board" (Text / Search) is an Option field the API cannot extend, so the
+// media board goes into its own text field; media versions are pinned, which
+// webflow-sync skips whatever their board.
+const fBoard = await field(C.versions, 'Media board', 'PlainText', 'Arena media board the numbers come from. Set by scripts/media-pages.mjs.');
 const vf = (await api(`/collections/${C.versions}`)).fields;
 const sl = (n) => vf.find((f) => f.displayName === n)?.slug;
 const lic = vf.find((f) => f.slug === 'license');
@@ -101,7 +89,7 @@ for (const r of rows) {
     'arena-score': src.s, 'arena-rank': src.r, 'arena-votes': src.v,
     'arena-ci-lower': src.lo, 'arena-ci-upper': src.hi, 'score-label': `${one(src.s)} ±${one(src.c)}`,
     'available-in-setapp': !!src.g, 'arena-date-label': day(board[src.k].published_at),
-    [fPrice]: r['Price (official)'], [fBoard]: boardId[LABEL[src.k]] || LABEL[src.k], [sl('Pinned') || 'pinned']: true,
+    [fPrice]: r['Price (official)'], [fBoard]: LABEL[src.k], [sl('Pinned') || 'pinned']: true,
     'shown-on': vendor ? [vendor.id] : [],
   };
   const bucket = src.l === 'Proprietary' ? 'Proprietary' : 'Open-weight';

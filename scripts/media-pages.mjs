@@ -51,7 +51,22 @@ const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-
 
 const fMedia = await field(C.models, 'Media', 'Switch', 'Media (image/video) vendor page: hide context and per-token price rows, show Price label. Set by scripts/media-pages.mjs.');
 const fPrice = await field(C.versions, 'Price label', 'PlainText', 'Media models: official base price, e.g. "from $0.03 / image". Set by scripts/media-pages.mjs.');
-const fBoard = await field(C.versions, 'Arena board', 'PlainText', 'Arena board the numbers come from (media models). Set by scripts/media-pages.mjs.');
+// "Arena board" is an Option field (Text / Search, used by webflow-sync); the
+// four media boards are added as options. Pinned media versions are skipped by
+// the sync either way.
+let boardF = (await api(`/collections/${C.versions}`)).fields.find((y) => y.displayName === 'Arena board');
+if (!boardF) throw new Error('Model Versions has no "Arena board" field');
+const fBoard = boardF.slug;
+const haveOpt = new Set((boardF.validations?.options || []).map((o) => o.name));
+const addOpt = Object.values({ a: 'Text-to-Image', b: 'Image Edit', c: 'Text-to-Video', d: 'Image-to-Video' }).filter((n) => !haveOpt.has(n));
+if (addOpt.length) {
+  console.log(`Arena board options: add ${addOpt.join(', ')}`);
+  if (APPLY) {
+    await api(`/collections/${C.versions}/fields/${boardF.id}`, { method: 'PATCH', body: JSON.stringify({ validations: { options: [...(boardF.validations?.options || []), ...addOpt.map((name) => ({ name }))] } }) });
+    boardF = (await api(`/collections/${C.versions}`)).fields.find((y) => y.displayName === 'Arena board');
+  }
+}
+const boardId = Object.fromEntries((boardF.validations?.options || []).map((o) => [o.name, o.id]));
 const vf = (await api(`/collections/${C.versions}`)).fields;
 const sl = (n) => vf.find((f) => f.displayName === n)?.slug;
 const lic = vf.find((f) => f.slug === 'license');
@@ -86,16 +101,16 @@ for (const r of rows) {
     'arena-score': src.s, 'arena-rank': src.r, 'arena-votes': src.v,
     'arena-ci-lower': src.lo, 'arena-ci-upper': src.hi, 'score-label': `${one(src.s)} ±${one(src.c)}`,
     'available-in-setapp': !!src.g, 'arena-date-label': day(board[src.k].published_at),
-    [fPrice]: r['Price (official)'], [fBoard]: LABEL[src.k], [sl('Pinned') || 'pinned']: true,
+    [fPrice]: r['Price (official)'], [fBoard]: boardId[LABEL[src.k]] || LABEL[src.k], [sl('Pinned') || 'pinned']: true,
     'shown-on': vendor ? [vendor.id] : [],
   };
   const bucket = src.l === 'Proprietary' ? 'Proprietary' : 'Open-weight';
   if (licId[bucket]) fd.license = licId[bucket];
   if (!best[r.Page] || src.s > best[r.Page].s) best[r.Page] = { s: src.s, name };
-  plan.push({ name, page: r.Page, cur: byArena.get(name), fd });
+  plan.push({ name, page: r.Page, cur: byArena.get(name), fd, board: LABEL[src.k] });
 }
 for (const p of plan) p.fd['is-default'] = best[p.page]?.name === p.name;
-for (const p of plan) console.log(`  ${p.cur ? 'UPD ' : 'NEW '} ${p.page.padEnd(13)} ${p.name} | ${p.fd['arena-board'] || ''}${p.fd[fBoard]} #${p.fd['arena-rank']} ${p.fd['score-label']} | ${p.fd[fPrice]}${p.fd['is-default'] ? ' | DEFAULT' : ''}`);
+for (const p of plan) console.log(`  ${p.cur ? 'UPD ' : 'NEW '} ${p.page.padEnd(13)} ${p.name} | ${p.board} #${p.fd['arena-rank']} ${p.fd['score-label']} | ${p.fd[fPrice]}${p.fd['is-default'] ? ' | DEFAULT' : ''}`);
 console.log(`\nmodels: ${newModels.length} new; versions: ${plan.filter((p) => !p.cur).length} new, ${plan.filter((p) => p.cur).length} existing`);
 if (!APPLY) { console.log('DRY RUN'); process.exit(0); }
 const create = plan.filter((p) => !p.cur).map((p) => ({ isDraft: true, isArchived: false, fieldData: p.fd }));

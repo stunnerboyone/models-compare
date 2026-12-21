@@ -17,7 +17,7 @@ on:
       action:
         description: "What to run"
         type: choice
-        options: [inspect, sprint2, content, blog, blog-publish, family, table, blog-fix, faq2, perplexity, blog-og, auto, auto-setup, third, status, logos, publish2, models-meta, models-switches, rename, vendor-content, seo2, vendor-tables, compare-groups]
+        options: [inspect, sprint2, content, blog, blog-publish, family, table, blog-fix, faq2, perplexity, blog-og, auto, auto-setup, third, status, logos, publish2, models-meta, models-switches, rename, vendor-content, seo2, vendor-tables, compare-groups, gateway-media]
         default: inspect
       apply:
         description: "sprint2/content/blog: write to Webflow (otherwise dry run)"
@@ -156,3 +156,6 @@ jobs:
         env:
           WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
         run: node scripts/compare-groups.mjs ${{ inputs.apply && '--apply' || '' }}
+      - name: Gateway media prices (read-only)
+        if: inputs.action == 'gateway-media'
+        run: node scripts/gateway-media.mjs

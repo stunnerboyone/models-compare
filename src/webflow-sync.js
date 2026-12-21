@@ -704,6 +704,14 @@ async function main() {
       continue;
     }
 
+    // "Pinned": the numbers come from the client's vendor-table sheet
+    // (scripts/vendor-tables.mjs, decision of 21 Dec 2026) and stay until the
+    // next sheet, so the sync must not overwrite them.
+    if (item.fieldData?.pinned === true) {
+      skipped.push({ name, reason: "pinned (numbers from the client sheet)" });
+      continue;
+    }
+
     const onSearch = boardSlug && boardIdToName.get(item.fieldData?.[boardSlug]) === "Search";
     if (onSearch && !search) {
       skipped.push({ name, reason: "Search board not loaded" });
@@ -802,7 +810,9 @@ async function main() {
   // on). Measuring them against the Text board's date reported them STALE every
   // run. A Search version whose label matches the Search snapshot is current, so
   // it is left out; one that trails even the Search snapshot still counts.
+  // Pinned items keep the date of the client sheet on purpose; not STALE either.
   const staleInput = liveItems.filter((it) => {
+    if (it.fieldData?.pinned === true) return false;
     const onSearch = boardSlug && boardIdToName.get(it.fieldData?.[boardSlug]) === "Search";
     return !(onSearch && search?.dateLabel && it.fieldData?.["arena-date-label"] === search.dateLabel);
   });

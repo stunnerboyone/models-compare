@@ -13,12 +13,15 @@
  * "Show all", the category dropdown and search.
  */
 import { writeFile, mkdir } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { norm } from "./arena-keys.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "data", "leaderboard.json");
+// Models no longer callable through their vendor's API stay off the site.
+const UNAVAILABLE = new Set(JSON.parse(readFileSync(join(ROOT, "config", "unavailable-models.json"), "utf8")).models);
 
 const HF = "https://datasets-server.huggingface.co/filter";
 const DATASET = "lmarena-ai/leaderboard-dataset";
@@ -176,7 +179,7 @@ export async function buildLeaderboard({ log = console.log } = {}) {
       const raw = await rowsFor(b.config, c);
       if (!raw.length) continue;
       published = published ?? raw[0].leaderboard_publish_date;
-      categories[c] = raw.map((r) => toRow(r, gw));
+      categories[c] = raw.filter((r) => !UNAVAILABLE.has(r.model_name)).map((r) => toRow(r, gw));
     }
     const overall = categories.overall;
     boards.push({

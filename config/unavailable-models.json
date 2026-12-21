@@ -1,0 +1,19 @@
+{
+  "_comment": "Arena models no longer available through their vendor's API. Kept off the whole site (leaderboard pages, Leaderboard Rows CMS, media vendor pages). Client rule 21 Dec 2026: if a model cannot be used, it is not on the site. Matched by exact Arena name.",
+  "models": [
+    "ChatGPT Image Latest (High Fidelity, 20251216)",
+    "GPT-Image-1",
+    "GPT-Image-1 mini",
+    "GPT-Image-1.5 (High Fidelity)",
+    "Grok Imagine Image (Quality, 20260519)",
+    "Grok Imagine Image Pro",
+    "Hailuo 02 Fast",
+    "Kling 2.1 Master",
+    "Kling 2.1 Standard",
+    "Luma Photon",
+    "Luma Ray2",
+    "Luma Ray3",
+    "Seedance 1.0 Lite",
+    "Seedance 1.5 Pro"
+  ]
+}

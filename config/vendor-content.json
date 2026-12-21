@@ -34,7 +34,6 @@
     "faq-5-question": "ChatGPT vs Claude — which should I choose?",
     "faq-5-answer": "ChatGPT is broader: web search, image gen, custom GPTs, a huge plugin ecosystem. Claude is sharper on long-form writing, careful instruction-following, and extended coding tasks. A lot of professionals use both and route each task to whichever handles it better."
   },
-
   "claude": {
     "hero-description": "Claude is Anthropic's AI assistant — designed around safety, precise instruction-following, and careful reasoning. The Claude 4 family (Haiku, Sonnet, Opus, and Fable) leads benchmarks for coding and nuanced writing. When you need a model that does exactly what you ask without cutting corners, Claude is the one.",
     "card-description": "Excels at nuanced writing, long-form analysis, and careful instruction-following. Up to 1M token context window.",
@@ -70,7 +69,6 @@
     "faq-5-question": "Is Claude suitable for enterprise and regulated industries?",
     "faq-5-answer": "Anthropic provides SOC 2 compliance, data retention controls, and does not train on customer data by default. Claude's lower hallucination rate and stronger safety behavior make it a good fit for healthcare, finance, and legal work where accuracy is non-negotiable."
   },
-
   "gemini": {
     "hero-description": "Google Gemini is natively multimodal — trained on text, images, audio, video, and code all at once. Its context window reaches 1 million tokens, and it plugs directly into Google Workspace. If your team lives in the Google ecosystem, Gemini turns it into something much more powerful.",
     "card-description": "Google's multimodal model. Best for long documents, image understanding, and tasks that benefit from Google ecosystem context.",
@@ -106,7 +104,6 @@
     "faq-5-question": "Is Gemini suitable for enterprise applications?",
     "faq-5-answer": "Google offers Gemini through Vertex AI with enterprise security, data residency controls, and no training on customer data. It holds SOC 2 and ISO 27001 certifications. Organizations already on Google Cloud can integrate it with their existing IAM and billing setup."
   },
-
   "deepseek": {
     "hero-description": "DeepSeek is an AI research lab known for building high-performance open-weight language models at highly competitive prices. Its models have demonstrated that frontier-level AI capabilities can be delivered with significantly lower inference costs, making DeepSeek a popular choice for developers and businesses building AI applications.",
     "card-description": "High-quality reasoning at budget prices. Best value for cost-sensitive workloads and high-volume applications.",
@@ -142,7 +139,6 @@
     "faq-5-question": "Can I run DeepSeek models locally?",
     "faq-5-answer": "Yes. Download the weights and run them through Ollama, vLLM, or any compatible framework. Quantized versions work on consumer GPUs; full-precision models need enterprise hardware. Self-hosting means zero per-token costs, no rate limits, and full data control."
   },
-
   "grok": {
     "hero-description": "Grok is xAI's model, built with direct access to real-time X (Twitter) data. It has the lowest measured hallucination rate among frontier LLMs — roughly 4% — and context windows up to 1 million tokens. When you need answers that are both current and accurate, Grok is built for that.",
     "card-description": "Real-time web access and deep X/Twitter integration. Strong at current events and live information retrieval.",
@@ -178,7 +174,6 @@
     "faq-5-question": "Does Grok have any content restrictions?",
     "faq-5-answer": "Grok is positioned as less restrictive than most frontier models — xAI favors a more permissive approach while still maintaining safety guardrails. That can be useful when you need franker, more direct outputs."
   },
-
   "llama": {
     "hero-description": "Meta Llama is the most widely used open-source LLM in the world. Llama 4 Scout offers a 10-million-token context window — 10x more than anything else available. Maverick delivers frontier-grade general intelligence. The whole family is free to download, fine-tune, and deploy on your own terms.",
     "card-description": "Open-weight model for privacy-first deployments. Run it on your own infrastructure or access it through the gateway.",
@@ -214,7 +209,6 @@
     "faq-5-question": "How does Llama compare to DeepSeek and other open models?",
     "faq-5-answer": "Llama wins on community size, number of fine-tuned variants, and breadth of tooling. DeepSeek often wins on cost-performance at the API level. Qwen leads on multilingual breadth. For teams starting with open-source, Llama's ecosystem usually makes it the safest first choice."
   },
-
   "mistral": {
     "hero-description": "Mistral AI is a Paris-based AI company known for building efficient, high-performing language models. Its portfolio ranges from compact open-weight models to flagship models like Mistral Large and the coding-focused Codestral. With strong multilingual capabilities and a focus on European privacy and regulatory requirements, Mistral is a compelling choice for organizations operating in the European market.",
     "card-description": "European open-source model with a strong GDPR compliance story. Lightweight, fast, and efficient for everyday tasks.",
@@ -250,7 +244,6 @@
     "faq-5-question": "Is Mistral suitable for enterprise use in the EU?",
     "faq-5-answer": "Yes. Mistral is a European AI provider with a strong focus on multilingual capabilities, data control, and enterprise needs. Its open-weight models, API offerings, and approach to European regulations make it an attractive option for organizations that prioritize flexibility and compliance considerations."
   },
-
   "qwen": {
     "hero-description": "Qwen is Alibaba's family of open-weight AI models designed for a wide range of tasks, including text generation, coding, vision, and advanced reasoning. Its latest models deliver competitive performance across language and reasoning benchmarks while offering flexible deployment options, including self-hosting for supported models. With strong multilingual capabilities, Qwen is a popular choice for developers building AI applications for global audiences.",
     "card-description": "Open-source model with strong multilingual support and competitive reasoning performance at budget-friendly pricing.",
@@ -286,7 +279,6 @@
     "faq-5-question": "Does Qwen support vision and code tasks?",
     "faq-5-answer": "Yes. Qwen-VL handles image understanding, OCR, and visual question answering. Qwen-Coder is tuned for programming tasks. Both carry the base model's multilingual strength, so you can work with visual or code content in any supported language."
   },
-
   "copilot": {
     "hero-description": "Microsoft Copilot brings AI directly into the apps you already use, including Word, Excel, PowerPoint, Outlook, Teams, and VS Code. Instead of adding another tool to your workflow, Copilot helps you write, analyze, create, collaborate, and code right where you work.",
     "card-description": "Microsoft's AI assistant with deep Office integration. Powered by GPT with Bing web access built in.",
@@ -322,7 +314,6 @@
     "faq-5-question": "Can I access Copilot's underlying models via API?",
     "faq-5-answer": "Microsoft offers Azure OpenAI Service for API access to the GPT models behind Copilot, with enterprise security and compliance. Through Setapp AI Gateway, you can also reach these models alongside Claude, Gemini, and others without dealing with Azure-specific setup."
   },
-
   "perplexity": {
     "hero-description": "Perplexity is an AI-powered search and research assistant that delivers direct answers with cited sources instead of a list of search results. It combines advanced language models with real-time web search to help you find, summarize, and verify information faster.",
     "card-description": "Search-first AI with live web results and source citations in every response. Built for research and fact-checking.",
@@ -357,5 +348,41 @@
     "faq-4-answer": "Sonar is the developer API for adding search-augmented AI to your own product. It combines web retrieval with language model reasoning and returns answers with citations that your app can display. Built for search, research, and information retrieval features.",
     "faq-5-question": "Perplexity vs ChatGPT — which is better for research?",
     "faq-5-answer": "For cited, verifiable research, Perplexity is clearly stronger. Every answer comes with checkable references. ChatGPT's Deep Research mode is capable but less consistently cited. For creative work, brainstorming, coding, or image generation, ChatGPT is the better tool. Use Perplexity to find and verify; use ChatGPT to create and build."
+  },
+  "kimi": {
+    "card-description": "Moonshot AI’s open-weight model family. Strong at long-horizon coding, agentic tool use, and long documents with a 1M-token context.",
+    "hero-description": "Kimi is Moonshot AI’s family of open-weight language models, built for agentic work, long-horizon coding, and research across very long inputs. Its flagship models combine a 1M-token context window with native vision, and their weights can be downloaded and self-hosted.",
+    "best-1-title": "Long-horizon coding and agents",
+    "best-1-body": "Kimi models are trained for multi-step work rather than single answers. They plan, call tools, run code, and keep going across long sessions, which makes them a strong fit for coding agents, large refactors, and automated workflows.",
+    "best-2-title": "Very long context with native vision",
+    "best-2-body": "Flagship Kimi models read up to 1M tokens in one request and understand images alongside text. A whole repository, a stack of reports, or a set of screenshots fits into a single prompt, so the model reasons over everything at once.",
+    "best-3-title": "Open weights at frontier scale",
+    "best-3-body": "Moonshot publishes the weights of its flagship models under the Kimi license, so teams can inspect, fine-tune, and self-host them. Hosted API prices are also lower than those of the top closed models, which keeps heavy agent workloads affordable.",
+    "use-1-title": "Coding agents and developer tools",
+    "use-1-body": "Build assistants that read a codebase, plan a change across many files, run tests, and fix what fails. Long context and tool calling let an agent keep the whole project in view instead of losing track halfway through a task.",
+    "use-2-title": "Deep research and reports",
+    "use-2-body": "Turn a question into a structured report with sources, tables, and charts. The model can search, read long documents, and assemble findings in one session, which suits market research, due diligence, and internal knowledge work.",
+    "use-3-title": "Document and screenshot analysis",
+    "use-3-body": "Native vision lets one request combine text with screenshots, scanned pages, charts, or UI mockups. Teams use it to review contracts, extract data from reports, or turn a design image into front-end code.",
+    "use-4-title": "Self-hosted AI for sensitive data",
+    "use-4-body": "Because the weights are open, companies can run Kimi on their own infrastructure and keep prompts and documents inside their network. That suits regulated industries and internal tools where data can’t leave the company."
+  },
+  "glm": {
+    "card-description": "Z.ai’s largely open-weight model family. Strong at coding and agentic engineering, with low-cost Flash variants for high-volume work.",
+    "hero-description": "GLM is the model family from Z.ai, the company formerly known as Zhipu AI, built for coding, agentic engineering, and long-context work. Most GLM releases publish their weights, and lightweight Flash variants handle high-volume tasks at a fraction of flagship prices.",
+    "best-1-title": "Coding and agentic engineering",
+    "best-1-body": "Recent GLM releases focus on long-horizon software work: planning changes, running terminal commands, and fixing failures over many steps. Z.ai positions its flagship as one of the strongest open-weight models for coding, and it works with tools such as Claude Code, Cline, and OpenCode.",
+    "best-2-title": "Low-cost Flash models for scale",
+    "best-2-body": "Flash variants are smaller mixture-of-experts models with a 1M-token context window, priced far below the flagship. They suit classification, extraction, chat, and agent steps that run thousands of times a day, where cost per request decides whether a feature is viable.",
+    "best-3-title": "Open weights with a hosted option",
+    "best-3-body": "Z.ai publishes the weights of most GLM releases, so teams can self-host, fine-tune, or move between their own servers and the hosted API. New flagships sometimes launch on the API first, with weights following after a safety review.",
+    "use-1-title": "AI coding assistants",
+    "use-1-body": "Connect GLM to coding agents and editors to generate features, write tests, and resolve bugs across a repository. Compatible endpoints make it a drop-in option for tools that already support OpenAI- or Anthropic-style APIs.",
+    "use-2-title": "Automated workflows and agents",
+    "use-2-body": "Build agents that chain tool calls and complete multi-step business tasks such as data entry, report generation, or ticket triage. Long context lets the agent keep instructions, history, and tool results in one session.",
+    "use-3-title": "High-volume text processing",
+    "use-3-body": "Use Flash models for tagging, summarization, translation, and extraction across large datasets. Low per-token prices make it practical to process millions of records without a flagship-sized bill.",
+    "use-4-title": "Bilingual products for English and Chinese",
+    "use-4-body": "GLM models are trained with strong Chinese and English coverage, which makes them a natural fit for products that serve both markets, from customer support to localized content."
   }
 }

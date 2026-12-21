@@ -204,6 +204,10 @@ async function main() {
   console.log(DRY_RUN ? "mode: DRY RUN (no writes)" : "mode: LIVE (will patch CMS)");
 
   const content = await readContent();
+  // ONLY=kimi,glm limits a run to those vendors, so pushing new copy for one
+  // page cannot overwrite text someone edited in the CMS on another page.
+  const only = (process.env.ONLY || "").split(",").map((v) => v.trim()).filter(Boolean);
+  if (only.length) for (const v of Object.keys(content)) if (!only.includes(v)) delete content[v];
   const vendorSlugs = Object.keys(content);
   console.log(`content:  ${vendorSlugs.length} vendor(s) in vendor-content.json`);
 

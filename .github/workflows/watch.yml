@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: "20 7 * * *"
   workflow_dispatch:
+    inputs:
+      accept:
+        description: "Record the current pages as the new baseline (after config/vendors.json was checked)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -24,7 +29,7 @@ jobs:
         id: watch
         run: |
           set +e
-          node src/watch.js 2>&1 | tee watch.log
+          node src/watch.js ${{ inputs.accept && '--accept' || '' }} 2>&1 | tee watch.log
           code=${PIPESTATUS[0]}
           echo "code=$code" >> "$GITHUB_OUTPUT"
           [ "$code" = 0 ] || [ "$code" = 2 ]

@@ -94,11 +94,11 @@
     },
     "copilot": {
       "mode": "curated",
-      "verified_at": "2026-11-29",
+      "verified_at": "2026-12-21",
       "sources": [
         "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-models"
       ],
-      "note": "Models Microsoft lists for Microsoft 365 Copilot Cowork (page updated 2026-11-26): GPT 6.2 Sol, GPT 6.2 Astra, Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.2, Grok 4.7. Availability depends on tenant configuration; only GPT models are supported in the EU Data Boundary. watch.js alerts when the page changes.",
+      "note": "Models Microsoft lists for Copilot Cowork (page updated 2026-12-09): Auto, GPT 6.2 Sol, GPT 6.2 Astra, Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.2, Grok 4.7. Auto is the default and lets Cowork pick among the models the organization enables, so it is not a model of its own; the page default stays GPT-6.2 Sol. Availability depends on tenant configuration; Claude Opus 5.5 and Sonnet 5.5 only in Anthropic-supported regions; EU processing stays in the EU Data Boundary unless flex routing is allowed. watch.js alerts when the page changes.",
       "default": "GPT-6.2 Sol (Max)",
       "models": [
         "GPT-6.2 Sol (Max)",

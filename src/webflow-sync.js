@@ -797,7 +797,16 @@ async function main() {
     console.log(`\nWARN: cannot read live items (${err.message}) — STALE check uses staged values`);
     liveItems = items;
   }
-  const { siteLabels, stale } = checkStale(snapshot.arena?.published_at, liveItems);
+  // Search-board versions carry the Search board's own date, which Arena updates
+  // on its own schedule (it sat at 19 Nov for weeks while the Text board moved
+  // on). Measuring them against the Text board's date reported them STALE every
+  // run. A Search version whose label matches the Search snapshot is current, so
+  // it is left out; one that trails even the Search snapshot still counts.
+  const staleInput = liveItems.filter((it) => {
+    const onSearch = boardSlug && boardIdToName.get(it.fieldData?.[boardSlug]) === "Search";
+    return !(onSearch && search?.dateLabel && it.fieldData?.["arena-date-label"] === search.dateLabel);
+  });
+  const { siteLabels, stale } = checkStale(snapshot.arena?.published_at, staleInput);
   if (stale) {
     console.log(
       `\nSTALE: site date label more than ${STALE_AFTER_DAYS}d behind arena.published_at (${snapshot.arena?.published_at})`

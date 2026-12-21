@@ -17,7 +17,7 @@ on:
       action:
         description: "What to run"
         type: choice
-        options: [inspect, sprint2, content, blog, blog-publish, family, table, blog-fix, faq2, perplexity, blog-og, auto, auto-setup, third, status, logos, publish2, models-meta, models-switches, rename, vendor-content, seo2, vendor-tables, compare-groups, gateway-media, media-pages]
+        options: [inspect, sprint2, content, blog, blog-publish, family, table, blog-fix, faq2, perplexity, blog-og, auto, auto-setup, third, status, logos, publish2, models-meta, models-switches, rename, vendor-content, seo2, vendor-tables, compare-groups, gateway-media, media-pages, fields-check]
         default: inspect
       apply:
         description: "sprint2/content/blog: write to Webflow (otherwise dry run)"
@@ -164,3 +164,8 @@ jobs:
         env:
           WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
         run: node scripts/media-pages.mjs ${{ inputs.apply && '--apply' || '' }}
+      - name: Option fields (read-only)
+        if: inputs.action == 'fields-check'
+        env:
+          WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
+        run: node scripts/fields-check.mjs

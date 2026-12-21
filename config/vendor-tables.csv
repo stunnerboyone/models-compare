@@ -1,0 +1,121 @@
+Name,Vendor,Page URL,Arena Score,CI,Rank,Votes,Context,Price In,Price Out,License,Available in Gateway,Badge,Data As Of
+GPT-6.3 Astra (Max),chatgpt,https://ai.setapp.com/models/chatgpt,1549.6,11.1,1,4143,1.1M tokens,8,40,Proprietary,TRUE,New,2026-12-18
+GPT-5.6 Sol (xHigh),chatgpt,https://ai.setapp.com/models/chatgpt,1485.3,4.3,27,43480,1.1M tokens,5,30,Proprietary,TRUE,,2026-12-18
+GPT-6.1 Sol (Max),chatgpt,https://ai.setapp.com/models/chatgpt,1481.8,5.5,33,21387,1.1M tokens,2,10,Proprietary,TRUE,,2026-12-18
+GPT-5.5 (High),chatgpt,https://ai.setapp.com/models/chatgpt,1481.3,3.7,34,67730,1.1M tokens,5,30,Proprietary,TRUE,,2026-12-18
+GPT-6 Astra (Max),chatgpt,https://ai.setapp.com/models/chatgpt,1477.7,5,37,26407,1.1M tokens,10,50,Proprietary,TRUE,,2026-12-18
+GPT-5.2 Chat (20260210),chatgpt,https://ai.setapp.com/models/chatgpt,1475.3,4.1,41,35481,128K tokens,1.75,14,Proprietary,FALSE,,2026-12-18
+GPT-5.4 (High),chatgpt,https://ai.setapp.com/models/chatgpt,1475,3.8,43,63657,1.1M tokens,2.5,15,Proprietary,TRUE,,2026-12-18
+GPT-6.1 Terra (Max),chatgpt,https://ai.setapp.com/models/chatgpt,1474.5,6.6,45,15497,1.1M tokens,1,5,Proprietary,TRUE,,2026-12-18
+GPT-5.5 Instant,chatgpt,https://ai.setapp.com/models/chatgpt,1473.5,5,49,26710,400K tokens,5,30,Proprietary,FALSE,,2026-12-18
+GPT-5.6 Terra (xHigh),chatgpt,https://ai.setapp.com/models/chatgpt,1468.1,4.2,57,48230,1.1M tokens,2,12,Proprietary,TRUE,,2026-12-18
+GPT-6.2 Sol (Max),chatgpt,https://ai.setapp.com/models/chatgpt,1464.6,5.5,65,23171,1.1M tokens,2,10,Proprietary,TRUE,,2026-12-18
+GPT-6.2 Astra (Max),chatgpt,https://ai.setapp.com/models/chatgpt,1460.7,5.6,69,21194,1.1M tokens,8,40,Proprietary,TRUE,,2026-12-18
+GPT-6 Sol (Max),chatgpt,https://ai.setapp.com/models/chatgpt,1460,4.9,71,29092,1.1M tokens,2,10,Proprietary,TRUE,,2026-12-18
+GPT-5.1 (High),chatgpt,https://ai.setapp.com/models/chatgpt,1455.5,3.7,81,41299,400K tokens,1.25,10,Proprietary,TRUE,,2026-12-18
+GPT-5.6 Luna (xHigh),chatgpt,https://ai.setapp.com/models/chatgpt,1453.3,4.3,86,40154,1.1M tokens,0.2,1.2,Proprietary,TRUE,,2026-12-18
+GPT-5.3 Chat,chatgpt,https://ai.setapp.com/models/chatgpt,1450.5,4.2,88,33872,,,,Proprietary,FALSE,,2026-12-18
+GPT-5.4 mini (High),chatgpt,https://ai.setapp.com/models/chatgpt,1447.6,3.8,96,62337,400K tokens,0.75,4.5,Proprietary,TRUE,,2026-12-18
+GPT-6 Luna (Max),chatgpt,https://ai.setapp.com/models/chatgpt,1440.8,3.6,107,151642,1.1M tokens,0.1,0.5,Proprietary,TRUE,,2026-12-18
+GPT-5.2 (High),chatgpt,https://ai.setapp.com/models/chatgpt,1437.4,3.6,111,49088,400K tokens,1.75,14,Proprietary,TRUE,,2026-12-18
+GPT-5 (High),chatgpt,https://ai.setapp.com/models/chatgpt,1435.1,4.5,116,31585,400K tokens,1.25,10,Proprietary,TRUE,,2026-12-18
+GPT-5.4 nano (High),chatgpt,https://ai.setapp.com/models/chatgpt,1401.3,3.8,175,61267,400K tokens,0.2,1.25,Proprietary,FALSE,,2026-12-18
+GPT-5 mini (High),chatgpt,https://ai.setapp.com/models/chatgpt,1390.3,4.7,191,26662,400K tokens,0.25,2,Proprietary,TRUE,,2026-12-18
+GPT-4.1 mini (2025-04-14),chatgpt,https://ai.setapp.com/models/chatgpt,1382.8,4.3,201,38631,1M tokens,0.4,1.6,Proprietary,TRUE,,2026-12-18
+gpt-oss-120b,chatgpt,https://ai.setapp.com/models/chatgpt,1351.7,4.4,230,30073,131K tokens,,,Apache 2.0,TRUE,,2026-12-18
+GPT-4o (2024-05-13),chatgpt,https://ai.setapp.com/models/chatgpt,1346.2,3.5,240,112881,128K tokens,2.5,10,Proprietary,TRUE,,2026-12-18
+GPT-5 nano (High),chatgpt,https://ai.setapp.com/models/chatgpt,1337.9,6.9,251,8115,400K tokens,0.05,0.4,Proprietary,TRUE,,2026-12-18
+gpt-oss-20b,chatgpt,https://ai.setapp.com/models/chatgpt,1317.5,6.4,282,10393,131K tokens,,,Apache 2.0,TRUE,,2026-12-18
+
+Claude Fable 5.2 (Max),claude,https://ai.setapp.com/models/claude,1506.6,7,6,10305,1M tokens,8,40,Proprietary,TRUE,,2026-12-18
+Claude Fable 5 (High),claude,https://ai.setapp.com/models/claude,1503.9,4.2,7,45001,1M tokens,10,50,Proprietary,TRUE,,2026-12-18
+Claude Opus 5.5 (High),claude,https://ai.setapp.com/models/claude,1503.7,5.2,8,24236,1M tokens,4,20,Proprietary,TRUE,,2026-12-18
+Claude Opus 4.6 (High),claude,https://ai.setapp.com/models/claude,1502.9,3.3,9,83742,1M tokens,5,25,Proprietary,TRUE,,2026-12-18
+Claude Opus 4.7 (High),claude,https://ai.setapp.com/models/claude,1501.3,3.8,10,63760,1M tokens,5,25,Proprietary,TRUE,,2026-12-18
+Claude Fable 5.1 (Max),claude,https://ai.setapp.com/models/claude,1500.9,5,11,27156,1M tokens,10,50,Proprietary,TRUE,,2026-12-18
+Claude Opus 5 (High),claude,https://ai.setapp.com/models/claude,1489.6,3.6,22,72828,1M tokens,5,25,Proprietary,TRUE,,2026-12-18
+Claude Opus 4.8 (High),claude,https://ai.setapp.com/models/claude,1482,3.9,32,62624,1M tokens,5,25,Proprietary,TRUE,,2026-12-18
+Claude Sonnet 5.5 (xHigh),claude,https://ai.setapp.com/models/claude,1473.2,5.2,51,22883,1M tokens,2,10,Proprietary,TRUE,,2026-12-18
+Claude Sonnet 4.6,claude,https://ai.setapp.com/models/claude,1472.3,3.5,54,69533,1M tokens,3,15,Proprietary,TRUE,,2026-12-18
+Claude Sonnet 5 (High),claude,https://ai.setapp.com/models/claude,1460.9,4.1,68,52378,1M tokens,2,10,Proprietary,TRUE,,2026-12-18
+Claude Haiku 5.5 (High),claude,https://ai.setapp.com/models/claude,1422.3,5.2,140,26410,1M tokens,0.1,0.5,Proprietary,TRUE,,2026-12-18
+Claude Haiku 4.5 (20251001),claude,https://ai.setapp.com/models/claude,1413.9,2.4,158,152995,200K tokens,1,5,Proprietary,TRUE,,2026-12-18
+
+Gemini 4 Carbon (High),gemini,https://ai.setapp.com/models/gemini,1527,6.6,2,12069,1M tokens,4,20,Proprietary,FALSE,,2026-12-18
+Gemini 4 Argon (High),gemini,https://ai.setapp.com/models/gemini,1522.7,4.5,3,44564,1M tokens,4,20,Proprietary,FALSE,,2026-12-18
+Gemini 4 Neon (xHigh),gemini,https://ai.setapp.com/models/gemini,1513.5,6.4,4,13829,1M tokens,3,15,Proprietary,FALSE,,2026-12-18
+Gemini 3.8 Flash (High),gemini,https://ai.setapp.com/models/gemini,1496,3.7,14,108650,1M tokens,0.75,3.75,Proprietary,FALSE,,2026-12-18
+Gemini Helium (xHigh),gemini,https://ai.setapp.com/models/gemini,1495.5,9.6,15,5582,1M tokens,1.5,7.5,Proprietary,FALSE,,2026-12-18
+Gemini 4 Hydrogen (xHigh),gemini,https://ai.setapp.com/models/gemini,1494.5,6.3,16,12936,1M tokens,1.5,7.5,Proprietary,FALSE,,2026-12-18
+Gemini 3.7 Flash (High),gemini,https://ai.setapp.com/models/gemini,1490.2,4.7,20,32829,1M tokens,0.75,3.75,Proprietary,FALSE,,2026-12-18
+Gemini 3.1 Pro Preview,gemini,https://ai.setapp.com/models/gemini,1487,2.9,25,131202,1M tokens,2,12,Proprietary,TRUE,,2026-12-18
+Gemini 3.6 Flash (High),gemini,https://ai.setapp.com/models/gemini,1482.4,4.5,30,35024,1M tokens,0.75,3.75,Proprietary,FALSE,,2026-12-18
+Gemini 3.5 Flash (High),gemini,https://ai.setapp.com/models/gemini,1478.4,3.9,36,47111,1M tokens,1.5,9,Proprietary,FALSE,,2026-12-18
+Gemini 3 Flash,gemini,https://ai.setapp.com/models/gemini,1473.1,4.4,52,31060,1M tokens,0.5,3,Proprietary,FALSE,,2026-12-18
+Gemini 3.5 Flash-Lite,gemini,https://ai.setapp.com/models/gemini,1455.3,4.5,82,34749,1M tokens,0.3,2.5,Proprietary,TRUE,,2026-12-18
+Gemma 4 31B,gemini,https://ai.setapp.com/models/gemini,1452.5,7.5,87,6094,,,,Apache 2.0,FALSE,,2026-12-18
+Gemini 2.5 Pro,gemini,https://ai.setapp.com/models/gemini,1445.4,2.5,98,124475,1M tokens,1.25,10,Proprietary,TRUE,,2026-12-18
+Gemma 4 26B A4B,gemini,https://ai.setapp.com/models/gemini,1437.9,7.5,110,6047,,,,Apache 2.0,FALSE,,2026-12-18
+Gemini 3.1 Flash-Lite Preview,gemini,https://ai.setapp.com/models/gemini,1433.1,3.6,120,63217,1M tokens,0.25,1.5,Proprietary,FALSE,,2026-12-18
+
+"DeepSeek-V4-Pro (High, 20260813)",deepseek,https://ai.setapp.com/models/deepseek,1463.8,6.7,66,9462,1M tokens,1.32,3.96,MIT,FALSE,,2026-12-18
+DeepSeek-V4-Flash,deepseek,https://ai.setapp.com/models/deepseek,1435.6,4.1,114,50999,1M tokens,,,MIT,FALSE,,2026-12-18
+DeepSeek-V3.2,deepseek,https://ai.setapp.com/models/deepseek,1424.9,3.5,135,47617,164K tokens,,,MIT,TRUE,,2026-12-18
+
+Grok 4.20 Beta 1,grok,https://ai.setapp.com/models/grok,1474.8,4.6,44,27495,1M tokens,1.25,2.5,Proprietary,FALSE,,2026-12-18
+Grok 4.5,grok,https://ai.setapp.com/models/grok,1465.5,4.4,60,38763,500K tokens,2,6,Proprietary,FALSE,,2026-12-18
+Grok 4.6 (High),grok,https://ai.setapp.com/models/grok,1456.7,4.6,79,34229,500K tokens,2,6,Proprietary,FALSE,,2026-12-18
+Grok 4.7 (xHigh),grok,https://ai.setapp.com/models/grok,1441.7,4.7,103,33993,500K tokens,2,6,Proprietary,FALSE,,2026-12-18
+Grok 4.3,grok,https://ai.setapp.com/models/grok,1441.7,3.6,104,69660,1M tokens,1.25,2.5,Proprietary,TRUE,,2026-12-18
+
+Muse Wonder (Max),llama,https://ai.setapp.com/models/llama,1513.2,5.2,5,24740,1M tokens,4,20,Proprietary,FALSE,,2026-12-18
+Muse Spark 1.3 (Max),llama,https://ai.setapp.com/models/llama,1497.4,4.5,12,38714,1M tokens,1.25,4.25,Proprietary,FALSE,,2026-12-18
+Muse Spark 1.2 (xHigh),llama,https://ai.setapp.com/models/llama,1493.9,5.1,18,24527,1M tokens,1.25,4.25,Proprietary,FALSE,,2026-12-18
+Muse Spark 1.1,llama,https://ai.setapp.com/models/llama,1491.5,4.2,19,45060,1M tokens,1.25,4.25,Proprietary,FALSE,,2026-12-18
+Muse Spark,llama,https://ai.setapp.com/models/llama,1490,5.8,21,13921,1M tokens,1.25,4.25,Proprietary,FALSE,,2026-12-18
+Muse Ember 1.0 (Max),llama,https://ai.setapp.com/models/llama,1476.1,6.5,40,13308,1M tokens,0.1,0.5,Proprietary,FALSE,,2026-12-18
+Muse Glimmer,llama,https://ai.setapp.com/models/llama,1425,9.8,134,3760,,,,Apache-2.0,FALSE,,2026-12-18
+Llama 4 Maverick 17B 128E Instruct,llama,https://ai.setapp.com/models/llama,1327.1,4.3,264,39383,,,,Llama 4,TRUE,,2026-12-18
+Llama 3.3 70B Instruct,llama,https://ai.setapp.com/models/llama,1318.2,3.5,278,54465,131K tokens,,,Llama-3.3,TRUE,,2026-12-18
+
+Mistral Medium 3.5,mistral,https://ai.setapp.com/models/mistral,1426.3,6.4,131,11586,262K tokens,1.5,7.5,Modified MIT,FALSE,,2026-12-18
+Mistral Large 4,mistral,https://ai.setapp.com/models/mistral,1422.6,6.1,139,18556,1M tokens,0.7,2.1,Modified MIT,FALSE,,2026-12-18
+Mistral Large 3,mistral,https://ai.setapp.com/models/mistral,1414.6,2.8,155,87969,262K tokens,0.5,1.5,Apache 2.0,FALSE,,2026-12-18
+
+Qwen3.8-Max,qwen,https://ai.setapp.com/models/qwen,1484.4,4.2,29,48751,1M tokens,2,6,Proprietary,FALSE,,2026-12-18
+Qwen3.7-Plus,qwen,https://ai.setapp.com/models/qwen,1455,4.4,83,40954,1M tokens,0.4,1.6,Proprietary,FALSE,,2026-12-18
+Qwen3.6-Plus,qwen,https://ai.setapp.com/models/qwen,1443.1,4.1,100,47279,1M tokens,0.5,3,Proprietary,FALSE,,2026-12-18
+Qwen3.5-397B-A17B,qwen,https://ai.setapp.com/models/qwen,1441.4,3,106,96845,262K tokens,0.6,3.6,Apache 2.0,FALSE,,2026-12-18
+Qwen3.8-27B,qwen,https://ai.setapp.com/models/qwen,1436.7,24.7,112,563,1M tokens,0.5,3,Apache 2.0,FALSE,New,2026-12-18
+Qwen3-235B-A22B-Instruct (2507),qwen,https://ai.setapp.com/models/qwen,1422.2,2.6,141,97357,262K tokens,,,Apache 2.0,TRUE,,2026-12-18
+Qwen3.5-122B-A10B,qwen,https://ai.setapp.com/models/qwen,1416.6,4.3,149,29319,262K tokens,,,Apache 2.0,FALSE,,2026-12-18
+Qwen3.5-27B,qwen,https://ai.setapp.com/models/qwen,1409,4.3,166,28299,262K tokens,0.3,2.4,Apache 2.0,FALSE,,2026-12-18
+Qwen3.5-Flash,qwen,https://ai.setapp.com/models/qwen,1396.3,3.7,180,60791,1M tokens,0.1,0.4,Proprietary,FALSE,,2026-12-18
+Qwen3.5-35B-A3B,qwen,https://ai.setapp.com/models/qwen,1394,4.2,184,30032,262K tokens,,,Apache 2.0,FALSE,,2026-12-18
+
+Kimi K3 (Max),kimi,https://ai.setapp.com/models/kimi,1488,4,24,51763,1M tokens,3,15,Kimi K3 license,FALSE,,2026-12-18
+Kimi K3.1 Pro (Max),kimi,https://ai.setapp.com/models/kimi,1484.5,6.4,28,13832,1M tokens,2,10,Kimi K3.1 Pro License,FALSE,,2026-12-18
+Kimi K2.6,kimi,https://ai.setapp.com/models/kimi,1461.4,4.4,67,39314,262K tokens,0.95,4,Modified MIT,FALSE,,2026-12-18
+Kimi K2.5 (Thinking),kimi,https://ai.setapp.com/models/kimi,1449.5,3.3,91,73433,262K tokens,0.6,3,Modified MIT,FALSE,,2026-12-18
+
+GLM-5.3 (Max),glm,https://ai.setapp.com/models/glm,1482.3,4.3,31,42595,1M tokens,1.4,4.4,MIT,FALSE,,2026-12-18
+GLM-5.2 (Max),glm,https://ai.setapp.com/models/glm,1475.1,4.1,42,53603,1M tokens,1.4,4.4,MIT,FALSE,,2026-12-18
+GLM-5.3-Flash,glm,https://ai.setapp.com/models/glm,1473.8,4,47,72155,1M tokens,0.15,0.5,MIT,FALSE,,2026-12-18
+GLM-5.1,glm,https://ai.setapp.com/models/glm,1465.1,3.5,63,66458,205K tokens,1.4,4.4,MIT,FALSE,,2026-12-18
+GLM-5,glm,https://ai.setapp.com/models/glm,1457.4,4.3,76,28878,205K tokens,1,3.2,MIT,FALSE,,2026-12-18
+GLM-4.7,glm,https://ai.setapp.com/models/glm,1441.6,6.1,105,12132,203K tokens,0.6,2.2,MIT,FALSE,,2026-12-18
+GLM-4.6V,glm,https://ai.setapp.com/models/glm,1377.9,11.2,205,2817,131K tokens,0.3,0.9,MIT,FALSE,,2026-12-18
+GLM-4.7-Flash,glm,https://ai.setapp.com/models/glm,1364.8,5.7,216,11901,131K tokens,0,0,MIT,FALSE,,2026-12-18
+
+Sonar Pro (High),perplexity,https://ai.setapp.com/models/perplexity,1142.3,6,40,28611,200K tokens,3,15,Proprietary,FALSE,,2026-11-19
+Sonar Reasoning Pro (High),perplexity,https://ai.setapp.com/models/perplexity,1138.2,6,41,29154,128K tokens,2,8,Proprietary,FALSE,,2026-11-19
+
+Claude Fable 5 (High),copilot,https://ai.setapp.com/models/copilot,1503.9,4.2,7,45001,1M tokens,10,50,Proprietary,TRUE,,2026-12-18
+Claude Opus 5.5 (High),copilot,https://ai.setapp.com/models/copilot,1503.7,5.2,8,24236,1M tokens,4,20,Proprietary,TRUE,,2026-12-18
+Claude Fable 5.1 (Max),copilot,https://ai.setapp.com/models/copilot,1500.9,5,11,27156,1M tokens,10,50,Proprietary,TRUE,,2026-12-18
+Claude Opus 5 (High),copilot,https://ai.setapp.com/models/copilot,1489.6,3.6,22,72828,1M tokens,5,25,Proprietary,TRUE,,2026-12-18
+GPT-5.6 Sol (xHigh),copilot,https://ai.setapp.com/models/copilot,1485.3,4.3,27,43480,1.1M tokens,5,30,Proprietary,TRUE,,2026-12-18
+Claude Sonnet 4.6,copilot,https://ai.setapp.com/models/copilot,1472.3,3.5,54,69533,1M tokens,3,15,Proprietary,TRUE,,2026-12-18
+GPT-5.6 Terra (xHigh),copilot,https://ai.setapp.com/models/copilot,1468.1,4.2,57,48230,1.1M tokens,2,12,Proprietary,TRUE,,2026-12-18
+GPT-6 Sol (Max),copilot,https://ai.setapp.com/models/copilot,1460,4.9,71,29092,1.1M tokens,2,10,Proprietary,TRUE,,2026-12-18
+GPT-5.6 Luna (xHigh),copilot,https://ai.setapp.com/models/copilot,1453.3,4.3,86,40154,1.1M tokens,0.2,1.2,Proprietary,TRUE,,2026-12-18

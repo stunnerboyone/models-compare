@@ -18,3 +18,13 @@ console.log('price fields seen:', [...keysSeen].join(', '));
 // One full raw record of an image model, to see the shape.
 const img = d.find((e) => /image/.test(e?.model_info?.mode || ''));
 if (img) console.log('sample:', JSON.stringify(img).slice(0, 1500));
+
+// Same question for models.dev: does it carry media models with prices?
+const md = await (await fetch('https://models.dev/api.json')).json();
+const re = /image|veo|kling|seedance|runway|flux|wan-|hailuo|luma|imagen|banana|sora|grok-imagine/i;
+let n = 0;
+for (const [pid, p] of Object.entries(md)) for (const [mid, m] of Object.entries(p.models || {})) {
+  if (!re.test(mid + ' ' + (m.name || ''))) continue;
+  n++; if (n <= 60) console.log(`models.dev\t${pid}\t${mid}\t${JSON.stringify(m.cost || null)}\tout:${JSON.stringify(m.modalities?.output || null)}`);
+}
+console.log('models.dev media-like models:', n);

@@ -82,7 +82,10 @@ for (const r of rows) {
     [slugOf('Badge') || 'badge']: r.Badge || '',
     [slugOf('Pinned') || 'pinned']: true,
   };
-  if (licId[r.License]) fd.license = licId[r.License]; else if (r.License) problems.push(`license "${r.License}" not an option (${r.Name})`);
+  // The CMS has two license buckets; like webflow-sync, anything that is not
+  // Proprietary (MIT, Apache 2.0, Kimi license, ...) is Open-weight.
+  const bucket = r.License === 'Proprietary' ? 'Proprietary' : r.License ? 'Open-weight' : null;
+  if (bucket && licId[bucket]) fd.license = licId[bucket]; else if (bucket) problems.push(`license option "${bucket}" missing (${r.Name})`);
   const w = want.get(key) || { item: it, name: r.Name, vendors: new Set(), fd };
   w.vendors.add(V.id);
   want.set(key, w);
@@ -108,12 +111,32 @@ for (const v of versions) {
   if (keep.length !== on.length) removals.push({ v, keep, dropped: on.filter((x) => !keep.includes(x)) });
 }
 
+// Each vendor page shows its "is default" version in the hero chips and uses it
+// as the vendor's model on compare pages. If the current default is no longer
+// in the vendor's rows, the vendor's first row (the sheet is sorted by Arena
+// score) becomes the default.
+const defaults = [];
+for (const [slug, V] of vendors) {
+  const vrows = rows.filter((r) => r.Vendor === slug);
+  if (!vrows.length) continue;
+  const cur = versions.find((v) => v.fieldData['is-default'] && (v.fieldData['shown-on'] || []).includes(V.id));
+  const curKey = cur?.id;
+  const stays = cur && listed.get(V.id)?.has(curKey);
+  if (stays) { defaults.push(`  keep ${slug}: ${cur.fieldData.name}`); continue; }
+  const first = vrows[0].Name;
+  defaults.push(`  NEW  ${slug}: ${cur ? cur.fieldData.name : '(none)'} -> ${first}`);
+  const w = [...want.values()].find((x) => x.name === first);
+  w.fd['is-default'] = true;
+  if (cur) { const p = plans.find((x) => x.id === cur.id); if (p) p.fd['is-default'] = false; else removals.push({ v: cur, keep: cur.fieldData['shown-on'] || [], dropped: [], undefault: true }); }
+}
+for (const p of plans) if (p.create) p.fd['is-default'] = want.get(`new:${p.name}`)?.fd['is-default'] ?? false; else if (want.get(p.id)?.fd['is-default'] && !p.diff.includes('is-default')) { p.fd['is-default'] = true; p.diff.push('is-default'); }
 const vName = (id) => [...vendors.values()].find((m) => m.id === id)?.fieldData.slug;
 console.log(`rows ${rows.length}, items ${want.size}: create ${plans.filter((p) => p.create).length}, update ${plans.filter((p) => !p.create && p.diff.length).length}, unchanged ${plans.filter((p) => !p.create && !p.diff.length).length}`);
 for (const p of plans.filter((p) => p.create)) console.log(`  NEW  ${p.name} -> ${p.fd['shown-on'].map(vName).join(',')}`);
 for (const p of plans.filter((p) => !p.create && p.diff.length)) console.log(`  UPD  ${p.name}${p.draft ? ' (draft -> publish)' : ''}: ${p.diff.join(',')}`);
+console.log('\ndefaults per vendor'); defaults.forEach((x) => console.log(x));
 console.log(`\noff vendor pages (not in the sheet for that vendor): ${removals.length}`);
-for (const r of removals) console.log(`  OFF  ${r.v.fieldData.name}: ${r.dropped.map(vName).join(',')}${r.keep.length ? '' : '  (shown nowhere now)'}`);
+for (const r of removals.filter((x) => !x.undefault)) console.log(`  OFF  ${r.v.fieldData.name}: ${r.dropped.map(vName).join(',')}${r.keep.length ? '' : '  (shown nowhere now)'}`);
 if (problems.length) { console.log('\nPROBLEMS'); problems.forEach((x) => console.log('  ' + x)); }
 if (!APPLY) { console.log('\nDRY RUN'); process.exit(0); }
 if (problems.length) throw new Error('fix the problems first');
@@ -121,7 +144,11 @@ if (problems.length) throw new Error('fix the problems first');
 const created = [];
 for (const p of plans.filter((p) => p.create)) { const r = await api(`/collections/${C_VERSIONS}/items`, { method: 'POST', body: JSON.stringify({ items: [{ isDraft: false, fieldData: p.fd }] }) }); created.push((r.items?.[0] ?? r).id); }
 const upd = plans.filter((p) => !p.create && p.diff.length).map((p) => ({ id: p.id, isDraft: false, fieldData: p.fd, live: p.live }));
-for (const r of removals) { const u = upd.find((x) => x.id === r.v.id); if (u) u.fieldData['shown-on'] = u.fieldData['shown-on'].filter((x) => r.keep.includes(x) || want.get(r.v.id)?.vendors.has(x)); else upd.push({ id: r.v.id, fieldData: { 'shown-on': r.keep }, live: !r.v.isDraft && !!r.v.lastPublished }); }
+for (const r of removals) {
+  const u = upd.find((x) => x.id === r.v.id);
+  if (u) { u.fieldData['shown-on'] = u.fieldData['shown-on'].filter((x) => r.keep.includes(x) || want.get(r.v.id)?.vendors.has(x)); if (r.undefault) u.fieldData['is-default'] = false; }
+  else upd.push({ id: r.v.id, fieldData: { 'shown-on': r.keep, ...(r.undefault ? { 'is-default': false } : {}) }, live: !r.v.isDraft && !!r.v.lastPublished });
+}
 for (let i = 0; i < upd.length; i += 50) await api(`/collections/${C_VERSIONS}/items`, { method: 'PATCH', body: JSON.stringify({ items: upd.slice(i, i + 50).map(({ id, isDraft, fieldData }) => ({ id, ...(isDraft === false ? { isDraft } : {}), fieldData })) }) });
 const toPublish = [...created, ...upd.map((u) => u.id)];
 for (let i = 0; i < toPublish.length; i += 100) {

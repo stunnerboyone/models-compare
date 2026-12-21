@@ -77,7 +77,9 @@ const plan = []; const best = {};
 for (const r of rows) {
   const name = r['Name (Arena)']; const vendor = bySlug.get(r.Page);
   let src = null;
-  for (const k of ORDER) { const hit = board[k]?.categories?.overall?.find((x) => x.n === name); if (hit) { src = { k, ...hit }; break; } }
+  // Board that matches the price unit: a per-second price is a video model.
+  const order = /\/ sec|\/ 6s/.test(r['Price (official)']) ? [...ORDER.slice(2), ...ORDER.slice(0, 2)] : ORDER;
+  for (const k of order) { const hit = board[k]?.categories?.overall?.find((x) => x.n === name); if (hit) { src = { k, ...hit }; break; } }
   if (!src) { console.log(`  SKIP ${name}: not on any media board`); continue; }
   const fd = {
     name, slug: slugify(name), 'arena-model-name': name, 'version-label': name,

@@ -84,7 +84,7 @@ URL \- [https\://ai.setapp.com/tools/ai-image-generator](https://ai.setapp.com/t
 **A4:** Yes, images you create through AI+ can be used for both personal and commercial purposes. That includes app icons, marketing materials, social posts, product visuals, and publications. For brand-critical work, review each image for accuracy and fit before it goes live, just as you would with any design asset.
 
 **Q5: What makes the best AI image generator prompt?**  
-**A5:** The best AI image generator prompt is specific about the subject, style, colors, mood, and composition. For example, "a minimalist flat calendar icon in blue and white on a clean background" produces far better results than "calendar icon." Start with one clear idea, then refine details such as lighting or camera angle over a few iterations.
+**A5:** The best AI image generator prompt is specific about the subject, style, colors, mood, and composition. For example, “a minimalist flat calendar icon in blue and white on a clean background” produces far better results than “calendar icon.” Start with one clear idea, then refine details such as lighting or camera angle over a few iterations.
 
 URL \- [https\://ai.setapp.com/tools/ai-code-generator](https://ai.setapp.com/tools/ai-code-generator)
 

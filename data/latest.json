@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-22T13:53:05.641Z",
+  "generated_at": "2026-12-22T16:46:01.919Z",
   "arena": {
     "published_at": "2026-12-20",
     "source": "https://arena.ai/leaderboard",
@@ -7795,13 +7795,13 @@
       "arena_votes": 15630,
       "canonical_id": "nvidia-nemotron-3-nano-30b-a3b-bf16",
       "reasoning_mode": null,
-      "openrouter_id": "nvidia/nemotron-3-nano-30b-a3b",
-      "released_at": "2025-12-14",
-      "context_length": 262144,
-      "price_input_per_mtok": 0.06,
-      "price_output_per_mtok": 0.24,
-      "price_match": "loose",
-      "price_source": "openrouter"
+      "openrouter_id": null,
+      "released_at": null,
+      "context_length": null,
+      "price_input_per_mtok": null,
+      "price_output_per_mtok": null,
+      "price_match": null,
+      "price_source": null
     },
     {
       "arena_model_name": "GPT-4 Turbo Preview (0125)",
@@ -11587,19 +11587,19 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-12-22T13:53:05.641Z",
+    "fetched_at": "2026-12-22T16:46:01.919Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"
     },
     "unit": "USD per 1M tokens",
     "note": "Each model carries price_source: 'official' is the vendor's own list price from models.dev and can be published as such; 'openrouter' includes OpenRouter's service fee and must be labelled accordingly.",
-    "matched": 168,
+    "matched": 167,
     "official": 115,
     "matched_strict": 126,
-    "matched_loose": 42,
+    "matched_loose": 41,
     "blocked_ambiguous": 4,
-    "unmatched": 264,
+    "unmatched": 265,
     "coverage_top50": 46,
     "unmatched_models": [
       {
@@ -12531,6 +12531,13 @@
         "canonical": "athene-v2-chat",
         "loose": "athene-v2-chat",
         "org": "nexusflow",
+        "reason": "not on openrouter"
+      },
+      {
+        "arena": "NVIDIA-Nemotron-3-Nano-30B-A3B (BF16)",
+        "canonical": "nvidia-nemotron-3-nano-30b-a3b-bf16",
+        "loose": "nvidia-nemotron-3-nano-30b-a3b",
+        "org": "nvidia",
         "reason": "not on openrouter"
       },
       {

@@ -2,7 +2,7 @@
      for templates whose body is white. Used as a Code Embed inside .seo-section on the Models and Tools
      templates, and as the whole block (section + text + button + this code) on /, /models, /tools, /compare. -->
 <style>
-  .seo-section { background-color: #050505; }
+  .seo-section { background-color: #050505; padding-bottom: 140px; }
   .seo-text:not(.is-open) > :nth-child(n+4) { display: none; }
   .seo-text { scroll-margin-top: 110px; }
   .seo-text h2 { margin: 48px 0 16px; font-size: 32px; line-height: 40px; }
@@ -18,6 +18,7 @@
   @media (max-width: 767px) {
     .seo-text h2 { margin-top: 32px; font-size: 22px; line-height: 30px; }
     .seo-more { width: 100%; }
+    .seo-section { padding-bottom: 100px; }
   }
 </style>
 <script>

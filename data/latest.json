@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-22T16:46:01.919Z",
+  "generated_at": "2026-12-23T13:37:33.190Z",
   "arena": {
     "published_at": "2026-12-20",
     "source": "https://arena.ai/leaderboard",
@@ -1033,7 +1033,7 @@
       "released_at": "2026-05-19",
       "context_length": 1048576,
       "price_input_per_mtok": 1.5,
-      "price_output_per_mtok": 9,
+      "price_output_per_mtok": 7.5,
       "price_match": "strict",
       "price_source": "official",
       "price_provider": "google",
@@ -1120,7 +1120,7 @@
       "released_at": "2026-05-19",
       "context_length": 1048576,
       "price_input_per_mtok": 1.5,
-      "price_output_per_mtok": 9,
+      "price_output_per_mtok": 7.5,
       "price_match": "strict",
       "price_source": "official",
       "price_provider": "google",
@@ -4942,7 +4942,7 @@
       "openrouter_id": "qwen/qwen3-next-80b-a3b-instruct",
       "released_at": "2025-09-11",
       "context_length": 262144,
-      "price_input_per_mtok": 0.1,
+      "price_input_per_mtok": 0.09,
       "price_output_per_mtok": 1.1,
       "price_match": "strict",
       "price_source": "openrouter"
@@ -5876,8 +5876,8 @@
       "openrouter_id": "thinkingmachines/inkling-2-mini",
       "released_at": "2026-11-21",
       "context_length": 1048576,
-      "price_input_per_mtok": 0.02475,
-      "price_output_per_mtok": 0.099,
+      "price_input_per_mtok": 0.06,
+      "price_output_per_mtok": 0.24,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -8139,8 +8139,8 @@
       "openrouter_id": "google/gemma-3-4b-it",
       "released_at": "2025-03-13",
       "context_length": 131072,
-      "price_input_per_mtok": 0.04,
-      "price_output_per_mtok": 0.05,
+      "price_input_per_mtok": 0.05,
+      "price_output_per_mtok": 0.1,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -11587,7 +11587,7 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-12-22T16:46:01.919Z",
+    "fetched_at": "2026-12-23T13:37:33.190Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"

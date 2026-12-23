@@ -131,7 +131,9 @@
   var items=[].slice.call(document.querySelectorAll('.lb-faq-item'));
   function setOpen(it,open){it.setAttribute('data-open',open?'true':'false');var a=$(it,'.lb-faq-a');if(a)a.style.display=open?'':'none';var ic=$(it,'.lb-faq-icon');if(ic)ic.textContent=open?'−':'+';}
   items.forEach(function(it){setOpen(it,it.getAttribute('data-open')==='true');it.addEventListener('click',function(){setOpen(it,it.getAttribute('data-open')!=='true');});});
-  if(items.length){var ld={'@context':'https://schema.org','@type':'FAQPage',mainEntity:items.map(function(it){return {'@type':'Question',name:$(it,'.lb-faq-title').textContent.trim(),acceptedAnswer:{'@type':'Answer',text:$(it,'.lb-faq-a').textContent.trim()}};})};
+  // Static FAQPage JSON-LD sits in the page HTML; build one here only if it is missing.
+  var hasLd=[].some.call(document.querySelectorAll('script[type="application/ld+json"]'),function(x){return /FAQPage/.test(x.textContent);});
+  if(items.length&&!hasLd){var ld={'@context':'https://schema.org','@type':'FAQPage',mainEntity:items.map(function(it){return {'@type':'Question',name:$(it,'.lb-faq-title').textContent.trim(),acceptedAnswer:{'@type':'Answer',text:$(it,'.lb-faq-a').textContent.trim()}};})};
     var s=document.createElement('script');s.type='application/ld+json';s.text=JSON.stringify(ld);document.head.appendChild(s);}
 })();
 </script>

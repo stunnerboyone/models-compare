@@ -15,7 +15,9 @@ const api = async (path, opts = {}) => {
   return body;
 };
 const schema = async (id) => (await api('/collections/' + id)).fields;
-const items = async (id) => (await api('/collections/' + id + '/items?limit=100')).items;
+// Paged: Model Versions is past 100 items, and an unpaged read silently
+// dropped the newest versions (pages fell back to old Opus 4.6/4.7, 23 Dec).
+const items = async (id, live = false) => { const out = []; for (let o = 0; ; o += 100) { const p = await api('/collections/' + id + '/items' + (live ? '/live' : '') + '?limit=100&offset=' + o); out.push(...p.items); if (p.items.length < 100) return out; } };
 const finder = (fields, label) => (name) => {
   const f = fields.find((x) => x.displayName.trim().toLowerCase() === name.toLowerCase());
   if (!f) throw new Error(label + ': field not found: ' + name + ' (have: ' + fields.map((x) => x.displayName).join(', ') + ')');
@@ -26,7 +28,7 @@ const [fC, fM, fV] = await Promise.all([schema(C_COMPARES), schema(C_MODELS), sc
 const [iC, iM, iV] = await Promise.all([items(C_COMPARES), items(C_MODELS), items(C_VERSIONS)]);
 // Live can differ from staged (an item published from the CMS UI), so an item
 // is only skipped when both already hold exactly the values we would write.
-const liveById = new Map((await api('/collections/' + C_COMPARES + '/items/live?limit=100')).items.map((x) => [x.id, x]));
+const liveById = new Map((await items(C_COMPARES, true)).map((x) => [x.id, x]));
 const c = finder(fC, 'Compares'), v = finder(fV, 'Model Versions');
 
 const S = {

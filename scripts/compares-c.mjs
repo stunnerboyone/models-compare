@@ -40,7 +40,7 @@ for (const [name, twinName] of want) {
 }
 if (APPLY) fields = (await api(`/collections/${C_COMPARES}`)).fields;
 
-const items = (await api(`/collections/${C_COMPARES}/items?limit=100`)).items;
+const items = []; for (let o = 0; ; o += 100) { const p = await api(`/collections/${C_COMPARES}/items?limit=100&offset=${o}`); items.push(...p.items); if (p.items.length < 100) break; }
 const page = items.find((x) => x.fieldData.slug === OLD) || items.find((x) => x.fieldData.slug === NEW);
 if (!page) throw new Error('GPT page not found');
 console.log(`GPT page ${page.id}: slug=${page.fieldData.slug} draft=${page.isDraft} lastPublished=${page.lastPublished ?? '-'}`);

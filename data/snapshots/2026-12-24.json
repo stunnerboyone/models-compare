@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-25T13:36:16.929Z",
+  "generated_at": "2026-12-25T16:35:42.713Z",
   "arena": {
     "published_at": "2026-12-24",
     "source": "https://arena.ai/leaderboard",
@@ -1985,13 +1985,13 @@
       "arena_votes": 2414,
       "canonical_id": "kimi-k3.2-flash-max",
       "reasoning_mode": null,
-      "openrouter_id": null,
-      "released_at": null,
-      "context_length": null,
-      "price_input_per_mtok": null,
-      "price_output_per_mtok": null,
-      "price_match": null,
-      "price_source": null
+      "openrouter_id": "moonshotai/kimi-k3.2-flash",
+      "released_at": "2026-12-25",
+      "context_length": 1048576,
+      "price_input_per_mtok": 0.3,
+      "price_output_per_mtok": 1.2,
+      "price_match": "loose",
+      "price_source": "openrouter"
     },
     {
       "arena_model_name": "Claude Sonnet 5 (High)",
@@ -11671,19 +11671,19 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-12-25T13:36:16.930Z",
+    "fetched_at": "2026-12-25T16:35:42.713Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"
     },
     "unit": "USD per 1M tokens",
     "note": "Each model carries price_source: 'official' is the vendor's own list price from models.dev and can be published as such; 'openrouter' includes OpenRouter's service fee and must be labelled accordingly.",
-    "matched": 169,
+    "matched": 170,
     "official": 117,
     "matched_strict": 128,
-    "matched_loose": 41,
+    "matched_loose": 42,
     "blocked_ambiguous": 4,
-    "unmatched": 266,
+    "unmatched": 265,
     "coverage_top50": 46,
     "unmatched_models": [
       {
@@ -11761,13 +11761,6 @@
         "canonical": "deepseek-v4-pro-high,",
         "loose": "deepseek-v4-pro-high,",
         "org": "deepseek",
-        "reason": "not on openrouter"
-      },
-      {
-        "arena": "Kimi K3.2 Flash (Max)",
-        "canonical": "kimi-k3.2-flash-max",
-        "loose": "kimi-k3.2-flash",
-        "org": "moonshot",
         "reason": "not on openrouter"
       },
       {

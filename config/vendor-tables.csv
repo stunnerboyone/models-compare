@@ -27,6 +27,8 @@ GPT-4o (2024-05-13),chatgpt,https://ai.setapp.com/models/chatgpt,1346.2,3.5,240,
 GPT-5 nano (High),chatgpt,https://ai.setapp.com/models/chatgpt,1337.9,6.9,251,8115,400K tokens,0.05,0.4,Proprietary,TRUE,,2026-12-18
 gpt-oss-20b,chatgpt,https://ai.setapp.com/models/chatgpt,1317.5,6.4,282,10393,131K tokens,,,Apache 2.0,TRUE,,2026-12-18
 
+Claude Opus 5.6,claude,https://ai.setapp.com/models/claude,,,,,1M tokens,4,20,Proprietary,TRUE,New,
+Claude Sonnet 5.6,claude,https://ai.setapp.com/models/claude,,,,,1M tokens,2,10,Proprietary,TRUE,New,
 Claude Fable 5.2 (Max),claude,https://ai.setapp.com/models/claude,1506.6,7,6,10305,1M tokens,8,40,Proprietary,TRUE,,2026-12-18
 Claude Fable 5 (High),claude,https://ai.setapp.com/models/claude,1503.9,4.2,7,45001,1M tokens,10,50,Proprietary,TRUE,,2026-12-18
 Claude Opus 5.5 (High),claude,https://ai.setapp.com/models/claude,1503.7,5.2,8,24236,1M tokens,4,20,Proprietary,TRUE,,2026-12-18

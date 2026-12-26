@@ -7,7 +7,11 @@ if (!TOKEN) { console.error('WEBFLOW_TOKEN is not set'); process.exit(1); }
 const APPLY = process.argv.includes('--apply');
 const SHA = process.env.LOGO_REF || 'main';
 const C_MODELS = '6a72e32efc969860203df096';
-const LOGOS = { kimi: { file: 'kimi.svg', alt: 'Kimi' }, glm: { file: 'glm.svg', alt: 'Z.ai GLM' } };
+const LOGOS = { kimi: { file: 'kimi.svg', alt: 'Kimi' }, glm: { file: 'glm.svg', alt: 'Z.ai GLM' },
+  // Media vendor pages (23 Dec): vendor marks from @lobehub/icons-static-svg 1.107.0 (MIT).
+  seedance: { file: 'seedance.svg', alt: 'ByteDance Seedance' }, kling: { file: 'kling.svg', alt: 'Kling' }, veo: { file: 'veo.svg', alt: 'Google Veo' },
+  runway: { file: 'runway.svg', alt: 'Runway' }, 'grok-imagine': { file: 'grok-imagine.svg', alt: 'xAI Grok Imagine' }, 'gpt-image': { file: 'gpt-image.svg', alt: 'OpenAI GPT Image' },
+  flux: { file: 'flux.svg', alt: 'Black Forest Labs FLUX' }, wan: { file: 'wan.svg', alt: 'Alibaba Wan' }, minimax: { file: 'minimax.svg', alt: 'MiniMax' }, luma: { file: 'luma.svg', alt: 'Luma AI' } };
 const api = async (p, init = {}) => { const r = await fetch('https://api.webflow.com/v2' + p, { ...init, headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' } }); const t = await r.text(); if (!r.ok) throw new Error(`${p} ${r.status} ${t.slice(0, 300)}`); return t ? JSON.parse(t) : {}; };
 const items = (await api(`/collections/${C_MODELS}/items?limit=100`)).items;
 for (const [slug, l] of Object.entries(LOGOS)) {

@@ -17,7 +17,7 @@ on:
       action:
         description: "What to run"
         type: choice
-        options: [inspect, sprint2, content, blog, blog-publish, family, table, blog-fix, faq2, perplexity, blog-og, auto, auto-setup, third, status, logos, publish2, models-meta, models-switches, rename, vendor-content, seo2, vendor-tables, compare-groups, gateway-media, media-pages, fields-check, versions-provider, compares-table, related2, check-56, faq-56, media-content, media-undraft]
+        options: [inspect, sprint2, content, blog, blog-publish, family, table, blog-fix, faq2, perplexity, blog-og, auto, auto-setup, third, status, logos, publish2, models-meta, models-switches, rename, vendor-content, seo2, vendor-tables, compare-groups, gateway-media, media-pages, fields-check, versions-provider, compares-table, related2, check-56, faq-56, media-content, media-undraft, check-media-fields]
         default: inspect
       apply:
         description: "sprint2/content/blog: write to Webflow (otherwise dry run)"
@@ -205,3 +205,8 @@ jobs:
         env:
           WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
         run: node scripts/media-undraft.mjs ${{ inputs.apply && '--apply' || '' }}
+      - name: Media fields check (read-only)
+        if: inputs.action == 'check-media-fields'
+        env:
+          WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
+        run: node scripts/check-media-fields.mjs

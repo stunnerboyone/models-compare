@@ -17,7 +17,7 @@ on:
       action:
         description: "What to run"
         type: choice
-        options: [inspect, sprint2, content, blog, blog-publish, family, table, blog-fix, faq2, perplexity, blog-og, auto, auto-setup, third, status, logos, publish2, models-meta, models-switches, rename, vendor-content, seo2, vendor-tables, compare-groups, gateway-media, media-pages, fields-check, versions-provider, compares-table, related2, check-56, faq-56]
+        options: [inspect, sprint2, content, blog, blog-publish, family, table, blog-fix, faq2, perplexity, blog-og, auto, auto-setup, third, status, logos, publish2, models-meta, models-switches, rename, vendor-content, seo2, vendor-tables, compare-groups, gateway-media, media-pages, fields-check, versions-provider, compares-table, related2, check-56, faq-56, media-content]
         default: inspect
       apply:
         description: "sprint2/content/blog: write to Webflow (otherwise dry run)"
@@ -194,3 +194,9 @@ jobs:
         env:
           WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
         run: node scripts/faq-56.mjs ${{ inputs.apply && '--apply' || '' }}
+      - name: Media vendor page copy (Maksym, 23 Dec)
+        if: inputs.action == 'media-content'
+        env:
+          WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
+          ONLY: seedance,kling,veo,runway,grok-imagine,gpt-image,flux,wan,minimax,luma
+        run: node src/webflow-content.js ${{ !inputs.apply && '--dry-run' || '' }}

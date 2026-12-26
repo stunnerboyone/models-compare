@@ -98,7 +98,7 @@ for (const w of want.values()) {
   for (const id of w.vendors) cur.add(id);
   const fd = { ...w.fd, 'shown-on': [...cur] };
   if (!w.item) { plans.push({ create: true, name: w.name, fd: { name: w.name, slug: slugify(w.name), 'arena-model-name': w.name, 'version-label': w.name, 'is-default': false, ...fd } }); continue; }
-  const diff = Object.keys(fd).filter((k) => JSON.stringify(w.item.fieldData[k] ?? null) !== JSON.stringify(fd[k] ?? null) && !(k === 'shown-on' && [...cur].sort().join() === [...(w.item.fieldData['shown-on'] || [])].sort().join()));
+  const diff = Object.keys(fd).filter((k) => JSON.stringify(w.item.fieldData[k] || null) !== JSON.stringify(fd[k] || null) && !(k === 'shown-on' && [...cur].sort().join() === [...(w.item.fieldData['shown-on'] || [])].sort().join()));
   plans.push({ id: w.item.id, name: w.name, live: !w.item.isDraft && !!w.item.lastPublished, draft: w.item.isDraft, diff, fd });
 }
 // Items on a vendor page that the sheet does not list for that vendor

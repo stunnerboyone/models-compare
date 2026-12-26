@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-25T16:35:42.713Z",
+  "generated_at": "2026-12-26T12:54:38.445Z",
   "arena": {
     "published_at": "2026-12-24",
     "source": "https://arena.ai/leaderboard",
@@ -2548,7 +2548,7 @@
       "released_at": "2026-04-02",
       "context_length": 262144,
       "price_input_per_mtok": 0.069,
-      "price_output_per_mtok": 0.115,
+      "price_output_per_mtok": 0.116,
       "price_match": "loose",
       "price_source": "openrouter"
     },
@@ -3204,8 +3204,8 @@
       "openrouter_id": "google/gemma-4-26b-a4b-it",
       "released_at": "2026-04-03",
       "context_length": 262144,
-      "price_input_per_mtok": 0.075,
-      "price_output_per_mtok": 0.225,
+      "price_input_per_mtok": 0.05625,
+      "price_output_per_mtok": 0.16875,
       "price_match": "loose",
       "price_source": "openrouter"
     },
@@ -5668,7 +5668,7 @@
       "openrouter_id": "qwen/qwen3-30b-a3b-instruct-2507",
       "released_at": "2025-07-29",
       "context_length": 262144,
-      "price_input_per_mtok": 0.1,
+      "price_input_per_mtok": 0.09,
       "price_output_per_mtok": 0.3,
       "price_match": "strict",
       "price_source": "openrouter"
@@ -11671,7 +11671,7 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-12-25T16:35:42.713Z",
+    "fetched_at": "2026-12-26T12:54:38.445Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"

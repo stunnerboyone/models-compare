@@ -17,7 +17,7 @@ on:
       action:
         description: "What to run"
         type: choice
-        options: [inspect, sprint2, content, blog, blog-publish, family, table, blog-fix, faq2, perplexity, blog-og, auto, auto-setup, third, status, logos, publish2, models-meta, models-switches, rename, vendor-content, seo2, vendor-tables, compare-groups, gateway-media, media-pages, fields-check, versions-provider, compares-table, related2]
+        options: [inspect, sprint2, content, blog, blog-publish, family, table, blog-fix, faq2, perplexity, blog-og, auto, auto-setup, third, status, logos, publish2, models-meta, models-switches, rename, vendor-content, seo2, vendor-tables, compare-groups, gateway-media, media-pages, fields-check, versions-provider, compares-table, related2, check-56]
         default: inspect
       apply:
         description: "sprint2/content/blog: write to Webflow (otherwise dry run)"
@@ -184,3 +184,8 @@ jobs:
         env:
           WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
         run: node scripts/compares-related2.mjs ${{ inputs.apply && '--apply' || '' }}
+      - name: Check Claude 5.6 (read-only)
+        if: inputs.action == 'check-56'
+        env:
+          WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
+        run: node scripts/check-56.mjs

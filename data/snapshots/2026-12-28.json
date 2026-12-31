@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-31T14:22:48.365Z",
+  "generated_at": "2026-12-31T17:13:15.244Z",
   "arena": {
     "published_at": "2026-12-28",
     "source": "https://arena.ai/leaderboard",
@@ -1959,13 +1959,10 @@
       "openrouter_id": "moonshotai/kimi-k2.6",
       "released_at": "2026-04-20",
       "context_length": 262144,
-      "price_input_per_mtok": 0.95,
-      "price_output_per_mtok": 4,
+      "price_input_per_mtok": 0.65,
+      "price_output_per_mtok": 3.41,
       "price_match": "strict",
-      "price_source": "official",
-      "price_provider": "moonshotai",
-      "modelsdev_id": "kimi-k2.6",
-      "knowledge_cutoff": "2025-01"
+      "price_source": "openrouter"
     },
     {
       "arena_model_name": "Claude Sonnet 5 (High)",
@@ -8252,8 +8249,8 @@
       "openrouter_id": "google/gemma-3-4b-it",
       "released_at": "2025-03-13",
       "context_length": 131072,
-      "price_input_per_mtok": 0.04,
-      "price_output_per_mtok": 0.05,
+      "price_input_per_mtok": 0.05,
+      "price_output_per_mtok": 0.1,
       "price_match": "strict",
       "price_source": "openrouter"
     },
@@ -11700,7 +11697,7 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2026-12-31T14:22:48.365Z",
+    "fetched_at": "2026-12-31T17:13:15.244Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"
@@ -11708,7 +11705,7 @@
     "unit": "USD per 1M tokens",
     "note": "Each model carries price_source: 'official' is the vendor's own list price from models.dev and can be published as such; 'openrouter' includes OpenRouter's service fee and must be labelled accordingly.",
     "matched": 170,
-    "official": 118,
+    "official": 117,
     "matched_strict": 128,
     "matched_loose": 42,
     "blocked_ambiguous": 4,

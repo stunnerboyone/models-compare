@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2027-01-01T14:52:18.391Z",
+  "generated_at": "2027-01-01T17:25:05.761Z",
   "arena": {
     "published_at": "2026-12-28",
     "source": "https://arena.ai/leaderboard",
@@ -2547,8 +2547,8 @@
       "openrouter_id": "google/gemma-4-31b-it",
       "released_at": "2026-04-02",
       "context_length": 262144,
-      "price_input_per_mtok": 0.079,
-      "price_output_per_mtok": 0.132,
+      "price_input_per_mtok": 0.041,
+      "price_output_per_mtok": 0.069,
       "price_match": "loose",
       "price_source": "openrouter"
     },
@@ -11697,7 +11697,7 @@
     }
   ],
   "pricing": {
-    "fetched_at": "2027-01-01T14:52:18.391Z",
+    "fetched_at": "2027-01-01T17:25:05.761Z",
     "sources": {
       "official": "https://models.dev/api.json",
       "fallback": "https://openrouter.ai/api/v1/models"
